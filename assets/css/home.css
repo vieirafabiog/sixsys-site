@@ -301,6 +301,7 @@
 }
 
 .product-info {
+  min-width: 0;
   padding: var(--space-6);
   border-right: 1px solid var(--border-default);
   display: flex;
@@ -368,6 +369,7 @@
 
 /* Product Screenshot Gallery */
 .product-media {
+  min-width: 0;
   background-color: var(--bg-surface);
   display: flex;
   flex-direction: column;
@@ -589,10 +591,11 @@
 /* Contact Band */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .contact-copy {
+  min-width: 0;
   padding: var(--space-7) var(--space-6);
   border-right: 1px solid var(--border-default);
   background-color: var(--bg-canvas);
@@ -611,6 +614,7 @@
 }
 
 .contact-box {
+  min-width: 0;
   padding: var(--space-7) var(--space-6);
   background-color: var(--bg-surface);
   display: flex;
@@ -710,7 +714,7 @@
   .product-card,
   .product-card.is-reversed,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .product-card.is-reversed .product-info,
@@ -728,16 +732,16 @@
   }
 
   .hero-emblem {
-    min-height: 260px;
+    min-height: 240px;
   }
 
   .gallery-stage {
     aspect-ratio: 16 / 9;
-    min-height: 220px;
+    min-height: 210px;
   }
 
   .hero-pillars {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-pillar {
@@ -752,6 +756,7 @@
 
 @media (max-width: 760px) {
   .hero-main,
+  .hero-pillar,
   .product-info,
   .service-cell,
   .contact-copy,
@@ -761,15 +766,58 @@
   }
 
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-cell {
+    min-width: 0;
     border-right: 0;
     border-bottom: 1px solid var(--border-default);
   }
 
   .service-cell:last-child {
     border-bottom: 0;
+  }
+
+  .filter-bar {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .product-media--diagram {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-controls {
+    flex-wrap: wrap;
+  }
+
+  .gallery-indices {
+    order: 3;
+    flex-basis: 100%;
+    border-top: 1px solid var(--border-default);
+  }
+
+  .gallery-btn {
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+
+  .gallery-counter {
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+
+  .lightbox-footer {
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 }
