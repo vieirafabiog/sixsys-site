@@ -1,0 +1,50 @@
+/* ==========================================================================
+   SIXSYS Design System — Tokens
+   Dark bluish-slate system palette. Strictly 0px radius, zero blur, zero motion.
+   ========================================================================== */
+
+:root {
+  /* Palette: dark bluish-gray system */
+  --bg-canvas: #0d131b;
+  --bg-surface: #121b26;
+  --bg-elevated: #182433;
+  --bg-hover: #1f2f42;
+  --bg-inverted: #e8f0f8;
+
+  /* Structural borders */
+  --border-subtle: #1e2d3f;
+  --border-default: #2a3d54;
+  --border-strong: #466384;
+
+  /* Typography colors */
+  --text-primary: #e8f0f8;
+  --text-secondary: #9bb0c7;
+  --text-muted: #6c829b;
+  --text-inverted: #0d131b;
+
+  /* System steel-blue accent */
+  --accent: #2f6db0;
+  --accent-hover: #3d7ec4;
+  --accent-bright: #7cb4ed;
+  --accent-surface: #122438;
+  --accent-border: #3d6d9e;
+
+  /* Typography */
+  --font-display: "Chivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Chivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Chivo Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Layout */
+  --container-max: 1320px;
+  --header-height: 60px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+}

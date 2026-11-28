@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 64" fill="none" role="img" aria-label="SIXSYS">
+  <path
+    d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+    stroke="#E8F0F8"
+    stroke-width="6"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+    stroke-miterlimit="10"
+  />
+</svg>

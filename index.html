@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIXSYS — Softwares Próprios e Desenvolvimento Sob Medida</title>
+    <meta
+      name="description"
+      content="A SIXSYS cria softwares próprios para empresas (Papyrus, Smart Guide, D1Sheet, SheetVerse e Data2SQL) e desenvolve sistemas, aplicativos, integrações e automações sob medida."
+    />
+    <meta name="author" content="SIXSYS" />
+    <meta name="theme-color" content="#0d1218" />
+    <link rel="canonical" href="https://sixsys.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://sixsys.com.br/" />
+    <!-- <link rel="alternate" hreflang="en" href="https://sixsys.com.br/en/" /> -->
+    <!-- <link rel="alternate" hreflang="x-default" href="https://sixsys.com.br/" /> -->
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="SIXSYS" />
+    <meta property="og:url" content="https://sixsys.com.br/" />
+    <meta property="og:title" content="SIXSYS — Softwares Próprios e Desenvolvimento Sob Medida" />
+    <meta
+      property="og:description"
+      content="Softwares próprios para gestão de documentos, treinamentos, integração de dados e desenvolvimento personalizado de sistemas, apps e automações."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SIXSYS — Softwares Próprios e Desenvolvimento Sob Medida" />
+    <meta
+      name="twitter:description"
+      content="Softwares próprios e desenvolvimento sob medida para empresas."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600;700&family=Chivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sixsys.com.br/#organization",
+            "name": "SIXSYS",
+            "url": "https://sixsys.com.br/",
+            "email": "contato@sixsys.com.br",
+            "sameAs": ["https://github.com/vieirafabiog"],
+            "description": "Softwares próprios para empresas e desenvolvimento sob medida de sistemas, aplicativos, integrações e automações."
+          },
+          {
+            "@type": "ItemList",
+            "name": "Produtos SIXSYS",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Papyrus",
+                  "applicationCategory": "BusinessApplication",
+                  "url": "https://sixsys.com.br/produtos/papyrus/",
+                  "description": "Sistema de gestão eletrônica de documentos para organizar arquivos, versões, permissões e aprovações."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Smart Guide",
+                  "applicationCategory": "BusinessApplication",
+                  "url": "https://sixsys.com.br/produtos/smart-guide/",
+                  "description": "Plataforma para criar treinamentos corporativos, guias passo a passo com imagens e manuais em PDF."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "D1Sheet",
+                  "applicationCategory": "DeveloperApplication",
+                  "url": "https://sixsys.com.br/produtos/d1sheet/",
+                  "description": "Conecta bancos de dados Cloudflare D1 diretamente ao Google AppSheet, Power BI e Excel."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "SheetVerse",
+                  "applicationCategory": "DeveloperApplication",
+                  "url": "https://sixsys.com.br/produtos/sheetverse/",
+                  "description": "Integração direta entre Google AppSheet e Microsoft Dataverse com filtro de tabelas e carregamento rápido."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Data2SQL",
+                  "applicationCategory": "DeveloperApplication",
+                  "url": "https://data-2-sql.web.app/",
+                  "description": "Ferramenta online para converter planilhas e arquivos de dados em scripts SQL em segundos."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/" aria-label="SIXSYS — Página inicial">
+          <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+            <path
+              d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+            />
+          </svg>
+          <span class="brand-name">SIXSYS</span>
+        </a>
+
+        <div class="header-section" data-section-indicator hidden aria-live="polite"></div>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          MENU
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#produtos">Produtos</a></li>
+            <li><a class="nav-link" href="/sob-medida/">Sob medida</a></li>
+            <li><a class="nav-link nav-link--accent" href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- HERO -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-top">
+            <div class="hero-main">
+              <h1 class="hero-title hero-title--ide" id="hero-heading">
+                <span class="hero-ide-bracket" aria-hidden="true">&lt;</span>
+                <span class="hero-ide-editor">
+                  <span
+                    class="hero-ide-word"
+                    data-ide-words="Softwares|Automações|Integrações|Aplicativos|Sistemas"
+                  >Softwares</span><span class="hero-ide-caret" data-ide-caret aria-hidden="true"></span>
+                </span>
+                <span class="hero-ide-bracket" aria-hidden="true">/&gt;</span>
+                <span class="sr-only">
+                  — Softwares próprios, automações, integrações, aplicativos e sistemas sob medida
+                </span>
+              </h1>
+              <p class="hero-lead">
+                A SIXSYS desenvolve ferramentas prontas para o dia a dia das empresas e cria
+                aplicativos, sistemas, integrações e automações conforme a necessidade de cada
+                operação.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn--primary" href="#produtos">
+                  Ver produtos
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 8H13M9 4L13 8L9 12" />
+                  </svg>
+                </a>
+                <a class="btn" href="/sob-medida/">Desenvolvimento sob medida</a>
+                <a class="btn btn--ghost" href="#contato">Entrar em contato</a>
+              </div>
+            </div>
+
+            <div class="hero-emblem" aria-hidden="true">
+              <div class="hero-emblem-stage">
+                <div class="hero-emblem-frame">
+                  <svg class="hero-emblem-svg" viewBox="0 0 72 64" fill="none">
+                    <path
+                      d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+                      stroke="currentColor"
+                      stroke-width="5.2"
+                      stroke-linecap="butt"
+                      stroke-linejoin="miter"
+                      stroke-miterlimit="10"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="hero-emblem-bar">
+                <span>SIXSYS</span>
+                <span>&lt;S&gt;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="hero-pillar">
+              <h2 class="hero-pillar-title">Softwares prontos</h2>
+              <p class="hero-pillar-text">
+                Produtos próprios para documentos, treinamentos, bancos de dados e produtividade.
+              </p>
+            </div>
+            <div class="hero-pillar">
+              <h2 class="hero-pillar-title">Sistemas e aplicativos</h2>
+              <p class="hero-pillar-text">
+                Ferramentas sob medida criadas para a operação real da sua equipe.
+              </p>
+            </div>
+            <div class="hero-pillar">
+              <h2 class="hero-pillar-title">Integrações e automações</h2>
+              <p class="hero-pillar-text">
+                Conexão entre sistemas e fluxos automáticos do zero ou com Power Automate e n8n.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUTOS -->
+      <section
+        class="band"
+        id="produtos"
+        data-section-label="Produtos"
+        aria-labelledby="produtos-heading"
+      >
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="produtos-heading">Produtos</h2>
+              <p class="band-subtitle">
+                Ferramentas desenvolvidas para organizar documentos, treinar equipes, conectar
+                bancos de dados e acelerar rotinas.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtrar produtos">
+              <button
+                class="filter-btn is-active"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                Todos
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="gestao"
+                aria-pressed="false"
+              >
+                Gestão
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="integracoes"
+                aria-pressed="false"
+              >
+                Integrações
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="ferramentas"
+                aria-pressed="false"
+              >
+                Ferramentas
+              </button>
+            </div>
+          </div>
+
+          <div class="product-list">
+            <!-- PAPYRUS -->
+            <article class="product-card" data-category="gestao">
+              <div class="product-info">
+                <div>
+                  <span class="product-cat">Gestão de documentos</span>
+                  <h3 class="product-name">Papyrus</h3>
+                  <p class="product-desc">
+                    Organize contratos, procedimentos, certidões e arquivos internos em um só
+                    lugar, com controle de acesso por pessoa ou setor e histórico completo de
+                    alterações.
+                  </p>
+                  <ul class="product-bullets">
+                    <li>Pastas, categorias e campos personalizados para achar qualquer arquivo rápido.</li>
+                    <li>Histórico de versões preservado, sem sobrescrever documentos antigos.</li>
+                    <li>Fluxo de aprovações, controle de vencimentos e registro de quem acessou.</li>
+                  </ul>
+                </div>
+
+                <div class="product-actions">
+                  <a class="btn btn--primary btn--sm" href="/produtos/papyrus/">
+                    Ver produto
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8H13M9 4L13 8L9 12" />
+                    </svg>
+                  </a>
+                  <a
+                    class="btn btn--ghost btn--sm"
+                    href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Papyrus"
+                  >
+                    Falar sobre o Papyrus
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="product-media"
+                data-gallery="papyrus"
+                data-product-name="Papyrus"
+                aria-label="Galeria de telas do Papyrus"
+              >
+                <div class="gallery-stage" data-gallery-stage></div>
+                <div class="gallery-controls" data-gallery-controls hidden>
+                  <div class="gallery-nav-group">
+                    <button class="gallery-btn" type="button" data-gallery-prev>Anterior</button>
+                    <button class="gallery-btn" type="button" data-gallery-next>Próximo</button>
+                  </div>
+                  <div class="gallery-indices" data-gallery-indices></div>
+                  <div class="gallery-nav-group">
+                    <span class="gallery-counter" data-gallery-counter></span>
+                    <button
+                      class="gallery-btn gallery-btn--right"
+                      type="button"
+                      data-gallery-expand
+                    >
+                      Ampliar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SMART GUIDE -->
+            <article class="product-card is-reversed" data-category="gestao">
+              <div class="product-info">
+                <div>
+                  <span class="product-cat">Treinamentos e manuais</span>
+                  <h3 class="product-name">Smart Guide</h3>
+                  <p class="product-desc">
+                    Centralize treinamentos internos, integração de novos colaboradores e manuais
+                    visuais passo a passo acessíveis no computador e no celular.
+                  </p>
+                  <ul class="product-bullets">
+                    <li>Guias visuais fáceis de montar, revisar e distribuir para cada equipe.</li>
+                    <li>Acesso pelo navegador ou aplicativo no celular com leitura de QR Code.</li>
+                    <li>Exportação de qualquer treinamento para manual formatado em PDF.</li>
+                  </ul>
+                </div>
+
+                <div class="product-actions">
+                  <a class="btn btn--primary btn--sm" href="/produtos/smart-guide/">
+                    Ver produto
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8H13M9 4L13 8L9 12" />
+                    </svg>
+                  </a>
+                  <a
+                    class="btn btn--ghost btn--sm"
+                    href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Smart%20Guide"
+                  >
+                    Falar sobre o Smart Guide
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="product-media"
+                data-gallery="smart-guide"
+                data-product-name="Smart Guide"
+                aria-label="Galeria de telas do Smart Guide"
+              >
+                <div class="gallery-stage" data-gallery-stage></div>
+                <div class="gallery-controls" data-gallery-controls hidden>
+                  <div class="gallery-nav-group">
+                    <button class="gallery-btn" type="button" data-gallery-prev>Anterior</button>
+                    <button class="gallery-btn" type="button" data-gallery-next>Próximo</button>
+                  </div>
+                  <div class="gallery-indices" data-gallery-indices></div>
+                  <div class="gallery-nav-group">
+                    <span class="gallery-counter" data-gallery-counter></span>
+                    <button
+                      class="gallery-btn gallery-btn--right"
+                      type="button"
+                      data-gallery-expand
+                    >
+                      Ampliar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- D1SHEET -->
+            <article class="product-card" data-category="integracoes">
+              <div class="product-info">
+                <div>
+                  <span class="product-cat">Integração de dados</span>
+                  <h3 class="product-name">D1Sheet</h3>
+                  <p class="product-desc">
+                    Conecta um banco de dados leve e rápido diretamente ao Google AppSheet, Power BI
+                    e Excel — sem depender de planilhas lentas nem de servidores caros.
+                  </p>
+                  <ul class="product-bullets">
+                    <li>Substitui planilhas quando seus aplicativos e relatórios crescem em volume.</li>
+                    <li>Funciona direto no AppSheet, Power BI, Excel e ferramentas corporativas.</li>
+                    <li>Configuração simples e custo reduzido para operações de qualquer porte.</li>
+                  </ul>
+                </div>
+
+                <div class="product-actions">
+                  <a class="btn btn--primary btn--sm" href="/produtos/d1sheet/">
+                    Ver produto
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8H13M9 4L13 8L9 12" />
+                    </svg>
+                  </a>
+                  <a
+                    class="btn btn--ghost btn--sm"
+                    href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20D1Sheet"
+                  >
+                    Falar sobre o D1Sheet
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="product-media product-media--diagram"
+                aria-label="Fluxo de conexão do D1Sheet: Cloudflare D1 conectado ao AppSheet, Power BI e Excel"
+              >
+                <svg
+                  class="flow-diagram"
+                  viewBox="0 0 640 360"
+                  fill="none"
+                  role="img"
+                  aria-labelledby="d1sheet-diagram-title"
+                >
+                  <title id="d1sheet-diagram-title">
+                    Fluxo D1Sheet: Cloudflare D1 para AppSheet, Power BI e Excel
+                  </title>
+
+                  <!-- Linhas de conexão 90 graus -->
+                  <path id="d1-in" d="M 184 180 L 244 180" stroke="#36506E" stroke-width="2" />
+                  <path
+                    id="d1-out-1"
+                    d="M 396 180 L 430 180 L 430 84 L 464 84"
+                    stroke="#36506E"
+                    stroke-width="2"
+                  />
+                  <path
+                    id="d1-out-2"
+                    d="M 396 180 L 464 180"
+                    stroke="#36506E"
+                    stroke-width="2"
+                  />
+                  <path
+                    id="d1-out-3"
+                    d="M 396 180 L 430 180 L 430 276 L 464 276"
+                    stroke="#36506E"
+                    stroke-width="2"
+                  />
+
+                  <!-- Pacotes quadrados (animação simples linear) -->
+                  <rect x="-4" y="-4" width="8" height="8" fill="#7CB4ED">
+                    <animateMotion dur="2.2s" begin="-0.2s" repeatCount="indefinite">
+                      <mpath href="#d1-in" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                    <animateMotion dur="2.6s" begin="-0.6s" repeatCount="indefinite">
+                      <mpath href="#d1-out-1" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                    <animateMotion dur="2.0s" begin="-1.1s" repeatCount="indefinite">
+                      <mpath href="#d1-out-2" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                    <animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite">
+                      <mpath href="#d1-out-3" />
+                    </animateMotion>
+                  </rect>
+
+                  <!-- Origem: Cloudflare D1 -->
+                  <rect x="32" y="128" width="152" height="104" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="32" y="128" width="152" height="28" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
+                  <text x="46" y="146" class="flow-mono">BANCO DE DADOS</text>
+                  <text x="46" y="182" class="flow-title">Cloudflare D1</text>
+                  <text x="46" y="204" class="flow-sub">Tabelas SQL</text>
+
+                  <!-- Centro: D1Sheet -->
+                  <rect x="244" y="114" width="152" height="132" fill="#122438" stroke="#3D6D9E" stroke-width="1.5" />
+                  <rect x="244" y="114" width="152" height="4" fill="#3D7EC4" />
+                  <text x="260" y="144" class="flow-mono flow-mono--accent">CONECTOR</text>
+                  <text x="260" y="176" class="flow-title">D1Sheet</text>
+                  <line x1="260" y1="192" x2="380" y2="192" stroke="#2A3D54" stroke-width="1" />
+                  <text x="260" y="213" class="flow-sub">Leitura e escrita</text>
+                  <text x="260" y="230" class="flow-sub">em tempo real</text>
+
+                  <!-- Destino 1: AppSheet -->
+                  <rect x="464" y="50" width="144" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="464" y="50" width="4" height="68" fill="#2F6DB0" />
+                  <text x="480" y="79" class="flow-title">AppSheet</text>
+                  <text x="480" y="99" class="flow-sub">Aplicativos</text>
+
+                  <!-- Destino 2: Power BI -->
+                  <rect x="464" y="146" width="144" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="464" y="146" width="4" height="68" fill="#2F6DB0" />
+                  <text x="480" y="175" class="flow-title">Power BI</text>
+                  <text x="480" y="195" class="flow-sub">Relatórios</text>
+
+                  <!-- Destino 3: Excel -->
+                  <rect x="464" y="242" width="144" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="464" y="242" width="4" height="68" fill="#2F6DB0" />
+                  <text x="480" y="271" class="flow-title">Excel</text>
+                  <text x="480" y="291" class="flow-sub">Planilhas</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- SHEETVERSE -->
+            <article class="product-card is-reversed" data-category="integracoes">
+              <div class="product-info">
+                <div>
+                  <span class="product-cat">Integração de dados</span>
+                  <h3 class="product-name">SheetVerse</h3>
+                  <p class="product-desc">
+                    Faz a ponte entre o Google AppSheet e o Microsoft Dataverse, permitindo usar
+                    dados do ambiente Microsoft em seus aplicativos sem travamentos.
+                  </p>
+                  <ul class="product-bullets">
+                    <li>Expõe apenas as tabelas e colunas que o aplicativo realmente precisa usar.</li>
+                    <li>Permite renomear campos complexos para nomes simples e organizados.</li>
+                    <li>Mantém a sincronização estável e rápida mesmo em bases grandes.</li>
+                  </ul>
+                </div>
+
+                <div class="product-actions">
+                  <a class="btn btn--primary btn--sm" href="/produtos/sheetverse/">
+                    Ver produto
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8H13M9 4L13 8L9 12" />
+                    </svg>
+                  </a>
+                  <a
+                    class="btn btn--ghost btn--sm"
+                    href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20SheetVerse"
+                  >
+                    Falar sobre o SheetVerse
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="product-media product-media--diagram"
+                aria-label="Fluxo do SheetVerse: tabelas do Microsoft Dataverse filtradas e renomeadas para o Google AppSheet"
+              >
+                <svg
+                  class="flow-diagram"
+                  viewBox="0 0 640 360"
+                  fill="none"
+                  role="img"
+                  aria-labelledby="sheetverse-diagram-title"
+                >
+                  <title id="sheetverse-diagram-title">
+                    Fluxo SheetVerse: Microsoft Dataverse filtrado e simplificado para o AppSheet
+                  </title>
+
+                  <!-- Linhas bidirecionais 90 graus -->
+                  <path id="sv-fwd-1" d="M 192 154 L 244 154" stroke="#36506E" stroke-width="2" />
+                  <path id="sv-fwd-2" d="M 396 154 L 448 154" stroke="#36506E" stroke-width="2" />
+                  <path id="sv-rev-1" d="M 448 206 L 396 206" stroke="#2A3D54" stroke-width="2" />
+                  <path id="sv-rev-2" d="M 244 206 L 192 206" stroke="#2A3D54" stroke-width="2" />
+
+                  <!-- Pacotes quadrados (ida: azul claro, volta: cinza azulado) -->
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                    <animateMotion dur="2.2s" begin="-0.3s" repeatCount="indefinite">
+                      <mpath href="#sv-fwd-1" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                    <animateMotion dur="2.2s" begin="-1.4s" repeatCount="indefinite">
+                      <mpath href="#sv-fwd-2" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#9BB0C7">
+                    <animateMotion dur="2.6s" begin="-0.8s" repeatCount="indefinite">
+                      <mpath href="#sv-rev-1" />
+                    </animateMotion>
+                  </rect>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="#9BB0C7">
+                    <animateMotion dur="2.6s" begin="-2.0s" repeatCount="indefinite">
+                      <mpath href="#sv-rev-2" />
+                    </animateMotion>
+                  </rect>
+
+                  <!-- Origem: Microsoft Dataverse -->
+                  <rect x="32" y="88" width="160" height="184" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="32" y="88" width="160" height="34" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
+                  <text x="46" y="110" class="flow-title">Dataverse</text>
+
+                  <rect x="44" y="136" width="136" height="24" fill="#122438" stroke="#3D6D9E" stroke-width="1" />
+                  <text x="54" y="152" class="flow-row-text flow-row-text--active">cr8a_pedidos</text>
+
+                  <rect x="44" y="168" width="136" height="24" fill="#122438" stroke="#3D6D9E" stroke-width="1" />
+                  <text x="54" y="184" class="flow-row-text flow-row-text--active">cr8a_clientes</text>
+
+                  <rect x="44" y="200" width="136" height="24" fill="#121B26" stroke="#1E2D3F" stroke-width="1" />
+                  <text x="54" y="216" class="flow-row-text flow-row-text--muted">msdyn_sistema</text>
+
+                  <rect x="44" y="232" width="136" height="24" fill="#121B26" stroke="#1E2D3F" stroke-width="1" />
+                  <text x="54" y="248" class="flow-row-text flow-row-text--muted">sys_interna</text>
+
+                  <!-- Centro: SheetVerse -->
+                  <rect x="244" y="96" width="152" height="168" fill="#122438" stroke="#3D6D9E" stroke-width="1.5" />
+                  <rect x="244" y="96" width="152" height="4" fill="#3D7EC4" />
+                  <text x="260" y="126" class="flow-mono flow-mono--accent">PONTE</text>
+                  <text x="260" y="152" class="flow-title">SheetVerse</text>
+
+                  <rect x="260" y="170" width="120" height="32" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
+                  <text x="272" y="190" class="flow-sub">Filtra tabelas</text>
+
+                  <rect x="260" y="212" width="120" height="32" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
+                  <text x="272" y="232" class="flow-sub">Limpa nomes</text>
+
+                  <!-- Destino: AppSheet -->
+                  <rect x="448" y="114" width="160" height="132" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+                  <rect x="448" y="114" width="160" height="34" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
+                  <text x="462" y="136" class="flow-title">AppSheet</text>
+
+                  <rect x="460" y="164" width="136" height="28" fill="#122438" stroke="#3D6D9E" stroke-width="1" />
+                  <rect x="460" y="164" width="4" height="28" fill="#3D7EC4" />
+                  <text x="474" y="182" class="flow-row-text flow-row-text--active">Pedidos</text>
+
+                  <rect x="460" y="202" width="136" height="28" fill="#122438" stroke="#3D6D9E" stroke-width="1" />
+                  <rect x="460" y="202" width="4" height="28" fill="#3D7EC4" />
+                  <text x="474" y="220" class="flow-row-text flow-row-text--active">Clientes</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- DATA2SQL -->
+            <article class="product-card" data-category="ferramentas">
+              <div class="product-info">
+                <div>
+                  <span class="product-cat">Ferramenta online</span>
+                  <h3 class="product-name">Data2SQL</h3>
+                  <p class="product-desc">
+                    Converta planilhas e arquivos de dados em comandos SQL prontos para importar no
+                    banco em poucos segundos, direto pelo navegador.
+                  </p>
+                  <ul class="product-bullets">
+                    <li>Identifica automaticamente os tipos de dados de cada coluna.</li>
+                    <li>Permite ajustar nomes, tipos e gerar criação de tabela e inserções prontas.</li>
+                    <li>Tudo roda no seu próprio navegador, sem enviar seus arquivos para servidores.</li>
+                  </ul>
+                </div>
+
+                <div class="product-actions">
+                  <a
+                    class="btn btn--primary btn--sm"
+                    href="https://data-2-sql.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Abrir ferramenta
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 12L12 4M6 4H12V10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="product-media"
+                data-gallery="data2sql"
+                data-product-name="Data2SQL"
+                aria-label="Galeria de telas do Data2SQL"
+              >
+                <div class="gallery-stage" data-gallery-stage></div>
+                <div class="gallery-controls" data-gallery-controls hidden>
+                  <div class="gallery-nav-group">
+                    <button class="gallery-btn" type="button" data-gallery-prev>Anterior</button>
+                    <button class="gallery-btn" type="button" data-gallery-next>Próximo</button>
+                  </div>
+                  <div class="gallery-indices" data-gallery-indices></div>
+                  <div class="gallery-nav-group">
+                    <span class="gallery-counter" data-gallery-counter></span>
+                    <button
+                      class="gallery-btn gallery-btn--right"
+                      type="button"
+                      data-gallery-expand
+                    >
+                      Ampliar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESENVOLVIMENTO PERSONALIZADO -->
+      <section
+        class="band"
+        id="sob-medida"
+        data-section-label="Sob medida"
+        aria-labelledby="servicos-heading"
+      >
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="servicos-heading">Desenvolvimento sob medida</h2>
+              <p class="band-subtitle">
+                Além dos nossos produtos, desenvolvemos projetos personalizados para resolver
+                gargalos específicos da sua rotina.
+              </p>
+            </div>
+            <a class="btn btn--primary btn--sm" href="/sob-medida/">
+              Saiba mais
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-cell">
+              <span class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 16 16">
+                  <rect x="2" y="2" width="12" height="12" />
+                  <path d="M2 6H14M6 6V14" />
+                </svg>
+              </span>
+              <h3 class="service-title">Sistemas e aplicativos</h3>
+              <p class="service-desc">
+                Criação de sistemas internos, portais e aplicativos sob medida para controle de
+                processos, equipe em campo, checklists e acompanhamento de resultados.
+              </p>
+            </article>
+
+            <article class="service-cell">
+              <span class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 16 16">
+                  <rect x="2" y="5" width="4" height="6" />
+                  <rect x="10" y="5" width="4" height="6" />
+                  <path d="M6 8H10" />
+                </svg>
+              </span>
+              <h3 class="service-title">Integrações entre sistemas</h3>
+              <p class="service-desc">
+                Conectamos ERPs, planilhas, bancos de dados e painéis para que as informações
+                circulem automaticamente, sem retrabalho nem digitação duplicada.
+              </p>
+            </article>
+
+            <article class="service-cell">
+              <span class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 16 16">
+                  <path d="M2 4H6V8H2Z" />
+                  <path d="M10 8H14V12H10Z" />
+                  <path d="M6 6H12V8" />
+                </svg>
+              </span>
+              <h3 class="service-title">Automações de processos</h3>
+              <p class="service-desc">
+                Automatizamos rotinas repetitivas, alertas, aprovações e relatórios — construindo
+                do zero ou utilizando ferramentas como Power Automate e n8n.
+              </p>
+            </article>
+
+            <article class="service-cell">
+              <span class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 16 16">
+                  <path d="M2 3H14V6H2Z" />
+                  <path d="M2 10H14V13H2Z" />
+                  <path d="M5 6V10M11 6V10" />
+                </svg>
+              </span>
+              <h3 class="service-title">Implantação e personalização</h3>
+              <p class="service-desc">
+                Colocamos qualquer ferramenta da SIXSYS para rodar na sua empresa e ajustamos
+                recursos, permissões e integrações para o jeito que sua equipe trabalha.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section
+        class="band"
+        id="contato"
+        data-section-label="Contato"
+        aria-labelledby="contato-heading"
+      >
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <h2 class="contact-title" id="contato-heading">Vamos conversar</h2>
+            <p class="contact-text">
+              Precisa de um sistema sob medida, quer integrar ferramentas ou tem interesse em algum
+              produto da SIXSYS? Envie uma mensagem por e-mail explicando o que você precisa.
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <span class="contact-label">E-mail</span>
+            <div class="contact-email-display">contato@sixsys.com.br</div>
+            <div class="contact-actions">
+              <a
+                class="btn btn--primary"
+                href="mailto:contato@sixsys.com.br?subject=Contato%20%E2%80%94%20SIXSYS"
+              >
+                Enviar e-mail
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8H13M9 4L13 8L9 12" />
+                </svg>
+              </a>
+              <button class="btn" type="button" data-copy-email="contato@sixsys.com.br">
+                Copiar e-mail
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="footer-brand" href="/">
+              <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+                <path
+                  d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+                  stroke="currentColor"
+                  stroke-width="6"
+                  stroke-linecap="butt"
+                  stroke-linejoin="miter"
+                  stroke-miterlimit="10"
+                />
+              </svg>
+              <span class="brand-name">SIXSYS</span>
+            </a>
+            <p class="footer-desc">
+              Softwares próprios, integrações e desenvolvimento sob medida.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Produtos</h2>
+            <ul class="footer-links">
+              <li><a href="/produtos/papyrus/">Papyrus</a></li>
+              <li><a href="/produtos/smart-guide/">Smart Guide</a></li>
+              <li><a href="/produtos/d1sheet/">D1Sheet</a></li>
+              <li><a href="/produtos/sheetverse/">SheetVerse</a></li>
+              <li>
+                <a
+                  href="https://data-2-sql.web.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Data2SQL
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Navegação</h2>
+            <ul class="footer-links">
+              <li><a href="#produtos">Produtos</a></li>
+              <li><a href="/sob-medida/">Desenvolvimento sob medida</a></li>
+              <li><a href="#contato">Contato</a></li>
+              <li><a href="mailto:contato@sixsys.com.br">contato@sixsys.com.br</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span>&copy; 2026 SIXSYS. Todos os direitos reservados.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox de capturas (sólido, zero blur, zero animação) -->
+    <div
+      class="lightbox"
+      id="sixsys-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lightbox-title">Produto</strong>
+          <span class="lightbox-sep">·</span>
+          <span id="lightbox-counter"></span>
+        </div>
+        <button class="btn btn--sm" id="lightbox-close" type="button">Fechar</button>
+      </div>
+      <div class="lightbox-body">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <span id="lightbox-caption"></span>
+        <div class="gallery-nav-group">
+          <button class="btn btn--sm" id="lightbox-prev" type="button">Anterior</button>
+          <button class="btn btn--sm" id="lightbox-next" type="button">Próximo</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/assets/js/i18n.js" defer></script>
+    <script src="/assets/js/screenshots-config.js" defer></script>
+    <script src="/assets/js/gallery.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

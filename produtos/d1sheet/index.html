@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D1Sheet — Conecte Cloudflare D1 ao AppSheet, Power BI e Excel | SIXSYS</title>
+    <meta
+      name="description"
+      content="D1Sheet transforma seu banco de dados Cloudflare D1 em uma API OData v4 pronta para Google AppSheet, Power BI, Excel e ferramentas corporativas, sem manter servidores 24/7."
+    />
+    <meta name="author" content="SIXSYS" />
+    <meta name="theme-color" content="#0d131b" />
+    <link rel="canonical" href="https://sixsys.com.br/produtos/d1sheet/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://sixsys.com.br/produtos/d1sheet/" />
+    <!-- <link rel="alternate" hreflang="en" href="https://sixsys.com.br/en/products/d1sheet/" /> -->
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="SIXSYS" />
+    <meta property="og:url" content="https://sixsys.com.br/produtos/d1sheet/" />
+    <meta
+      property="og:title"
+      content="D1Sheet — Conecte Cloudflare D1 ao AppSheet, Power BI e Excel | SIXSYS"
+    />
+    <meta
+      property="og:description"
+      content="Substitua planilhas lentas e servidores SQL caros: exponha o Cloudflare D1 via OData v4 direto para AppSheet, Power BI e Excel."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="D1Sheet — Cloudflare D1 para AppSheet, Power BI e Excel | SIXSYS" />
+    <meta
+      name="twitter:description"
+      content="Gateway OData v4 para conectar Cloudflare D1 a aplicativos, dashboards e planilhas."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600;700&family=Chivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/product.css" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "D1Sheet",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Cloudflare Workers",
+            "url": "https://sixsys.com.br/produtos/d1sheet/",
+            "codeRepository": "https://github.com/vieirafabiog/D1Sheet",
+            "author": {
+              "@type": "Organization",
+              "name": "SIXSYS",
+              "url": "https://sixsys.com.br/"
+            },
+            "description": "Gateway OData v4 para conectar bancos de dados Cloudflare D1 ao Google AppSheet, Microsoft Power BI, Excel e clientes REST com descoberta automática de tabelas e consultas SQL parametrizadas."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://sixsys.com.br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Produtos",
+                "item": "https://sixsys.com.br/#produtos"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "D1Sheet",
+                "item": "https://sixsys.com.br/produtos/d1sheet/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Preciso mapear cada tabela manualmente no código?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. O D1Sheet lê automaticamente a estrutura das tabelas do seu Cloudflare D1 e gera o esquema OData ($metadata) na hora."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Além do AppSheet, funciona no Power BI e no Excel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Como segue o protocolo OData v4 padrão, o mesmo endereço funciona no Google AppSheet, Microsoft Power BI, Excel (Power Query) e qualquer cliente compatível com OData."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "É seguro expor o banco D1 pela internet com o D1Sheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Toda comunicação passa por HTTPS com Basic Auth verificado em tempo constante, a senha fica salva como segredo criptografado na Cloudflare e todas as consultas SQL são compiladas com parâmetros separados."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quanto custa manter o D1Sheet rodando?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O plano gratuito da Cloudflare inclui até 5 milhões de leituras por dia no D1 e 100 mil requisições por dia nos Workers, atendendo grande parte das operações sem custo de servidor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/" aria-label="SIXSYS — Página inicial">
+          <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+            <path
+              d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+            />
+          </svg>
+          <span class="brand-name">SIXSYS</span>
+        </a>
+
+        <div class="product-switcher" data-product-switcher>
+          <button
+            class="product-switcher-btn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span>D1Sheet</span>
+            <svg class="product-switcher-chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" />
+            </svg>
+          </button>
+          <div class="product-switcher-menu" role="menu" aria-label="Outros produtos SIXSYS">
+            <a class="product-switcher-item" href="/produtos/papyrus/" role="menuitem">
+              <strong>Papyrus</strong>
+              <span>Documentos</span>
+            </a>
+            <a class="product-switcher-item" href="/produtos/smart-guide/" role="menuitem">
+              <strong>Smart Guide</strong>
+              <span>Treinamentos</span>
+            </a>
+            <a class="product-switcher-item" href="/produtos/sheetverse/" role="menuitem">
+              <strong>SheetVerse</strong>
+              <span>Dataverse</span>
+            </a>
+            <a
+              class="product-switcher-item"
+              href="https://data-2-sql.web.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+            >
+              <strong>Data2SQL</strong>
+              <span>App ↗</span>
+            </a>
+            <a class="product-switcher-item" href="/sob-medida/" role="menuitem">
+              <strong>Sob medida</strong>
+              <span>Projetos</span>
+            </a>
+            <a class="product-switcher-item product-switcher-item--all" href="/#produtos" role="menuitem">
+              <span>Ver todos os produtos</span>
+              <span>-&gt;</span>
+            </a>
+          </div>
+        </div>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          MENU
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegação do D1Sheet">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#comparativo">Antes e depois</a></li>
+            <li><a class="nav-link" href="#simulador">Simulador</a></li>
+            <li><a class="nav-link" href="#instalacao">Como usar</a></li>
+            <li><a class="nav-link nav-link--accent" href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- HERO -->
+      <section class="prod-hero" aria-labelledby="d1sheet-heading">
+        <div class="container prod-hero-grid">
+          <div class="prod-hero-main">
+            <div>
+              <nav class="breadcrumb" aria-label="Caminho">
+                <a href="/">Início</a>
+                <span aria-hidden="true">/</span>
+                <a href="/#produtos">Produtos</a>
+                <span aria-hidden="true">/</span>
+                <span class="breadcrumb-current">D1Sheet</span>
+              </nav>
+
+              <h1 class="prod-title prod-title--ide" id="d1sheet-heading">
+                <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
+                <span class="prod-ide-editor">
+                  <span
+                    class="prod-ide-word"
+                    data-ide-words="D1Sheet|AppSheet|Power BI|Excel"
+                    data-ide-primary-hold="3000"
+                    data-ide-hold="1150"
+                  >D1Sheet</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
+                </span>
+                <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
+                <span class="sr-only"> — Conecte o Cloudflare D1 direto no AppSheet, Power BI e Excel</span>
+              </h1>
+
+              <p class="prod-subtitle">
+                Conecte o Cloudflare D1 direto no AppSheet, Power BI e Excel.
+              </p>
+
+              <p class="prod-lead">
+                O D1Sheet transforma seu banco de dados Cloudflare D1 em uma fonte OData v4 pronta
+                para aplicativos, relatórios e planilhas — substituindo planilhas pesadas e
+                servidores SQL ociosos por leitura e escrita rápida na nuvem.
+              </p>
+            </div>
+
+            <div class="prod-hero-actions">
+              <a class="btn btn--primary" href="#simulador">
+                Testar simulador
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8H13M9 4L13 8L9 12" />
+                </svg>
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/vieirafabiog/D1Sheet"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver no GitHub
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 12L12 4M6 4H12V10" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#contato">Solicitar implantação</a>
+            </div>
+          </div>
+
+          <div
+            class="prod-hero-visual"
+            aria-label="Diagrama da arquitetura entre AppSheet, Power BI, Excel, D1Sheet e Cloudflare D1"
+          >
+            <svg class="prod-diagram" viewBox="0 0 600 390" fill="none" role="img">
+              <title>Fluxo completo do D1Sheet entre clientes OData e Cloudflare D1</title>
+
+              <!-- Linhas de conexão 90 graus -->
+              <path
+                id="hero-d1-c1"
+                d="M 156 88 L 186 88 L 186 176 L 214 176"
+                stroke="#3D6D9E"
+                stroke-width="2"
+              />
+              <path id="hero-d1-c2" d="M 156 176 L 214 176" stroke="#3D6D9E" stroke-width="2" />
+              <path
+                id="hero-d1-c3"
+                d="M 156 264 L 186 264 L 186 176 L 214 176"
+                stroke="#3D6D9E"
+                stroke-width="2"
+              />
+              <path id="hero-d1-db-in" d="M 386 154 L 436 154" stroke="#3D6D9E" stroke-width="2" />
+              <path id="hero-d1-db-out" d="M 436 198 L 386 198" stroke="#2A3D54" stroke-width="2" />
+
+              <!-- Pulsos quadrados lineares -->
+              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                <animateMotion dur="2.5s" begin="-0.3s" repeatCount="indefinite">
+                  <mpath href="#hero-d1-c1" />
+                </animateMotion>
+              </rect>
+              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                <animateMotion dur="2.0s" begin="-1.0s" repeatCount="indefinite">
+                  <mpath href="#hero-d1-c2" />
+                </animateMotion>
+              </rect>
+              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                <animateMotion dur="2.5s" begin="-1.6s" repeatCount="indefinite">
+                  <mpath href="#hero-d1-c3" />
+                </animateMotion>
+              </rect>
+              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
+                <animateMotion dur="1.9s" begin="-0.5s" repeatCount="indefinite">
+                  <mpath href="#hero-d1-db-in" />
+                </animateMotion>
+              </rect>
+              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#9BB0C7">
+                <animateMotion dur="2.2s" begin="-1.2s" repeatCount="indefinite">
+                  <mpath href="#hero-d1-db-out" />
+                </animateMotion>
+              </rect>
+
+              <!-- Esquerda: Clientes -->
+              <rect x="20" y="54" width="136" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+              <rect x="20" y="54" width="4" height="68" fill="#2F6DB0" />
+              <text x="36" y="83" class="flow-title">AppSheet</text>
+              <text x="36" y="103" class="flow-sub">Apps móveis e web</text>
+
+              <rect x="20" y="142" width="136" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+              <rect x="20" y="142" width="4" height="68" fill="#2F6DB0" />
+              <text x="36" y="171" class="flow-title">Power BI</text>
+              <text x="36" y="191" class="flow-sub">Relatórios e painéis</text>
+
+              <rect x="20" y="230" width="136" height="68" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+              <rect x="20" y="230" width="4" height="68" fill="#2F6DB0" />
+              <text x="36" y="259" class="flow-title">Excel</text>
+              <text x="36" y="279" class="flow-sub">Power Query</text>
+
+              <!-- Centro: D1Sheet -->
+              <rect x="214" y="80" width="172" height="192" fill="#122438" stroke="#3D6D9E" stroke-width="1.5" />
+              <rect x="214" y="80" width="172" height="4" fill="#3D7EC4" />
+              <text x="230" y="112" class="flow-title">D1Sheet</text>
+              <text x="230" y="130" class="flow-mono flow-mono--accent">GATEWAY ODATA V4</text>
+
+              <rect x="230" y="144" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
+              <text x="240" y="163" class="flow-sub">1. Valida Basic Auth</text>
+
+              <rect x="230" y="182" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
+              <text x="240" y="201" class="flow-sub">2. Compila SQL seguro</text>
+
+              <rect x="230" y="220" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
+              <text x="240" y="239" class="flow-sub">3. Gera $metadata</text>
+
+              <!-- Direita: Cloudflare D1 -->
+              <rect x="436" y="96" width="144" height="160" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+              <rect x="436" y="96" width="144" height="32" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
+              <text x="450" y="117" class="flow-title">Cloudflare D1</text>
+              <text x="450" y="152" class="flow-mono">BANCO DE DADOS</text>
+              <text x="450" y="170" class="flow-sub">SQLite na borda</text>
+              <text x="450" y="187" class="flow-sub">com resposta rápida</text>
+              <line x1="450" y1="204" x2="566" y2="204" stroke="#1E2D3F" stroke-width="1" />
+              <text x="450" y="224" class="flow-mono flow-mono--accent">5 mi leituras/dia</text>
+              <text x="450" y="240" class="flow-sub">no plano gratuito</text>
+
+              <!-- Faixa inferior informativa -->
+              <rect x="20" y="324" width="560" height="42" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
+              <text x="36" y="349" class="flow-mono">
+                HTTPS + BASIC AUTH -&gt; PARSER ODATA -&gt; SQL PARAMETRIZADO -&gt; CLOUDFLARE D1
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARATIVO ANTES E DEPOIS -->
+      <section class="band" id="comparativo" aria-labelledby="comparativo-heading">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="comparativo-heading">
+                Por que trocar planilhas e servidores SQL pesados
+              </h2>
+              <p class="band-subtitle">
+                Quando um aplicativo no AppSheet cresce, planilhas ficam lentas e bancos tradicionais
+                exigem infraestrutura fixa. O D1Sheet resolve os dois lados.
+              </p>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-head" aria-hidden="true">
+              <div class="compare-cell">Ponto</div>
+              <div class="compare-cell">Planilhas ou SQL tradicional</div>
+              <div class="compare-cell">Com Cloudflare D1 + D1Sheet</div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--topic">Volume e velocidade</div>
+              <div class="compare-cell compare-cell--before">
+                <span class="compare-mobile-label">Planilhas ou SQL tradicional</span>
+                Google Sheets perde desempenho com poucos milhares de linhas e não oferece relações
+                nem controle real de concorrência entre usuários.
+              </div>
+              <div class="compare-cell compare-cell--after">
+                <span class="compare-mobile-label">Com Cloudflare D1 + D1Sheet</span>
+                Banco relacional SQLite distribuído com sincronização rápida e
+                <strong>até 5 milhões de leituras por dia</strong> já no plano gratuito da Cloudflare.
+              </div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--topic">Custo e servidor</div>
+              <div class="compare-cell compare-cell--before">
+                <span class="compare-mobile-label">Planilhas ou SQL tradicional</span>
+                Bancos SQL comuns exigem pagar máquina ligada 24/7 mesmo sem uso, manter IP fixo e
+                abrir portas de firewall para a nuvem do Google.
+              </div>
+              <div class="compare-cell compare-cell--after">
+                <span class="compare-mobile-label">Com Cloudflare D1 + D1Sheet</span>
+                <strong>Sem servidor para gerenciar</strong>, sem porta TCP aberta e com escala
+                automática conforme o uso dos aplicativos.
+              </div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--topic">Conexão direta</div>
+              <div class="compare-cell compare-cell--before">
+                <span class="compare-mobile-label">Planilhas ou SQL tradicional</span>
+                O Cloudflare D1 não possui porta TCP direta — por conta própria, AppSheet, Power BI
+                e Excel não conseguem se conectar a ele.
+              </div>
+              <div class="compare-cell compare-cell--after">
+                <span class="compare-mobile-label">Com Cloudflare D1 + D1Sheet</span>
+                O D1Sheet expõe o banco inteiro no padrão <strong>OData v4</strong>, pronto para
+                AppSheet, Power BI, Excel (Power Query) e qualquer cliente REST.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULADOR INTERATIVO ODATA -> SQLITE -->
+      <section class="band" id="simulador" aria-labelledby="simulador-heading">
+        <div class="container" id="d1sheet-sim">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="simulador-heading">
+                Simulador OData v4 para SQLite
+              </h2>
+              <p class="band-subtitle">
+                Escolha um exemplo ou monte sua consulta abaixo para ver como o D1Sheet traduz
+                requisições OData em SQL parametrizado sobre o Cloudflare D1.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-toolbar">
+            <span class="d1-label">Operações simuladas sobre Customers, Products e Orders</span>
+
+            <div class="sim-metrics" aria-live="polite">
+              <span>Método: <strong class="sim-metric-val" id="d1-metric-method">GET</strong></span>
+              <span>Status: <strong class="sim-metric-val--accent" id="d1-metric-status">200 OK</strong></span>
+              <span>Parâmetros SQL: <strong class="sim-metric-val" id="d1-metric-params">3</strong></span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <!-- Esquerda: Presets + Construtor -->
+            <div class="sim-left">
+              <div class="sim-pane-head">
+                <span>Requisição OData</span>
+                <span>Selecione ou edite</span>
+              </div>
+
+              <div class="d1-presets" role="group" aria-label="Exemplos prontos">
+                <button class="d1-preset-btn is-active" type="button" data-d1-preset="filter" aria-pressed="true">
+                  <span>Filtrar e ordenar</span>
+                  <span class="d1-method">GET</span>
+                </button>
+                <button class="d1-preset-btn" type="button" data-d1-preset="contains" aria-pressed="false">
+                  <span>Busca com contains()</span>
+                  <span class="d1-method">GET</span>
+                </button>
+                <button class="d1-preset-btn" type="button" data-d1-preset="metadata" aria-pressed="false">
+                  <span>Esquema $metadata</span>
+                  <span class="d1-method">GET</span>
+                </button>
+                <button class="d1-preset-btn" type="button" data-d1-preset="post" aria-pressed="false">
+                  <span>Inserir registro</span>
+                  <span class="d1-method">POST</span>
+                </button>
+                <button class="d1-preset-btn" type="button" data-d1-preset="patch" aria-pressed="false">
+                  <span>Atualizar por chave</span>
+                  <span class="d1-method">PATCH</span>
+                </button>
+                <button class="d1-preset-btn" type="button" data-d1-preset="del" aria-pressed="false">
+                  <span>Remover registro</span>
+                  <span class="d1-method">DELETE</span>
+                </button>
+              </div>
+
+              <div class="d1-form">
+                <div id="d1-query-fields" class="d1-field" style="gap: 16px;">
+                  <div class="d1-field-row">
+                    <div class="d1-field">
+                      <label class="d1-label" for="d1-table">Tabela no D1</label>
+                      <select class="d1-select" id="d1-table">
+                        <option value="Customers">Customers</option>
+                        <option value="Products">Products</option>
+                        <option value="Orders">Orders</option>
+                      </select>
+                    </div>
+                    <div class="d1-field">
+                      <label class="d1-label" for="d1-top">Limite ($top)</label>
+                      <input class="d1-input" id="d1-top" type="number" min="1" max="1000" value="5" />
+                    </div>
+                  </div>
+
+                  <div class="d1-field">
+                    <label class="d1-label" for="d1-filter">Filtro ($filter)</label>
+                    <input
+                      class="d1-input"
+                      id="d1-filter"
+                      type="text"
+                      value="Balance gt 400"
+                      placeholder="Ex.: Balance gt 400 ou contains(Name,'Alice')"
+                    />
+                  </div>
+
+                  <div class="d1-field">
+                    <label class="d1-label" for="d1-orderby">Ordenação ($orderby)</label>
+                    <select class="d1-select" id="d1-orderby"></select>
+                  </div>
+
+                  <div class="d1-field">
+                    <span class="d1-label">Colunas ($select)</span>
+                    <div class="d1-col-checks" id="d1-col-checks"></div>
+                  </div>
+                </div>
+
+                <div class="d1-note" id="d1-mutation-info" hidden></div>
+              </div>
+
+              <div class="d1-url-bar">
+                <div class="code-head">
+                  <span>Requisição gerada</span>
+                  <button class="btn btn--sm" type="button" data-copy-target="d1-url-code">
+                    Copiar
+                  </button>
+                </div>
+                <div class="d1-url-code" id="d1-url-code"></div>
+              </div>
+            </div>
+
+            <!-- Direita: SQL, Resposta e Tabela -->
+            <div class="sim-right">
+              <div class="sim-tabs" role="tablist" aria-label="Visualização da saída">
+                <button
+                  class="sim-tab is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-sim-tab="sql"
+                >
+                  SQL compilado
+                </button>
+                <button
+                  class="sim-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sim-tab="response"
+                >
+                  Resposta OData
+                </button>
+                <button
+                  class="sim-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sim-tab="table"
+                >
+                  Resultado
+                </button>
+              </div>
+
+              <!-- Aba 1: SQL parametrizado -->
+              <div class="sim-panel" data-sim-panel="sql">
+                <div class="code-box">
+                  <div class="code-head">
+                    <span>SQLite gerado pelo D1Sheet</span>
+                    <button class="btn btn--sm" type="button" data-copy-target="d1-sql-out">
+                      Copiar SQL
+                    </button>
+                  </div>
+                  <pre class="code-pre" id="d1-sql-out"></pre>
+                </div>
+
+                <div class="code-box">
+                  <div class="code-head"><span>Parâmetros vinculados (bind)</span></div>
+                  <pre class="code-pre" id="d1-params-out"></pre>
+                </div>
+
+                <div class="d1-note">
+                  <strong>Proteção contra SQL Injection:</strong> nenhum valor digitado entra direto
+                  no texto da consulta — o D1Sheet analisa a expressão OData e envia os valores
+                  separadamente como parâmetros ao D1.
+                </div>
+              </div>
+
+              <!-- Aba 2: Resposta JSON ou XML -->
+              <div class="sim-panel" data-sim-panel="response" hidden>
+                <div class="code-box">
+                  <div class="code-head">
+                    <span id="d1-response-label">application/json (OData v4)</span>
+                    <button class="btn btn--sm" type="button" data-copy-target="d1-response-out">
+                      Copiar
+                    </button>
+                  </div>
+                  <pre class="code-pre" id="d1-response-out"></pre>
+                </div>
+              </div>
+
+              <!-- Aba 3: Tabela resultante -->
+              <div class="sim-panel" data-sim-panel="table" hidden>
+                <div id="d1-table-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECURSOS -->
+      <section class="band" aria-labelledby="recursos-heading">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="recursos-heading">O que já vem resolvido</h2>
+              <p class="band-subtitle">
+                Suporte completo de leitura, escrita e descoberta automática sobre o Cloudflare D1.
+              </p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-cell">
+              <h3 class="feature-title">Descoberta automática de tabelas</h3>
+              <p class="feature-desc">
+                Lê a estrutura do seu banco D1 em tempo real e gera o documento
+                <code>$metadata</code> automaticamente — criou uma tabela nova, ela já aparece.
+              </p>
+            </article>
+
+            <article class="feature-cell">
+              <h3 class="feature-title">Filtros e ordenação traduzidos</h3>
+              <p class="feature-desc">
+                Converte <code>$filter</code>, <code>$select</code>, <code>$orderby</code>,
+                <code>$top</code>, <code>$skip</code> e <code>$count</code> em consultas SQLite
+                parametrizadas diretamente na borda.
+              </p>
+            </article>
+
+            <article class="feature-cell">
+              <h3 class="feature-title">CRUD completo (leitura e escrita)</h3>
+              <p class="feature-desc">
+                Suporta <code>GET</code>, <code>POST</code> (com <code>RETURNING *</code>),
+                <code>PATCH</code> e <code>DELETE</code>, aceitando chaves como
+                <code>Customers(1)</code>, <code>Customers(Id=1)</code> ou <code>Customers/1</code>.
+              </p>
+            </article>
+
+            <article class="feature-cell">
+              <h3 class="feature-title">Paginação automática</h3>
+              <p class="feature-desc">
+                Controla o limite de registros por página (padrão 100, teto configurável) e gera
+                <code>@odata.nextLink</code> para proteger a memória e as leituras do banco.
+              </p>
+            </article>
+
+            <article class="feature-cell">
+              <h3 class="feature-title">Autenticação protegida</h3>
+              <p class="feature-desc">
+                HTTP Basic Auth sobre HTTPS com comparação criptográfica em tempo constante e senha
+                armazenada fora do código, nos segredos da Cloudflare.
+              </p>
+            </article>
+
+            <article class="feature-cell">
+              <h3 class="feature-title">Funciona em vários clientes</h3>
+              <p class="feature-desc">
+                O mesmo endereço OData v4 alimenta aplicativos no Google AppSheet, dashboards no
+                Power BI, tabelas no Excel (Power Query) e integrações REST.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO COLOCAR PARA RODAR -->
+      <section class="band" id="instalacao" aria-labelledby="instalacao-heading">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="instalacao-heading">Como colocar para rodar</h2>
+              <p class="band-subtitle">
+                Em poucos minutos seu banco Cloudflare D1 fica acessível via OData v4.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-cell">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Clonar e criar o banco D1</h3>
+              <p class="step-desc">
+                Baixe o projeto, instale as dependências e crie seu banco SQLite na Cloudflare pelo
+                Wrangler:
+              </p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>Terminal</span>
+                  <button class="btn btn--sm" type="button" data-copy-target="d1-cmd-1">Copiar</button>
+                </div>
+                <pre class="code-pre" id="d1-cmd-1">git clone https://github.com/vieirafabiog/D1Sheet.git
+cd D1Sheet
+npm install
+npx wrangler login
+npx wrangler d1 create d1sheet-db</pre>
+              </div>
+            </article>
+
+            <article class="step-cell">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Vincular no wrangler.toml</h3>
+              <p class="step-desc">
+                Cole o <code>database_id</code> retornado pelo passo anterior em
+                <code>wrangler.toml</code> e, se quiser testar com tabelas prontas, rode
+                <code>npm run db:init:remote</code>:
+              </p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>wrangler.toml</span>
+                  <button class="btn btn--sm" type="button" data-copy-target="d1-cmd-2">Copiar</button>
+                </div>
+                <pre class="code-pre" id="d1-cmd-2">[[d1_databases]]
+binding = "DB"
+database_name = "d1sheet-db"
+database_id = "SEU_DATABASE_ID"
+
+[vars]
+ODATA_SERVICE_ROOT = "/odata"
+DEFAULT_PAGE_SIZE = "100"
+MAX_PAGE_SIZE = "1000"
+BASIC_AUTH_USER = "admin"</pre>
+              </div>
+            </article>
+
+            <article class="step-cell">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Definir senha e publicar</h3>
+              <p class="step-desc">
+                Salve a senha nos segredos criptografados da Cloudflare (nunca no
+                <code>wrangler.toml</code>) e publique o Worker:
+              </p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>Terminal</span>
+                  <button class="btn btn--sm" type="button" data-copy-target="d1-cmd-3">Copiar</button>
+                </div>
+                <pre class="code-pre" id="d1-cmd-3">npx wrangler secret put BASIC_AUTH_PASS
+npm run deploy</pre>
+              </div>
+            </article>
+
+            <article class="step-cell">
+              <span class="step-num">04</span>
+              <h3 class="step-title">Conectar no AppSheet, Power BI ou Excel</h3>
+              <p class="step-desc">
+                Use a URL gerada pelo deploy seguida de <code>/odata</code>:
+              </p>
+
+              <div class="step-tabs" role="group" aria-label="Cliente de conexão">
+                <button class="step-tab is-active" type="button" data-client-tab="appsheet">
+                  Google AppSheet
+                </button>
+                <button class="step-tab" type="button" data-client-tab="bi">
+                  Power BI / Excel
+                </button>
+              </div>
+
+              <div class="form-mock" data-client-panel="appsheet">
+                <div class="form-mock-row">
+                  <span>Conector</span>
+                  <span>OData (Version V4)</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>Endpoint URL</span>
+                  <span>https://d1sheet.seu-subdominio.workers.dev/odata</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>Username</span>
+                  <span>BASIC_AUTH_USER (ex.: admin)</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>Password</span>
+                  <span>BASIC_AUTH_PASS (definida no secret)</span>
+                </div>
+              </div>
+
+              <div class="form-mock" data-client-panel="bi" hidden>
+                <div class="form-mock-row">
+                  <span>Fonte</span>
+                  <span>Obter Dados &gt; Feed OData</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>URL do Feed</span>
+                  <span>https://d1sheet.seu-subdominio.workers.dev/odata</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>Autenticação</span>
+                  <span>Básica (usuário e senha configurados)</span>
+                </div>
+                <div class="form-mock-row">
+                  <span>Tabelas</span>
+                  <span>Listadas automaticamente no navegador</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DÚVIDAS FREQUENTES -->
+      <section class="band" id="duvidas" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="band-header">
+            <div>
+              <h2 class="band-title" id="faq-heading">Dúvidas frequentes</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span>Preciso mapear cada tabela manualmente no código?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Não. O D1Sheet lê o schema do seu banco D1 automaticamente e monta o documento
+                  <code>$metadata</code> em tempo real. Basta criar ou alterar suas tabelas no D1.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Posso usar minhas próprias tabelas SQL no lugar do exemplo?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Sim. O arquivo <code>schema.sql</code> é apenas para teste rápido. Você pode
+                  aplicar seu próprio arquivo SQL no banco usando
+                  <code>npx wrangler d1 execute DB --remote --file=seu_schema.sql</code>.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Funciona para leitura e escrita no AppSheet?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Sim. Além de listar, filtrar e ordenar dados (<code>GET</code>), o D1Sheet suporta
+                  criação (<code>POST</code>), atualização (<code>PATCH</code>) e exclusão
+                  (<code>DELETE</code>) diretamente no Cloudflare D1.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Quanto custa manter o Cloudflare D1 + D1Sheet?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  O código é aberto no GitHub e a camada gratuita da Cloudflare oferece até 5
+                  milhões de leituras por dia no D1 e 100 mil requisições por dia nos Workers —
+                  cobrindo muitos aplicativos internos e relatórios com custo zero de servidor.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="band" id="contato" aria-labelledby="contato-heading">
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <h2 class="contact-title" id="contato-heading">
+              Quer migrar suas planilhas para Cloudflare D1 com o D1Sheet?
+            </h2>
+            <p class="contact-text">
+              Se precisar de ajuda para modelar o banco, migrar dados do Google Sheets ou conectar
+              seus apps no AppSheet e relatórios no Power BI, envie um e-mail.
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <span class="contact-label">E-mail</span>
+            <div class="contact-email-display">contato@sixsys.com.br</div>
+            <div class="contact-actions">
+              <a
+                class="btn btn--primary"
+                href="mailto:contato@sixsys.com.br?subject=Implanta%C3%A7%C3%A3o%20do%20D1Sheet%20%E2%80%94%20SIXSYS"
+              >
+                Enviar e-mail
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8H13M9 4L13 8L9 12" />
+                </svg>
+              </a>
+              <button class="btn" type="button" data-copy-email="contato@sixsys.com.br">
+                Copiar e-mail
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="footer-brand" href="/">
+              <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+                <path
+                  d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+                  stroke="currentColor"
+                  stroke-width="6"
+                  stroke-linecap="butt"
+                  stroke-linejoin="miter"
+                  stroke-miterlimit="10"
+                />
+              </svg>
+              <span class="brand-name">SIXSYS</span>
+            </a>
+            <p class="footer-desc">
+              Softwares próprios, integrações e desenvolvimento sob medida.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Produtos</h2>
+            <ul class="footer-links">
+              <li><a href="/produtos/papyrus/">Papyrus</a></li>
+              <li><a href="/produtos/smart-guide/">Smart Guide</a></li>
+              <li><a href="/produtos/d1sheet/">D1Sheet</a></li>
+              <li><a href="/produtos/sheetverse/">SheetVerse</a></li>
+              <li>
+                <a
+                  href="https://data-2-sql.web.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Data2SQL
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">D1Sheet</h2>
+            <ul class="footer-links">
+              <li><a href="#comparativo">Antes e depois</a></li>
+              <li><a href="#simulador">Simulador</a></li>
+              <li><a href="#instalacao">Como usar</a></li>
+              <li><a href="/sob-medida/">Desenvolvimento sob medida</a></li>
+              <li>
+                <a
+                  href="https://github.com/vieirafabiog/D1Sheet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repositório no GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span>&copy; 2026 SIXSYS. Todos os direitos reservados.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/i18n.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/d1sheet-sim.js" defer></script>
+  </body>
+</html>

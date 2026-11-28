@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Substitua pelo seu dominio final quando publicar no Cloudflare Pages
+Sitemap: https://sixsys.com.br/sitemap.xml
