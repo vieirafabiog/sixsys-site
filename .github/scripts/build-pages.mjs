@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const basePath = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+const assetVersion = (process.env.GITHUB_SHA || "").slice(0, 8);
 const outDir = path.resolve("_site");
 const exclude = new Set([".git", ".github", "_site", ".gitignore"]);
 
@@ -25,25 +26,34 @@ function copyTree(src, dst) {
 copyTree(".", outDir);
 fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 
-if (basePath) {
-  function rewriteDir(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        rewriteDir(full);
-      } else if (entry.name.endsWith(".html")) {
-        let content = fs.readFileSync(full, "utf8");
+function rewriteDir(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      rewriteDir(full);
+    } else if (entry.name.endsWith(".html")) {
+      let content = fs.readFileSync(full, "utf8");
+      if (basePath) {
         content = content.replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`);
-        fs.writeFileSync(full, content, "utf8");
-      } else if (entry.name === "screenshots-config.js") {
-        let content = fs.readFileSync(full, "utf8");
-        content = content.replace(/"\/assets\//g, `"${basePath}/assets/`);
-        fs.writeFileSync(full, content, "utf8");
       }
+      if (assetVersion) {
+        content = content.replace(
+          /(href|src)="([^"]*\/assets\/(?:css|js)\/[^"?]+\.(?:css|js))"/g,
+          `$1="$2?v=${assetVersion}"`
+        );
+      }
+      fs.writeFileSync(full, content, "utf8");
+    } else if (entry.name === "screenshots-config.js" && basePath) {
+      let content = fs.readFileSync(full, "utf8");
+      content = content.replace(/"\/assets\//g, `"${basePath}/assets/`);
+      fs.writeFileSync(full, content, "utf8");
     }
   }
+}
+
+if (basePath || assetVersion) {
   rewriteDir(outDir);
-  console.log(`Built _site/ with GitHub Pages basePath: ${basePath}`);
+  console.log(`Built _site/ (basePath=${basePath || "/"}, v=${assetVersion || "none"})`);
 } else {
-  console.log("Built _site/ for root deployment (no basePath rewrite needed).");
+  console.log("Built _site/ for root deployment.");
 }
