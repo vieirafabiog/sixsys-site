@@ -1,50 +1,211 @@
 /* ==========================================================================
-   SIXSYS Design System — Tokens
-   Dark bluish-slate system palette. Strictly 0px radius, zero blur, zero motion.
+   SIXSYS Design System — Material Design 3 Tokens Globais
+   Idêntico ao /Core: Superfícies Light Clean (padrão) e Dark Blue Clean.
    ========================================================================== */
 
 :root {
-  /* Palette: dark bluish-gray system */
-  --bg-canvas: #0d131b;
-  --bg-surface: #121b26;
-  --bg-elevated: #182433;
-  --bg-hover: #1f2f42;
-  --bg-inverted: #e8f0f8;
+  /* Material Design 3 — Superfícies Dark Blue */
+  --md-sys-color-background: #0b111a;
+  --md-sys-color-surface-container-lowest: #080d14;
+  --md-sys-color-surface-container-low: #101824;
+  --md-sys-color-surface-container: #131d2b;
+  --md-sys-color-surface-container-default: #131d2b;
+  --md-sys-color-surface-container-high: #182536;
+  --md-sys-color-surface-container-highest: #1e2d42;
 
-  /* Structural borders */
-  --border-subtle: #1e2d3f;
-  --border-default: #2a3d54;
-  --border-strong: #466384;
+  /* Material Design 3 — Tipografia & Acento */
+  --md-sys-color-on-surface: #e6eef8;
+  --md-sys-color-on-surface-variant: #98aec7;
+  --md-sys-color-primary: #4d8ee0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #173254;
+  --md-sys-color-on-primary-container: #bcd8fc;
 
-  /* Typography colors */
-  --text-primary: #e8f0f8;
-  --text-secondary: #9bb0c7;
-  --text-muted: #6c829b;
-  --text-inverted: #0d131b;
+  /* Material Design 3 — Contornos & Estados */
+  --md-sys-color-outline: #324660;
+  --md-sys-color-outline-variant: #1e2c3e;
+  --md-sys-state-hover: rgba(124, 180, 237, 0.08);
+  --md-sys-state-focus: rgba(77, 142, 224, 0.16);
 
-  /* System steel-blue accent */
+  /* Material Design 3 — Elevações e Superfícies Flutuantes */
+  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --md-sys-elevation-2: 0 4px 14px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --md-sys-elevation-3: 0 12px 30px rgba(0, 0, 0, 0.52), 0 4px 12px rgba(0, 0, 0, 0.34);
+  --md-sys-surface-floating: rgba(16, 25, 38, 0.84);
+  --md-sys-surface-blur: blur(18px) saturate(160%);
+  --md-sys-surface-floating-border: rgba(148, 184, 224, 0.18);
+  --md-sys-surface-floating-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sx-topbar-fade-top: rgba(11, 17, 26, 0.94);
+  --sx-topbar-fade-mid: rgba(11, 17, 26, 0.78);
+  --sx-topbar-fade-end: rgba(11, 17, 26, 0);
+
+  /* Material Design 3 — Compact Shape Scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius: var(--radius-sm);
+
+  /* Material Design 3 — Motion */
+  --motion-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Aliases — Superfícies */
+  --bg-canvas: var(--md-sys-color-background);
+  --bg-surface: var(--md-sys-color-surface-container);
+  --bg-elevated: var(--md-sys-color-surface-container-high);
+  --bg-input: var(--md-sys-color-surface-container-lowest);
+  --bg-hover: var(--md-sys-color-surface-container-highest);
+  --bg-inverted: #e6eef8;
+  --bg-backdrop: rgba(6, 10, 15, 0.8);
+
+  /* Aliases — Bordas */
+  --border-subtle: var(--md-sys-color-outline-variant);
+  --border-default: #26384e;
+  --border-strong: var(--md-sys-color-outline);
+
+  /* Aliases — Tipografia */
+  --text-primary: var(--md-sys-color-on-surface);
+  --text-secondary: var(--md-sys-color-on-surface-variant);
+  --text-muted: #6e85a0;
+  --text-inverted: #0b111a;
+  --text-on-accent: var(--md-sys-color-on-primary);
+
+  /* Aliases — Acento principal (Azul-aço SIXSYS) */
   --accent: #2f6db0;
   --accent-hover: #3d7ec4;
-  --accent-bright: #7cb4ed;
-  --accent-surface: #122438;
-  --accent-border: #3d6d9e;
+  --accent-bright: var(--md-sys-color-primary);
+  --accent-surface: var(--md-sys-color-primary-container);
+  --accent-border: #3a6899;
 
-  /* Typography */
-  --font-display: "Chivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Chivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Chivo Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  /* Semântica de status */
+  --status-ok: #46b27c;
+  --status-ok-bg: #10261d;
+  --status-ok-border: #256447;
+  --status-ok-text: #a6e3c2;
 
-  /* Layout */
-  --container-max: 1320px;
-  --header-height: 60px;
+  --status-warn: #d9a043;
+  --status-warn-bg: #292011;
+  --status-warn-border: #6b5020;
+  --status-warn-text: #f0cf92;
 
-  /* Spacing scale */
+  --status-danger: #d96464;
+  --status-danger-bg: #2b1418;
+  --status-danger-border: #6e2b34;
+  --status-danger-text: #f4b6b6;
+
+  /* Famílias tipográficas (Core) */
+  --font-display: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Escala tipográfica */
+  --text-2xs: 0.7rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-md: 0.9rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.05rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  /* Escala de espaçamento */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 36px;
+
+  /* Layout full-width responsivo */
+  --page-gutter: clamp(14px, 2.2vw, 28px);
+  --control-height: 34px;
+  --control-height-sm: 28px;
+  --topbar-height: 58px;
+  --header-height: var(--topbar-height);
+
+  /* Camadas */
+  --z-topbar: 120;
+  --z-dropdown: 200;
+  --z-drawer: 320;
+  --z-modal: 400;
+}
+
+:root[data-theme="light"] {
+  /* Material Design 3 — Superfícies corporativas claras (plano único + superfícies limpas) */
+  --md-sys-color-background: #eef2f6;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #eef2f6;
+  --md-sys-color-surface-container: #ffffff;
+  --md-sys-color-surface-container-default: #ffffff;
+  --md-sys-color-surface-container-high: #e6ecf3;
+  --md-sys-color-surface-container-highest: #dbe4ef;
+
+  --md-sys-color-on-surface: #111c2a;
+  --md-sys-color-on-surface-variant: #445a73;
+  --md-sys-color-primary: #2563a8;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e3effc;
+  --md-sys-color-on-primary-container: #143f70;
+
+  --md-sys-color-outline: #9cb0c8;
+  --md-sys-color-outline-variant: #dce4ee;
+  --md-sys-state-hover: rgba(37, 99, 168, 0.06);
+  --md-sys-state-focus: rgba(37, 99, 168, 0.12);
+
+  --md-sys-elevation-1: 0 1px 3px rgba(17, 28, 42, 0.08), 0 1px 2px rgba(17, 28, 42, 0.05);
+  --md-sys-elevation-2: 0 4px 14px rgba(17, 28, 42, 0.12), 0 2px 5px rgba(17, 28, 42, 0.06);
+  --md-sys-elevation-3: 0 12px 28px rgba(17, 28, 42, 0.16), 0 4px 10px rgba(17, 28, 42, 0.08);
+  --md-sys-surface-floating: rgba(255, 255, 255, 0.86);
+  --md-sys-surface-blur: blur(18px) saturate(160%);
+  --md-sys-surface-floating-border: rgba(17, 28, 42, 0.1);
+  --md-sys-surface-floating-shadow: 0 10px 28px rgba(17, 28, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --sx-topbar-fade-top: rgba(238, 242, 246, 0.94);
+  --sx-topbar-fade-mid: rgba(238, 242, 246, 0.78);
+  --sx-topbar-fade-end: rgba(238, 242, 246, 0);
+
+  /* Aliases — Superfícies */
+  --bg-canvas: var(--md-sys-color-background);
+  --bg-surface: var(--md-sys-color-surface-container);
+  --bg-elevated: var(--md-sys-color-surface-container-high);
+  --bg-input: var(--md-sys-color-surface-container-lowest);
+  --bg-hover: var(--md-sys-color-surface-container-highest);
+  --bg-inverted: #101925;
+  --bg-backdrop: rgba(16, 25, 37, 0.56);
+
+  /* Bordas */
+  --border-subtle: var(--md-sys-color-outline-variant);
+  --border-default: #c6d2e1;
+  --border-strong: var(--md-sys-color-outline);
+
+  /* Tipografia */
+  --text-primary: var(--md-sys-color-on-surface);
+  --text-secondary: var(--md-sys-color-on-surface-variant);
+  --text-muted: #657b93;
+  --text-inverted: #f5f8fc;
+  --text-on-accent: var(--md-sys-color-on-primary);
+
+  /* Acento SIXSYS */
+  --accent: #2563a8;
+  --accent-hover: #1d518b;
+  --accent-bright: var(--md-sys-color-primary);
+  --accent-surface: var(--md-sys-color-primary-container);
+  --accent-border: #8fb6e2;
+
+  /* Semântica de status */
+  --status-ok: #1f8a57;
+  --status-ok-bg: #e9f7f0;
+  --status-ok-border: #9ad7b9;
+  --status-ok-text: #16653f;
+
+  --status-warn: #b47714;
+  --status-warn-bg: #fdf5e7;
+  --status-warn-border: #e7c687;
+  --status-warn-text: #855509;
+
+  --status-danger: #c03939;
+  --status-danger-bg: #fdecec;
+  --status-danger-border: #eab1b1;
+  --status-danger-text: #8f2222;
 }

@@ -1,26 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 — Rota não encontrada | SIXSYS</title>
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0d1218" />
+    <meta name="theme-color" content="#eef2f6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Chivo:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&display=block"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sixsys_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute("content", t === "light" ? "#eef2f6" : "#0b111a");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand-link" href="/" aria-label="SIXSYS — Página inicial">
-          <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+    <header class="sx-topbar">
+      <div class="sx-topbar-left">
+        <a class="sx-brand" href="/" aria-label="SIXSYS — Página inicial">
+          <svg class="sx-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
             <path
               d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
               stroke="currentColor"
@@ -30,19 +48,40 @@
               stroke-miterlimit="10"
             />
           </svg>
-          <span class="brand-name">SIXSYS</span>
+          <span class="sx-brand-name">SIXSYS</span>
         </a>
+      </div>
+      <div class="sx-topbar-right">
+        <button
+          class="sx-theme-btn"
+          type="button"
+          data-theme-toggle
+          title="Mudar para tema escuro"
+          aria-label="Mudar para tema escuro"
+        >
+          <span class="material-symbols-rounded" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
       </div>
     </header>
     <main class="stub-main">
-      <div class="container stub-panel">
-        <p class="stub-kicker">404</p>
-        <h1 class="stub-title">Página não encontrada.</h1>
-        <p class="stub-text">O endereço acessado não existe.</p>
-        <div class="stub-actions">
-          <a class="btn btn--primary" href="/">Voltar para o início</a>
+      <div class="container">
+        <div class="stub-card">
+          <div class="sx-inline">
+            <span class="sx-mod-code">HTTP 404</span>
+            <span class="sx-tag sx-tag--danger">Rota não encontrada</span>
+          </div>
+          <h1 class="stub-title">Página não encontrada.</h1>
+          <p class="stub-text">O endereço acessado não existe.</p>
+          <div class="stub-actions">
+            <a class="sx-btn sx-btn--primary" href="/">
+              <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">home</span>
+              <span>Voltar para o início</span>
+            </a>
+          </div>
         </div>
       </div>
     </main>
+    <script src="/assets/js/i18n.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
   </body>
 </html>

@@ -51,6 +51,9 @@
 
   if (lightbox) {
     lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (ev) {
+      if (ev.target === lightbox) closeLightbox();
+    });
     lightboxPrev.addEventListener("click", function () {
       if (!activeLightbox) return;
       activeLightbox.index =

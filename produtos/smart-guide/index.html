@@ -1,27 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Guide — SIXSYS</title>
+    <title>Smart Guide — Treinamentos e Manuais Visuais | SIXSYS</title>
+    <meta
+      name="description"
+      content="Smart Guide é a plataforma da SIXSYS para criar treinamentos corporativos, guias passo a passo com imagens, acesso por QR Code e exportação em PDF."
+    />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0d1218" />
+    <meta name="theme-color" content="#eef2f6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600;700&family=Chivo:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&display=block"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sixsys_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute("content", t === "light" ? "#eef2f6" : "#0b111a");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/product.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand-link" href="/" aria-label="SIXSYS — Página inicial">
-          <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <header class="sx-topbar">
+      <div class="sx-topbar-left">
+        <a class="sx-brand" href="/" aria-label="SIXSYS — Página inicial">
+          <svg class="sx-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
             <path
               d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
               stroke="currentColor"
@@ -31,76 +55,170 @@
               stroke-miterlimit="10"
             />
           </svg>
-          <span class="brand-name">SIXSYS</span>
+          <span class="sx-brand-name">SIXSYS</span>
         </a>
 
-        <div class="product-switcher" data-product-switcher>
+        <div class="sx-mod-switcher" data-product-switcher>
           <button
-            class="product-switcher-btn"
+            class="sx-mod-switcher-btn"
             type="button"
-            aria-haspopup="true"
+            aria-haspopup="menu"
             aria-expanded="false"
           >
+            <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
+            <span class="sx-mod-code">SIX.LMS</span>
             <span>Smart Guide</span>
-            <svg class="product-switcher-chevron" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4 6L8 10L12 6" />
-            </svg>
+            <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>
           </button>
-          <div class="product-switcher-menu" role="menu" aria-label="Outros produtos SIXSYS">
-            <a class="product-switcher-item" href="/produtos/papyrus/" role="menuitem">
-              <strong>Papyrus</strong>
-              <span>Documentos</span>
+
+          <div class="sx-mod-switcher-menu" role="menu" aria-label="Outros produtos SIXSYS">
+            <a class="sx-mod-switcher-item" href="/produtos/papyrus/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Papyrus</strong><span class="sx-mod-code">SIX.DOC</span></div>
+                <span>Documentos e aprovações</span>
+              </div>
             </a>
-            <a class="product-switcher-item" href="/produtos/d1sheet/" role="menuitem">
-              <strong>D1Sheet</strong>
-              <span>Cloudflare D1</span>
+            <a class="sx-mod-switcher-item is-active" href="/produtos/smart-guide/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Smart Guide</strong><span class="sx-mod-code">SIX.LMS</span></div>
+                <span>Treinamentos e manuais</span>
+              </div>
             </a>
-            <a class="product-switcher-item" href="/produtos/sheetverse/" role="menuitem">
-              <strong>SheetVerse</strong>
-              <span>Dataverse</span>
+            <a class="sx-mod-switcher-item" href="/produtos/d1sheet/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">database</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>D1Sheet</strong><span class="sx-mod-code">SIX.D1</span></div>
+                <span>Cloudflare D1 via OData v4</span>
+              </div>
+            </a>
+            <a class="sx-mod-switcher-item" href="/produtos/sheetverse/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">hub</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>SheetVerse</strong><span class="sx-mod-code">SIX.SV</span></div>
+                <span>AppSheet + Dataverse</span>
+              </div>
             </a>
             <a
-              class="product-switcher-item"
+              class="sx-mod-switcher-item"
               href="https://data-2-sql.web.app/"
               target="_blank"
               rel="noopener noreferrer"
               role="menuitem"
             >
-              <strong>Data2SQL</strong>
-              <span>App ↗</span>
+              <span class="material-symbols-rounded" aria-hidden="true">table_convert</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Data2SQL</strong><span class="sx-mod-code">SIX.SQL</span></div>
+                <span>Planilhas para SQL</span>
+              </div>
+              <span class="material-symbols-rounded sx-mod-chevron" aria-hidden="true">open_in_new</span>
             </a>
-            <a class="product-switcher-item" href="/sob-medida/" role="menuitem">
-              <strong>Sob medida</strong>
-              <span>Projetos</span>
+            <div class="sx-mod-switcher-divider" role="separator"></div>
+            <a class="sx-mod-switcher-item" href="/sob-medida/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">handyman</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Sob medida</strong><span class="sx-mod-code">SIX.DEV</span></div>
+                <span>Projetos personalizados</span>
+              </div>
             </a>
-            <a class="product-switcher-item product-switcher-item--all" href="/#produtos" role="menuitem">
-              <span>Ver todos os produtos</span>
-              <span>-&gt;</span>
+            <a class="sx-mod-switcher-item" href="/#produtos" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">apps</span>
+              <div class="sx-mod-switcher-item-text">
+                <strong>Ver todos os produtos</strong>
+                <span>Voltar à visão geral</span>
+              </div>
             </a>
           </div>
         </div>
       </div>
+
+      <div class="sx-topbar-right">
+        <nav class="sx-topbar-nav" aria-label="Navegação">
+          <a class="sx-topbar-action" href="/#produtos">Produtos</a>
+          <a class="sx-topbar-action" href="/sob-medida/">Sob medida</a>
+          <a class="sx-topbar-action sx-topbar-action--cta" href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Smart%20Guide">
+            <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+            <span>Contato</span>
+          </a>
+        </nav>
+
+        <button
+          class="sx-theme-btn"
+          type="button"
+          data-theme-toggle
+          title="Mudar para tema escuro"
+          aria-label="Mudar para tema escuro"
+        >
+          <span class="material-symbols-rounded" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button
+          class="sx-mobile-menu-btn"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menu"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+        </button>
+      </div>
     </header>
-    <main class="stub-main">
-      <div class="container stub-panel">
-        <h1 class="stub-title prod-title--ide">
-          <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
-          <span class="prod-ide-editor">
-            <span
-              class="prod-ide-word"
-              data-ide-words="Smart Guide|Treinamentos|Manuais|Equipes"
-              data-ide-primary-hold="3000"
-              data-ide-hold="1150"
-            >Smart Guide</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
-          </span>
-          <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
-        </h1>
-        <p class="stub-text">Página do produto em breve.</p>
-        <div class="stub-actions">
-          <a class="btn btn--primary" href="/#produtos">Voltar para produtos</a>
+
+    <div class="sx-sidebar-backdrop" id="mobile-backdrop" hidden aria-hidden="true"></div>
+    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu" aria-hidden="true">
+      <div class="sx-drawer-head">
+        <span class="sx-brand-name">SIXSYS</span>
+        <button class="sx-mobile-close-btn" type="button" data-mobile-close aria-label="Fechar menu">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="sx-drawer-section">
+        <span class="sx-drawer-label">Navegação</span>
+        <a class="sx-nav-item" href="/">Visão Geral</a>
+        <a class="sx-nav-item" href="/#produtos">Produtos</a>
+        <a class="sx-nav-item" href="/sob-medida/">Sob medida</a>
+      </div>
+    </aside>
+
+    <main class="stub-main" id="conteudo-principal">
+      <div class="container">
+        <div class="stub-card">
+          <div class="sx-inline">
+            <span class="sx-mod-code">SIX.LMS</span>
+            <span class="sx-tag sx-tag--warn">Em construção</span>
+          </div>
+          <h1 class="stub-title prod-title--ide">
+            <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
+            <span class="prod-ide-editor">
+              <span
+                class="prod-ide-word"
+                data-ide-words="Smart Guide|Treinamentos|Manuais|Equipes"
+                data-ide-primary-hold="3000"
+                data-ide-hold="1150"
+              >Smart Guide</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
+            </span>
+            <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
+          </h1>
+          <p class="stub-text">Página do produto em breve.</p>
+          <div class="stub-actions">
+            <a class="sx-btn sx-btn--primary" href="/#produtos">
+              <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_back</span>
+              <span>Voltar para produtos</span>
+            </a>
+            <a
+              class="sx-btn sx-btn--tonal"
+              href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Smart%20Guide"
+            >
+              Falar sobre o Smart Guide
+            </a>
+          </div>
         </div>
       </div>
     </main>
+
+    <script src="/assets/js/i18n.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
   </body>
 </html>

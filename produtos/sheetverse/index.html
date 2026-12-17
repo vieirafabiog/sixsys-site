@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,15 @@
       name="description"
       content="SheetVerse é um proxy OData v4 da SIXSYS para integrar Google AppSheet ao Microsoft Dataverse com autenticação simplificada, filtragem de tabelas em tempo real e nomes amigáveis."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta name="author" content="SIXSYS" />
-    <meta name="theme-color" content="#0d131b" />
+    <meta name="theme-color" content="#eef2f6" />
     <link rel="canonical" href="https://sixsys.com.br/produtos/sheetverse/" />
     <link rel="alternate" hreflang="pt-BR" href="https://sixsys.com.br/produtos/sheetverse/" />
-    <!-- <link rel="alternate" hreflang="en" href="https://sixsys.com.br/en/products/sheetverse/" /> -->
+    <link rel="alternate" hreflang="x-default" href="https://sixsys.com.br/produtos/sheetverse/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -40,9 +44,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600;700&family=Chivo:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&display=block"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sixsys_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute("content", t === "light" ? "#eef2f6" : "#0b111a");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -134,10 +155,10 @@
   <body>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand-link" href="/" aria-label="SIXSYS — Página inicial">
-          <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+    <header class="sx-topbar">
+      <div class="sx-topbar-left">
+        <a class="sx-brand" href="/" aria-label="SIXSYS — Página inicial">
+          <svg class="sx-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
             <path
               d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
               stroke="currentColor"
@@ -147,285 +168,356 @@
               stroke-miterlimit="10"
             />
           </svg>
-          <span class="brand-name">SIXSYS</span>
+          <span class="sx-brand-name">SIXSYS</span>
         </a>
 
-        <div class="product-switcher" data-product-switcher>
+        <div class="sx-mod-switcher" data-product-switcher>
           <button
-            class="product-switcher-btn"
+            class="sx-mod-switcher-btn"
             type="button"
-            aria-haspopup="true"
+            aria-haspopup="menu"
             aria-expanded="false"
           >
+            <span class="material-symbols-rounded" aria-hidden="true">hub</span>
+            <span class="sx-mod-code">SIX.SV</span>
             <span>SheetVerse</span>
-            <svg class="product-switcher-chevron" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4 6L8 10L12 6" />
-            </svg>
+            <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>
           </button>
-          <div class="product-switcher-menu" role="menu" aria-label="Outros produtos SIXSYS">
-            <a class="product-switcher-item" href="/produtos/papyrus/" role="menuitem">
-              <strong>Papyrus</strong>
-              <span>Documentos</span>
+
+          <div class="sx-mod-switcher-menu" role="menu" aria-label="Produtos SIXSYS">
+            <a class="sx-mod-switcher-item" href="/produtos/papyrus/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Papyrus</strong><span class="sx-mod-code">SIX.DOC</span></div>
+                <span>Documentos e aprovações</span>
+              </div>
             </a>
-            <a class="product-switcher-item" href="/produtos/smart-guide/" role="menuitem">
-              <strong>Smart Guide</strong>
-              <span>Treinamentos</span>
+            <a class="sx-mod-switcher-item" href="/produtos/smart-guide/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Smart Guide</strong><span class="sx-mod-code">SIX.LMS</span></div>
+                <span>Treinamentos e manuais</span>
+              </div>
             </a>
-            <a class="product-switcher-item" href="/produtos/d1sheet/" role="menuitem">
-              <strong>D1Sheet</strong>
-              <span>Cloudflare D1</span>
+            <a class="sx-mod-switcher-item" href="/produtos/d1sheet/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">database</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>D1Sheet</strong><span class="sx-mod-code">SIX.D1</span></div>
+                <span>Cloudflare D1 via OData v4</span>
+              </div>
+            </a>
+            <a class="sx-mod-switcher-item is-active" href="/produtos/sheetverse/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">hub</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>SheetVerse</strong><span class="sx-mod-code">SIX.SV</span></div>
+                <span>AppSheet + Dataverse</span>
+              </div>
             </a>
             <a
-              class="product-switcher-item"
+              class="sx-mod-switcher-item"
               href="https://data-2-sql.web.app/"
               target="_blank"
               rel="noopener noreferrer"
               role="menuitem"
             >
-              <strong>Data2SQL</strong>
-              <span>App ↗</span>
+              <span class="material-symbols-rounded" aria-hidden="true">table_convert</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Data2SQL</strong><span class="sx-mod-code">SIX.SQL</span></div>
+                <span>Planilhas para SQL</span>
+              </div>
+              <span class="material-symbols-rounded sx-mod-chevron" aria-hidden="true">open_in_new</span>
             </a>
-            <a class="product-switcher-item" href="/sob-medida/" role="menuitem">
-              <strong>Sob medida</strong>
-              <span>Projetos</span>
+            <div class="sx-mod-switcher-divider" role="separator"></div>
+            <a class="sx-mod-switcher-item" href="/sob-medida/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">handyman</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Sob medida</strong><span class="sx-mod-code">SIX.DEV</span></div>
+                <span>Projetos personalizados</span>
+              </div>
             </a>
-            <a class="product-switcher-item product-switcher-item--all" href="/#produtos" role="menuitem">
-              <span>Ver todos os produtos</span>
-              <span>-&gt;</span>
+            <a class="sx-mod-switcher-item" href="/#produtos" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">apps</span>
+              <div class="sx-mod-switcher-item-text">
+                <strong>Ver todos os produtos</strong>
+                <span>Voltar à visão geral</span>
+              </div>
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="sx-topbar-right">
+        <nav class="sx-topbar-nav" aria-label="Navegação do SheetVerse">
+          <a class="sx-topbar-action" href="#comparativo">Antes e depois</a>
+          <a class="sx-topbar-action" href="#simulador">Simulador</a>
+          <a class="sx-topbar-action" href="#instalacao">Como usar</a>
+          <a class="sx-topbar-action sx-topbar-action--cta" href="#contato">
+            <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+            <span>Contato</span>
+          </a>
+        </nav>
 
         <button
-          class="mobile-menu-btn"
+          class="sx-theme-btn"
+          type="button"
+          data-theme-toggle
+          title="Mudar para tema escuro"
+          aria-label="Mudar para tema escuro"
+        >
+          <span class="material-symbols-rounded" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button
+          class="sx-mobile-menu-btn"
           type="button"
           data-menu-toggle
           aria-expanded="false"
-          aria-controls="site-nav"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menu"
         >
-          MENU
+          <span class="material-symbols-rounded" aria-hidden="true">menu</span>
         </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Navegação do SheetVerse">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="#comparativo">Antes e depois</a></li>
-            <li><a class="nav-link" href="#simulador">Simulador</a></li>
-            <li><a class="nav-link" href="#instalacao">Como usar</a></li>
-            <li><a class="nav-link nav-link--accent" href="#contato">Contato</a></li>
-          </ul>
-        </nav>
       </div>
     </header>
+
+    <div class="sx-sidebar-backdrop" id="mobile-backdrop" hidden aria-hidden="true"></div>
+    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu do SheetVerse" aria-hidden="true">
+      <div class="sx-drawer-head">
+        <span class="sx-brand-name">SIXSYS</span>
+        <button class="sx-mobile-close-btn" type="button" data-mobile-close aria-label="Fechar menu">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="sx-drawer-section">
+        <span class="sx-drawer-label">Nesta página</span>
+        <a class="sx-nav-item" href="#comparativo">Antes e depois</a>
+        <a class="sx-nav-item" href="#simulador">Simulador</a>
+        <a class="sx-nav-item" href="#instalacao">Como usar</a>
+        <a class="sx-nav-item" href="#duvidas">Dúvidas frequentes</a>
+        <a class="sx-nav-item" href="#contato">Contato</a>
+      </div>
+      <div class="sx-drawer-section">
+        <span class="sx-drawer-label">Ecossistema</span>
+        <a class="sx-nav-item" href="/">Visão Geral</a>
+        <a class="sx-nav-item" href="/produtos/d1sheet/">D1Sheet</a>
+        <a class="sx-nav-item" href="/sob-medida/">Sob medida</a>
+      </div>
+    </aside>
 
     <main id="conteudo-principal">
       <!-- HERO -->
       <section class="prod-hero" aria-labelledby="sheetverse-heading">
-        <div class="container prod-hero-grid">
-          <div class="prod-hero-main">
-            <div>
-              <nav class="breadcrumb" aria-label="Caminho">
-                <a href="/">Início</a>
-                <span aria-hidden="true">/</span>
-                <a href="/#produtos">Produtos</a>
-                <span aria-hidden="true">/</span>
-                <span class="breadcrumb-current">SheetVerse</span>
-              </nav>
+        <div class="container">
+          <div class="prod-hero-card">
+            <div class="prod-hero-main">
+              <div>
+                <nav class="sx-breadcrumbs" aria-label="Caminho">
+                  <a href="/">Início</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="/#produtos">Produtos</a>
+                  <span aria-hidden="true">/</span>
+                  <span class="sx-breadcrumbs-current">SheetVerse</span>
+                </nav>
 
-              <h1 class="prod-title prod-title--ide" id="sheetverse-heading">
-                <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
-                <span class="prod-ide-editor">
-                  <span
-                    class="prod-ide-word"
-                    data-ide-words="SheetVerse|Dataverse|AppSheet|Integração"
-                    data-ide-primary-hold="3000"
-                    data-ide-hold="1150"
-                  >SheetVerse</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
-                </span>
-                <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
-                <span class="sr-only"> — Use o Microsoft Dataverse no Google AppSheet sem travamentos</span>
-              </h1>
+                <h1 class="prod-title prod-title--ide" id="sheetverse-heading">
+                  <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
+                  <span class="prod-ide-editor">
+                    <span
+                      class="prod-ide-word"
+                      data-ide-words="SheetVerse|Dataverse|AppSheet|Integração"
+                      data-ide-primary-hold="3000"
+                      data-ide-hold="1150"
+                    >SheetVerse</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
+                  </span>
+                  <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
+                  <span class="sr-only"> — Use o Microsoft Dataverse no Google AppSheet sem travamentos</span>
+                </h1>
 
-              <p class="prod-subtitle">
-                Use o Microsoft Dataverse no Google AppSheet sem travamentos.
-              </p>
+                <p class="prod-subtitle">
+                  Use o Microsoft Dataverse no Google AppSheet sem travamentos.
+                </p>
 
-              <p class="prod-lead">
-                O SheetVerse atua como uma ponte entre o AppSheet e o Dataverse: resolve a
-                autenticação com a Microsoft em segundo plano, corta dezenas de megabytes de
-                metadados desnecessários e entrega apenas as tabelas e colunas que o seu aplicativo
-                precisa, com nomes limpos.
-              </p>
+                <p class="prod-lead">
+                  O SheetVerse atua como uma ponte entre o AppSheet e o Dataverse: resolve a
+                  autenticação com a Microsoft em segundo plano, corta dezenas de megabytes de
+                  metadados desnecessários e entrega apenas as tabelas e colunas que o seu aplicativo
+                  precisa, com nomes limpos.
+                </p>
+              </div>
+
+              <div class="prod-hero-actions">
+                <a class="sx-btn sx-btn--primary" href="#simulador">
+                  <span>Testar simulador</span>
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a
+                  class="sx-btn"
+                  href="https://github.com/vieirafabiog/SheetVerse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Ver no GitHub</span>
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">open_in_new</span>
+                </a>
+                <a class="sx-btn sx-btn--tonal" href="#contato">Solicitar implantação</a>
+              </div>
             </div>
 
-            <div class="prod-hero-actions">
-              <a class="btn btn--primary" href="#simulador">
-                Testar simulador
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 8H13M9 4L13 8L9 12" />
-                </svg>
-              </a>
-              <a
-                class="btn"
-                href="https://github.com/vieirafabiog/SheetVerse"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver no GitHub
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M4 12L12 4M6 4H12V10" />
-                </svg>
-              </a>
-              <a class="btn btn--ghost" href="#contato">Solicitar implantação</a>
+            <div
+              class="prod-hero-visual"
+              aria-label="Diagrama da arquitetura entre AppSheet, SheetVerse e Dataverse"
+            >
+              <svg class="prod-diagram" viewBox="0 0 600 390" fill="none" role="img">
+                <title>Fluxo completo do SheetVerse entre AppSheet e Microsoft Dataverse</title>
+
+                <!-- Conexões principais -->
+                <path id="hero-sv-1" d="M 164 148 L 214 148" class="flow-wire" stroke-width="2" />
+                <path id="hero-sv-2" d="M 386 148 L 436 148" class="flow-wire" stroke-width="2" />
+                <path id="hero-sv-3" d="M 436 196 L 386 196" class="flow-wire--muted" stroke-width="2" />
+                <path id="hero-sv-4" d="M 214 196 L 164 196" class="flow-wire--muted" stroke-width="2" />
+                <path
+                  id="hero-sv-auth"
+                  d="M 300 256 L 300 302"
+                  class="flow-wire--muted"
+                  stroke-width="2"
+                  stroke-dasharray="4 4"
+                />
+
+                <!-- Pulsos animados -->
+                <rect x="-3.5" y="-3.5" width="7" height="7" rx="2" fill="var(--accent-bright)">
+                  <animateMotion dur="2.1s" begin="-0.3s" repeatCount="indefinite">
+                    <mpath href="#hero-sv-1" />
+                  </animateMotion>
+                </rect>
+                <rect x="-3.5" y="-3.5" width="7" height="7" rx="2" fill="var(--accent-bright)">
+                  <animateMotion dur="2.1s" begin="-1.3s" repeatCount="indefinite">
+                    <mpath href="#hero-sv-2" />
+                  </animateMotion>
+                </rect>
+                <rect x="-3.5" y="-3.5" width="7" height="7" rx="2" fill="var(--text-muted)">
+                  <animateMotion dur="2.5s" begin="-0.7s" repeatCount="indefinite">
+                    <mpath href="#hero-sv-3" />
+                  </animateMotion>
+                </rect>
+                <rect x="-3.5" y="-3.5" width="7" height="7" rx="2" fill="var(--text-muted)">
+                  <animateMotion dur="2.5s" begin="-1.9s" repeatCount="indefinite">
+                    <mpath href="#hero-sv-4" />
+                  </animateMotion>
+                </rect>
+
+                <!-- Esquerda: AppSheet -->
+                <rect x="20" y="96" width="144" height="152" rx="8" class="flow-node-bg" stroke-width="1.5" />
+                <rect x="20" y="96" width="144" height="32" rx="8" class="flow-node-head" stroke-width="1.5" />
+                <text x="34" y="117" class="flow-title">AppSheet</text>
+                <text x="34" y="152" class="flow-mono">ACESSO</text>
+                <text x="34" y="170" class="flow-sub">Usuário e senha</text>
+                <text x="34" y="187" class="flow-sub">sobre HTTPS</text>
+                <line x1="34" y1="202" x2="150" y2="202" class="flow-wire--muted" stroke-width="1" />
+                <text x="34" y="222" class="flow-mono flow-mono--accent">OData v4 limpo</text>
+
+                <!-- Centro: SheetVerse -->
+                <rect x="214" y="64" width="172" height="192" rx="8" class="flow-node-accent-bg" stroke-width="1.5" />
+                <rect x="214" y="64" width="172" height="5" rx="2" fill="var(--accent-bright)" />
+                <text x="230" y="96" class="flow-title">SheetVerse</text>
+                <text x="230" y="114" class="flow-mono flow-mono--accent">CLOUDFLARE WORKERS</text>
+
+                <rect x="230" y="128" width="140" height="30" rx="6" class="flow-node-inner" stroke-width="1" />
+                <text x="240" y="147" class="flow-sub">1. Gerencia OAuth 2.0</text>
+
+                <rect x="230" y="166" width="140" height="30" rx="6" class="flow-node-inner" stroke-width="1" />
+                <text x="240" y="185" class="flow-sub">2. Filtra XML $metadata</text>
+
+                <rect x="230" y="204" width="140" height="30" rx="6" class="flow-node-inner" stroke-width="1" />
+                <text x="240" y="223" class="flow-sub">3. Renomeia campos</text>
+
+                <!-- Direita: Dataverse -->
+                <rect x="436" y="96" width="144" height="152" rx="8" class="flow-node-bg" stroke-width="1.5" />
+                <rect x="436" y="96" width="144" height="32" rx="8" class="flow-node-head" stroke-width="1.5" />
+                <text x="450" y="117" class="flow-title">Dataverse</text>
+                <text x="450" y="152" class="flow-mono">ORIGEM</text>
+                <text x="450" y="170" class="flow-sub">Dynamics 365 e</text>
+                <text x="450" y="187" class="flow-sub">Power Platform</text>
+                <line x1="450" y1="202" x2="566" y2="202" class="flow-wire--muted" stroke-width="1" />
+                <text x="450" y="222" class="flow-mono">30 MB+ brutos</text>
+
+                <!-- Base: Microsoft Entra ID -->
+                <rect x="190" y="302" width="220" height="58" rx="8" class="flow-node-bg" stroke-width="1.5" />
+                <text x="206" y="326" class="flow-mono flow-mono--accent">MICROSOFT ENTRA ID</text>
+                <text x="206" y="346" class="flow-sub">Renovação automática de token</text>
+              </svg>
             </div>
-          </div>
-
-          <div
-            class="prod-hero-visual"
-            aria-label="Diagrama da arquitetura entre AppSheet, SheetVerse e Dataverse"
-          >
-            <svg class="prod-diagram" viewBox="0 0 600 390" fill="none" role="img">
-              <title>Fluxo completo do SheetVerse entre AppSheet e Microsoft Dataverse</title>
-
-              <!-- Conexões principais -->
-              <path id="hero-sv-1" d="M 164 148 L 214 148" stroke="#3D6D9E" stroke-width="2" />
-              <path id="hero-sv-2" d="M 386 148 L 436 148" stroke="#3D6D9E" stroke-width="2" />
-              <path id="hero-sv-3" d="M 436 196 L 386 196" stroke="#2A3D54" stroke-width="2" />
-              <path id="hero-sv-4" d="M 214 196 L 164 196" stroke="#2A3D54" stroke-width="2" />
-              <path
-                id="hero-sv-auth"
-                d="M 300 256 L 300 302"
-                stroke="#2A3D54"
-                stroke-width="2"
-                stroke-dasharray="4 4"
-              />
-
-              <!-- Pulsos quadrados lineares -->
-              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
-                <animateMotion dur="2.1s" begin="-0.3s" repeatCount="indefinite">
-                  <mpath href="#hero-sv-1" />
-                </animateMotion>
-              </rect>
-              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#7CB4ED">
-                <animateMotion dur="2.1s" begin="-1.3s" repeatCount="indefinite">
-                  <mpath href="#hero-sv-2" />
-                </animateMotion>
-              </rect>
-              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#9BB0C7">
-                <animateMotion dur="2.5s" begin="-0.7s" repeatCount="indefinite">
-                  <mpath href="#hero-sv-3" />
-                </animateMotion>
-              </rect>
-              <rect x="-3.5" y="-3.5" width="7" height="7" fill="#9BB0C7">
-                <animateMotion dur="2.5s" begin="-1.9s" repeatCount="indefinite">
-                  <mpath href="#hero-sv-4" />
-                </animateMotion>
-              </rect>
-
-              <!-- Esquerda: AppSheet -->
-              <rect x="20" y="96" width="144" height="152" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
-              <rect x="20" y="96" width="144" height="32" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
-              <text x="34" y="117" class="flow-title">AppSheet</text>
-              <text x="34" y="152" class="flow-mono">ACESSO</text>
-              <text x="34" y="170" class="flow-sub">Usuário e senha</text>
-              <text x="34" y="187" class="flow-sub">sobre HTTPS</text>
-              <line x1="34" y1="202" x2="150" y2="202" stroke="#1E2D3F" stroke-width="1" />
-              <text x="34" y="222" class="flow-mono flow-mono--accent">OData v4 limpo</text>
-
-              <!-- Centro: SheetVerse -->
-              <rect x="214" y="64" width="172" height="192" fill="#122438" stroke="#3D6D9E" stroke-width="1.5" />
-              <rect x="214" y="64" width="172" height="4" fill="#3D7EC4" />
-              <text x="230" y="96" class="flow-title">SheetVerse</text>
-              <text x="230" y="114" class="flow-mono flow-mono--accent">CLOUDFLARE WORKERS</text>
-
-              <rect x="230" y="128" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
-              <text x="240" y="147" class="flow-sub">1. Gerencia OAuth 2.0</text>
-
-              <rect x="230" y="166" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
-              <text x="240" y="185" class="flow-sub">2. Filtra XML $metadata</text>
-
-              <rect x="230" y="204" width="140" height="30" fill="#0D131B" stroke="#2A3D54" stroke-width="1" />
-              <text x="240" y="223" class="flow-sub">3. Renomeia campos</text>
-
-              <!-- Direita: Dataverse -->
-              <rect x="436" y="96" width="144" height="152" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
-              <rect x="436" y="96" width="144" height="32" fill="#182433" stroke="#2A3D54" stroke-width="1.5" />
-              <text x="450" y="117" class="flow-title">Dataverse</text>
-              <text x="450" y="152" class="flow-mono">ORIGEM</text>
-              <text x="450" y="170" class="flow-sub">Dynamics 365 e</text>
-              <text x="450" y="187" class="flow-sub">Power Platform</text>
-              <line x1="450" y1="202" x2="566" y2="202" stroke="#1E2D3F" stroke-width="1" />
-              <text x="450" y="222" class="flow-mono">30 MB+ brutos</text>
-
-              <!-- Base: Microsoft Entra ID -->
-              <rect x="190" y="302" width="220" height="58" fill="#0D131B" stroke="#2A3D54" stroke-width="1.5" />
-              <text x="206" y="326" class="flow-mono flow-mono--accent">MICROSOFT ENTRA ID</text>
-              <text x="206" y="346" class="flow-sub">Renovação automática de token</text>
-            </svg>
           </div>
         </div>
       </section>
 
       <!-- COMPARATIVO ANTES E DEPOIS -->
-      <section class="band" id="comparativo" aria-labelledby="comparativo-heading">
+      <section class="sx-section" id="comparativo" aria-labelledby="comparativo-heading">
         <div class="container">
-          <div class="band-header">
-            <div>
-              <h2 class="band-title" id="comparativo-heading">
-                Por que conectar direto costuma falhar
-              </h2>
-              <p class="band-subtitle">
-                Os três gargalos reais de tentar ligar o AppSheet diretamente ao Dataverse — e o
-                que muda quando o SheetVerse entra no meio.
-              </p>
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">compare_arrows</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="comparativo-heading">
+                  Por que conectar direto costuma falhar
+                </h2>
+                <p class="sx-section-subtitle">
+                  Os três gargalos reais de tentar ligar o AppSheet diretamente ao Dataverse — e o
+                  que muda quando o SheetVerse entra no meio.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="compare-grid">
-            <div class="compare-head" aria-hidden="true">
-              <div class="compare-cell">Ponto</div>
-              <div class="compare-cell">Conexão direta</div>
-              <div class="compare-cell">Com SheetVerse</div>
-            </div>
+          <div class="compare-card">
+            <div class="compare-grid">
+              <div class="compare-head" aria-hidden="true">
+                <div class="compare-cell">Ponto</div>
+                <div class="compare-cell">Conexão direta</div>
+                <div class="compare-cell">Com SheetVerse</div>
+              </div>
 
-            <div class="compare-row">
-              <div class="compare-cell compare-cell--topic">Autenticação</div>
-              <div class="compare-cell compare-cell--before">
-                <span class="compare-mobile-label">Conexão direta</span>
-                Exige lidar com configurações complexas de Azure AD e tokens OAuth que expiram a
-                cada hora.
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Autenticação</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Conexão direta</span>
+                  Exige lidar com configurações complexas de Azure AD e tokens OAuth que expiram a
+                  cada hora.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com SheetVerse</span>
+                  O AppSheet conecta com <strong>usuário e senha simples</strong> via HTTPS. O
+                  SheetVerse negocia e renova o token da Microsoft automaticamente nos bastidores.
+                </div>
               </div>
-              <div class="compare-cell compare-cell--after">
-                <span class="compare-mobile-label">Com SheetVerse</span>
-                O AppSheet conecta com <strong>usuário e senha simples</strong> via HTTPS. O
-                SheetVerse negocia e renova o token da Microsoft automaticamente nos bastidores.
-              </div>
-            </div>
 
-            <div class="compare-row">
-              <div class="compare-cell compare-cell--topic">Tamanho do esquema</div>
-              <div class="compare-cell compare-cell--before">
-                <span class="compare-mobile-label">Conexão direta</span>
-                O Dataverse envia dezenas de megabytes de XML com centenas de tabelas internas. O
-                AppSheet fica lento, congela ou estoura o tempo limite.
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Tamanho do esquema</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Conexão direta</span>
+                  O Dataverse envia dezenas de megabytes de XML com centenas de tabelas internas. O
+                  AppSheet fica lento, congela ou estoura o tempo limite.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com SheetVerse</span>
+                  O XML é cortado em tempo real, entregando <strong>apenas as tabelas escolhidas</strong>
+                  — reduzindo de ~30 MB para poucos KB.
+                </div>
               </div>
-              <div class="compare-cell compare-cell--after">
-                <span class="compare-mobile-label">Com SheetVerse</span>
-                O XML é cortado em tempo real, entregando <strong>apenas as tabelas escolhidas</strong>
-                — reduzindo de ~30 MB para poucos KB.
-              </div>
-            </div>
 
-            <div class="compare-row">
-              <div class="compare-cell compare-cell--topic">Nomes de campos</div>
-              <div class="compare-cell compare-cell--before">
-                <span class="compare-mobile-label">Conexão direta</span>
-                Tabelas e colunas chegam com prefixos como <code>cr8ae_valor_total</code>,
-                dificultando fórmulas, colunas virtuais e manutenção do app.
-              </div>
-              <div class="compare-cell compare-cell--after">
-                <span class="compare-mobile-label">Com SheetVerse</span>
-                Você renomeia colunas para nomes claros como <strong>valor</strong> e
-                <strong>status</strong>, sem alterar nada no banco original do Dataverse.
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Nomes de campos</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Conexão direta</span>
+                  Tabelas e colunas chegam com prefixos como <code>cr8ae_valor_total</code>,
+                  dificultando fórmulas, colunas virtuais e manutenção do app.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com SheetVerse</span>
+                  Você renomeia colunas para nomes claros como <strong>valor</strong> e
+                  <strong>status</strong>, sem alterar nada no banco original do Dataverse.
+                </div>
               </div>
             </div>
           </div>
@@ -433,159 +525,166 @@
       </section>
 
       <!-- SIMULADOR INTERATIVO + GERADOR DE SCHEMA.JSON -->
-      <section class="band" id="simulador" aria-labelledby="simulador-heading">
-        <div class="container" id="sheetverse-sim">
-          <div class="band-header">
-            <div>
-              <h2 class="band-title" id="simulador-heading">
-                Simulador e gerador de schema.json
-              </h2>
-              <p class="band-subtitle">
-                Marque as tabelas e colunas que deseja expor, renomeie os campos e veja na hora o
-                que o AppSheet recebe — você também pode adicionar suas tabelas reais e baixar o
-                <code>schema.json</code> pronto para uso.
-              </p>
-            </div>
-          </div>
-
-          <div class="sim-toolbar">
-            <div class="sim-mode-group" role="group" aria-label="Modo de operação do SheetVerse">
-              <button
-                class="sim-mode-btn is-active"
-                type="button"
-                data-sim-mode="virtual"
-                aria-pressed="true"
-              >
-                Esquema filtrado (schema.json)
-              </button>
-              <button
-                class="sim-mode-btn"
-                type="button"
-                data-sim-mode="passthrough"
-                aria-pressed="false"
-              >
-                Pass-Through (sem filtro)
-              </button>
-            </div>
-
-            <div class="sim-metrics" aria-live="polite">
-              <span>Tabelas: <strong class="sim-metric-val" id="sim-count-tables">2</strong></span>
-              <span>Colunas: <strong class="sim-metric-val" id="sim-count-cols">7</strong></span>
-              <span>
-                Metadados: <strong class="sim-metric-val--accent" id="sim-meta-size">~6.8 KB</strong>
+      <section class="sx-section" id="simulador" aria-labelledby="simulador-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">tune</span>
               </span>
+              <div>
+                <h2 class="sx-section-title" id="simulador-heading">
+                  Simulador e gerador de schema.json
+                </h2>
+                <p class="sx-section-subtitle">
+                  Marque as tabelas e colunas que deseja expor, renomeie os campos e veja na hora o
+                  que o AppSheet recebe — você também pode adicionar suas tabelas reais e baixar o
+                  <code>schema.json</code> pronto para uso.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="sim-grid">
-            <!-- Esquerda: Origem Dataverse -->
-            <div class="sim-left">
-              <div class="sim-pane-head">
-                <span>Origem: Dataverse</span>
-                <span>Nome original -&gt; AppSheet</span>
+          <div class="sim-shell" id="sheetverse-sim">
+            <div class="sim-toolbar">
+              <div class="sim-mode-group" role="group" aria-label="Modo de operação do SheetVerse">
+                <button
+                  class="sim-mode-btn is-active"
+                  type="button"
+                  data-sim-mode="virtual"
+                  aria-pressed="true"
+                >
+                  Esquema filtrado (schema.json)
+                </button>
+                <button
+                  class="sim-mode-btn"
+                  type="button"
+                  data-sim-mode="passthrough"
+                  aria-pressed="false"
+                >
+                  Pass-Through (sem filtro)
+                </button>
               </div>
 
-              <div class="sim-tables" id="sim-tables"></div>
-
-              <div class="sim-add-bar">
-                <input
-                  class="sim-add-input"
-                  id="sim-add-table"
-                  type="text"
-                  placeholder="Tabela (ex.: cr123_faturas)"
-                  aria-label="Nome da tabela no Dataverse"
-                />
-                <input
-                  class="sim-add-input"
-                  id="sim-add-cols"
-                  type="text"
-                  placeholder="Colunas separadas por vírgula"
-                  aria-label="Colunas separadas por vírgula"
-                />
-                <button class="btn btn--sm" id="sim-add-btn" type="button">Adicionar</button>
+              <div class="sim-metrics" aria-live="polite">
+                <span>Tabelas: <strong class="sim-metric-val" id="sim-count-tables">2</strong></span>
+                <span>Colunas: <strong class="sim-metric-val" id="sim-count-cols">7</strong></span>
+                <span>
+                  Metadados: <strong class="sim-metric-val--accent" id="sim-meta-size">~6.8 KB</strong>
+                </span>
               </div>
             </div>
 
-            <!-- Direita: Saída em abas -->
-            <div class="sim-right">
-              <div class="sim-tabs" role="tablist" aria-label="Visualização da saída">
-                <button
-                  class="sim-tab is-active"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  data-sim-tab="preview"
-                >
-                  Visão AppSheet
-                </button>
-                <button
-                  class="sim-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-sim-tab="schema"
-                >
-                  schema.json
-                </button>
-                <button
-                  class="sim-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-sim-tab="payload"
-                >
-                  Resposta JSON
-                </button>
-              </div>
-
-              <!-- Aba 1: Preview AppSheet -->
-              <div class="sim-panel" data-sim-panel="preview">
-                <div class="size-bar-box" aria-label="Comparativo estimado de tamanho de metadados">
-                  <div class="size-bar-row">
-                    <span>Dataverse bruto</span>
-                    <div class="size-track"><div class="size-fill" style="width: 100%"></div></div>
-                    <span class="size-num">~30 MB</span>
-                  </div>
-                  <div class="size-bar-row">
-                    <span>Via SheetVerse</span>
-                    <div class="size-track">
-                      <div class="size-fill size-fill--accent" id="sim-bar-out" style="width: 3%"></div>
-                    </div>
-                    <span class="size-num" id="sim-bar-out-label">~6.8 KB</span>
-                  </div>
+            <div class="sim-grid">
+              <!-- Esquerda: Origem Dataverse -->
+              <div class="sim-left">
+                <div class="sim-pane-head">
+                  <span>Origem: Dataverse</span>
+                  <span>Nome original -&gt; AppSheet</span>
                 </div>
 
-                <div class="preview-list" id="sim-preview-list"></div>
-              </div>
+                <div class="sim-tables" id="sim-tables"></div>
 
-              <!-- Aba 2: schema.json -->
-              <div class="sim-panel" data-sim-panel="schema" hidden>
-                <div class="code-box">
-                  <div class="code-head">
-                    <span>schema.json</span>
-                    <div class="code-head-actions">
-                      <button class="btn btn--sm" id="sim-copy-schema" type="button">
-                        Copiar JSON
-                      </button>
-                      <button class="btn btn--primary btn--sm" id="sim-download-schema" type="button">
-                        Baixar arquivo
-                      </button>
-                    </div>
-                  </div>
-                  <pre class="code-pre" id="sim-schema-output"></pre>
+                <div class="sim-add-bar">
+                  <input
+                    class="sim-add-input"
+                    id="sim-add-table"
+                    type="text"
+                    placeholder="Tabela (ex.: cr123_faturas)"
+                    aria-label="Nome da tabela no Dataverse"
+                  />
+                  <input
+                    class="sim-add-input"
+                    id="sim-add-cols"
+                    type="text"
+                    placeholder="Colunas separadas por vírgula"
+                    aria-label="Colunas separadas por vírgula"
+                  />
+                  <button class="sx-btn sx-btn--tonal sx-btn--sm" id="sim-add-btn" type="button">Adicionar</button>
                 </div>
               </div>
 
-              <!-- Aba 3: Payload Antes x Depois -->
-              <div class="sim-panel" data-sim-panel="payload" hidden>
-                <div class="payload-split">
-                  <div class="code-box">
-                    <div class="code-head"><span>Dataverse (bruto)</span></div>
-                    <pre class="code-pre" id="sim-payload-raw"></pre>
+              <!-- Direita: Saída em abas -->
+              <div class="sim-right">
+                <div class="sim-tabs" role="tablist" aria-label="Visualização da saída">
+                  <button
+                    class="sim-tab is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-sim-tab="preview"
+                  >
+                    Visão AppSheet
+                  </button>
+                  <button
+                    class="sim-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-sim-tab="schema"
+                  >
+                    schema.json
+                  </button>
+                  <button
+                    class="sim-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-sim-tab="payload"
+                  >
+                    Resposta JSON
+                  </button>
+                </div>
+
+                <!-- Aba 1: Preview AppSheet -->
+                <div class="sim-panel" data-sim-panel="preview">
+                  <div class="size-bar-box" aria-label="Comparativo estimado de tamanho de metadados">
+                    <div class="size-bar-row">
+                      <span>Dataverse bruto</span>
+                      <div class="size-track"><div class="size-fill" style="width: 100%"></div></div>
+                      <span class="size-num">~30 MB</span>
+                    </div>
+                    <div class="size-bar-row">
+                      <span>Via SheetVerse</span>
+                      <div class="size-track">
+                        <div class="size-fill size-fill--accent" id="sim-bar-out" style="width: 3%"></div>
+                      </div>
+                      <span class="size-num" id="sim-bar-out-label">~6.8 KB</span>
+                    </div>
                   </div>
+
+                  <div class="preview-list" id="sim-preview-list"></div>
+                </div>
+
+                <!-- Aba 2: schema.json -->
+                <div class="sim-panel" data-sim-panel="schema" hidden>
                   <div class="code-box">
-                    <div class="code-head"><span>Entregue ao AppSheet</span></div>
-                    <pre class="code-pre" id="sim-payload-clean"></pre>
+                    <div class="code-head">
+                      <span>schema.json</span>
+                      <div class="code-head-actions">
+                        <button class="sx-btn sx-btn--sm" id="sim-copy-schema" type="button">
+                          Copiar JSON
+                        </button>
+                        <button class="sx-btn sx-btn--primary sx-btn--sm" id="sim-download-schema" type="button">
+                          Baixar arquivo
+                        </button>
+                      </div>
+                    </div>
+                    <pre class="code-pre" id="sim-schema-output"></pre>
+                  </div>
+                </div>
+
+                <!-- Aba 3: Payload Antes x Depois -->
+                <div class="sim-panel" data-sim-panel="payload" hidden>
+                  <div class="payload-split">
+                    <div class="code-box">
+                      <div class="code-head"><span>Dataverse (bruto)</span></div>
+                      <pre class="code-pre" id="sim-payload-raw"></pre>
+                    </div>
+                    <div class="code-box">
+                      <div class="code-head"><span>Entregue ao AppSheet</span></div>
+                      <pre class="code-pre" id="sim-payload-clean"></pre>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -595,14 +694,19 @@
       </section>
 
       <!-- RECURSOS NOS BASTIDORES -->
-      <section class="band" aria-labelledby="recursos-heading">
+      <section class="sx-section" aria-labelledby="recursos-heading">
         <div class="container">
-          <div class="band-header">
-            <div>
-              <h2 class="band-title" id="recursos-heading">O que já vem resolvido</h2>
-              <p class="band-subtitle">
-                Detalhes críticos da comunicação entre AppSheet e Dataverse tratados automaticamente.
-              </p>
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">deployed_code</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="recursos-heading">O que já vem resolvido</h2>
+                <p class="sx-section-subtitle">
+                  Detalhes críticos da comunicação entre AppSheet e Dataverse tratados automaticamente.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -659,14 +763,19 @@
       </section>
 
       <!-- COMO COLOCAR PARA RODAR -->
-      <section class="band" id="instalacao" aria-labelledby="instalacao-heading">
+      <section class="sx-section" id="instalacao" aria-labelledby="instalacao-heading">
         <div class="container">
-          <div class="band-header">
-            <div>
-              <h2 class="band-title" id="instalacao-heading">Como colocar para rodar</h2>
-              <p class="band-subtitle">
-                Quatro passos diretos do registro no Azure até o AppSheet conectado.
-              </p>
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">rocket_launch</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="instalacao-heading">Como colocar para rodar</h2>
+                <p class="sx-section-subtitle">
+                  Quatro passos diretos do registro no Azure até o AppSheet conectado.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -711,7 +820,7 @@
               <div class="code-box" data-deploy-panel="win">
                 <div class="code-head">
                   <span>PowerShell</span>
-                  <button class="btn btn--sm" type="button" data-copy-target="cmd-win">Copiar</button>
+                  <button class="sx-btn sx-btn--sm" type="button" data-copy-target="cmd-win">Copiar</button>
                 </div>
                 <pre class="code-pre" id="cmd-win">git clone https://github.com/vieirafabiog/SheetVerse.git
 cd SheetVerse
@@ -721,7 +830,7 @@ cd SheetVerse
               <div class="code-box" data-deploy-panel="manual" hidden>
                 <div class="code-head">
                   <span>Terminal</span>
-                  <button class="btn btn--sm" type="button" data-copy-target="cmd-manual">
+                  <button class="sx-btn sx-btn--sm" type="button" data-copy-target="cmd-manual">
                     Copiar
                   </button>
                 </div>
@@ -768,11 +877,16 @@ npx wrangler deploy</pre>
       </section>
 
       <!-- DÚVIDAS FREQUENTES -->
-      <section class="band" id="duvidas" aria-labelledby="faq-heading">
+      <section class="sx-section" id="duvidas" aria-labelledby="faq-heading">
         <div class="container">
-          <div class="band-header">
-            <div>
-              <h2 class="band-title" id="faq-heading">Dúvidas frequentes</h2>
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">help</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="faq-heading">Dúvidas frequentes</h2>
+              </div>
             </div>
           </div>
 
@@ -852,34 +966,36 @@ npx wrangler deploy</pre>
       </section>
 
       <!-- CONTATO -->
-      <section class="band" id="contato" aria-labelledby="contato-heading">
-        <div class="container contact-grid">
-          <div class="contact-copy">
-            <h2 class="contact-title" id="contato-heading">
-              Quer implantar o SheetVerse na sua operação?
-            </h2>
-            <p class="contact-text">
-              Se precisar de ajuda para configurar o ambiente no Azure, montar o mapeamento das suas
-              tabelas ou adaptar o fluxo para outro cenário corporativo, envie um e-mail.
-            </p>
-          </div>
+      <section class="sx-section" id="contato" aria-labelledby="contato-heading">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-copy">
+              <span class="sx-mod-code" style="width: fit-content;">SIX.SV</span>
+              <h2 class="contact-title" id="contato-heading">
+                Quer implantar o SheetVerse na sua operação?
+              </h2>
+              <p class="contact-text">
+                Se precisar de ajuda para configurar o ambiente no Azure, montar o mapeamento das suas
+                tabelas ou adaptar o fluxo para outro cenário corporativo, envie um e-mail.
+              </p>
+            </div>
 
-          <div class="contact-box">
-            <span class="contact-label">E-mail</span>
-            <div class="contact-email-display">contato@sixsys.com.br</div>
-            <div class="contact-actions">
-              <a
-                class="btn btn--primary"
-                href="mailto:contato@sixsys.com.br?subject=Implanta%C3%A7%C3%A3o%20do%20SheetVerse%20%E2%80%94%20SIXSYS"
-              >
-                Enviar e-mail
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 8H13M9 4L13 8L9 12" />
-                </svg>
-              </a>
-              <button class="btn" type="button" data-copy-email="contato@sixsys.com.br">
-                Copiar e-mail
-              </button>
+            <div class="contact-box">
+              <span class="contact-label">E-mail</span>
+              <div class="contact-email-display">contato@sixsys.com.br</div>
+              <div class="contact-actions">
+                <a
+                  class="sx-btn sx-btn--primary"
+                  href="mailto:contato@sixsys.com.br?subject=Implanta%C3%A7%C3%A3o%20do%20SheetVerse%20%E2%80%94%20SIXSYS"
+                >
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
+                  <span>Enviar e-mail</span>
+                </a>
+                <button class="sx-btn" type="button" data-copy-email="contato@sixsys.com.br">
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">content_copy</span>
+                  <span data-copy-label>Copiar e-mail</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -891,7 +1007,7 @@ npx wrangler deploy</pre>
         <div class="footer-grid">
           <div class="footer-col">
             <a class="footer-brand" href="/">
-              <svg class="brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+              <svg class="sx-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
                 <path
                   d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
                   stroke="currentColor"
@@ -901,7 +1017,7 @@ npx wrangler deploy</pre>
                   stroke-miterlimit="10"
                 />
               </svg>
-              <span class="brand-name">SIXSYS</span>
+              <span class="sx-brand-name">SIXSYS</span>
             </a>
             <p class="footer-desc">
               Softwares próprios, integrações e desenvolvimento sob medida.
@@ -949,6 +1065,7 @@ npx wrangler deploy</pre>
 
         <div class="footer-bar">
           <span>&copy; 2026 SIXSYS. Todos os direitos reservados.</span>
+          <span>SIXSYS Platform Design</span>
         </div>
       </div>
     </footer>
