@@ -280,7 +280,156 @@
 }
 
 /* ==========================================================================
-   Products List (Full-Width Cards estilo /Core)
+   Product Gallery Switcher (Top Logos + Countdown Bar + Detailed Panel)
+   ========================================================================== */
+
+.prod-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prod-gallery-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prod-gallery-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  text-align: left;
+  overflow: hidden;
+  opacity: 0.82;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    opacity var(--motion-fast),
+    transform var(--motion-fast);
+}
+
+.prod-gallery-tab:hover {
+  opacity: 1;
+  border-color: var(--md-sys-color-outline);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.prod-gallery-tab.is-active {
+  opacity: 1;
+  border-color: var(--md-sys-color-primary);
+  background-color: var(--bg-surface);
+  box-shadow: var(--md-sys-elevation-2), 0 0 0 1px var(--md-sys-color-primary);
+  color: var(--text-primary);
+}
+
+.prod-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prod-tab-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container-low);
+  flex-shrink: 0;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+}
+
+.prod-gallery-tab.is-active .prod-tab-logo {
+  background-color: var(--md-sys-color-primary-container);
+  border-color: var(--accent-border);
+  transform: scale(1.04);
+}
+
+.prod-tab-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.prod-tab-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prod-tab-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prod-tab-cat {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prod-gallery-tab.is-active .prod-tab-cat {
+  color: var(--text-secondary);
+}
+
+/* Barrinha regressiva embaixo do produto ativo */
+.prod-tab-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--md-sys-color-outline-variant);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+}
+
+.prod-gallery-tab.is-active .prod-tab-progress {
+  opacity: 1;
+}
+
+.prod-tab-progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--md-sys-color-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.prod-gallery-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prod-gallery-nav-btn {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Products List / Active Showcase (Full-Width Cards estilo /Core)
    ========================================================================== */
 
 .product-list {
@@ -291,7 +440,7 @@
 
 .product-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
@@ -306,7 +455,7 @@
 }
 
 .product-card.is-reversed {
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .product-card.is-reversed .product-media {
@@ -330,7 +479,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .product-meta-row {
@@ -341,19 +490,71 @@
 }
 
 .product-name {
-  margin: 12px 0 10px;
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  margin: 10px 0 6px;
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--text-primary);
 }
 
+.product-tagline {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent-bright);
+  line-height: 1.4;
+}
+
 .product-desc {
-  margin: 0 0 14px;
-  font-size: 0.925rem;
+  margin: 0 0 16px;
+  font-size: 0.91rem;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+/* Grade de destaques detalhados dentro do produto ativo */
+.product-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.product-feature-item {
+  padding: 10px 12px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-sm);
+  background-color: var(--md-sys-color-surface-container-low);
+  display: grid;
+  gap: 4px;
+}
+
+.product-feature-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.product-feature-head .material-symbols-rounded {
+  font-size: 16px;
+  color: var(--accent-bright);
+}
+
+.product-feature-item p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.product-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .product-bullets {
@@ -386,9 +587,106 @@
 .product-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   padding-top: 14px;
   border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* ==========================================================================
+   SIXSYS Core — Showcase Dedicado (Modular & Flow-Driven)
+   ========================================================================== */
+
+.core-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--md-sys-elevation-2);
+  overflow: hidden;
+}
+
+.core-info {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 36px);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.core-modules-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.core-title {
+  margin: 12px 0 8px;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  color: var(--text-primary);
+}
+
+.core-lead {
+  margin: 0 0 16px;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.core-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.core-pillar-card {
+  padding: 12px 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 3px solid var(--md-sys-color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--md-sys-color-surface-container-low);
+  display: grid;
+  gap: 5px;
+}
+
+.core-pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.core-pillar-head .material-symbols-rounded {
+  font-size: 17px;
+  color: var(--accent-bright);
+}
+
+.core-pillar-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.core-media {
+  min-width: 0;
+  background-color: var(--md-sys-color-surface-container-low);
+  display: flex;
+  flex-direction: column;
+}
+
+.core-media .gallery-stage {
+  min-height: 420px;
 }
 
 /* Product Screenshot Gallery */
@@ -722,12 +1020,17 @@
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .prod-gallery-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1020px) {
   .hero-card,
   .product-card,
-  .product-card.is-reversed {
+  .product-card.is-reversed,
+  .core-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -738,7 +1041,8 @@
 
   .hero-main,
   .product-info,
-  .product-card.is-reversed .product-info {
+  .product-card.is-reversed .product-info,
+  .core-info {
     border-left: 0;
     border-right: 0;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
@@ -748,7 +1052,8 @@
     min-height: 260px;
   }
 
-  .gallery-stage {
+  .gallery-stage,
+  .core-media .gallery-stage {
     aspect-ratio: 16 / 9;
     min-height: 210px;
   }
@@ -759,17 +1064,19 @@
 }
 
 @media (max-width: 680px) {
+  .prod-gallery-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .prod-gallery-tab:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .product-feature-grid,
+  .core-pillars-grid,
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .filter-bar {
-    width: 100%;
-  }
-
-  .filter-btn {
-    flex: 1 1 auto;
-    text-align: center;
   }
 
   .gallery-controls {

@@ -64,6 +64,23 @@ window.SIXSYS_GALLERY_CONFIG = {
         alt: "Saída SQL gerada pelo Data2SQL com CREATE TABLE e INSERT prontos para copiar ou baixar",
         caption: "Script SQL pronto para copiar ou baixar"
       }
+    ],
+    core: [
+      {
+        src: "/assets/screenshots/core/core-hub.png",
+        alt: "Visão geral modular do SIXSYS Core com os módulos Pessoas, Cadastros Gerais, Catálogo e Estoque, Fluxos e Plataforma",
+        caption: "Suíte modular SIXSYS Core: SIX.HCM, SIX.BIZ, SIX.WMS, SIX.FLOW e SIX.CORE"
+      },
+      {
+        src: "/assets/screenshots/core/core-flow.png",
+        alt: "Editor visual de processos SIX.FLOW no SIXSYS Core com gatilhos, aprovações e chamadas de API",
+        caption: "Motor visual SIX.FLOW para fluxos personalizáveis e aprovações"
+      },
+      {
+        src: "/assets/screenshots/core/core-wms.png",
+        alt: "Tela de Catálogo e Estoque do SIXSYS Core com busca, filtros e tabela de itens",
+        caption: "Módulo operacional integrado com busca avançada e ações rápidas"
+      }
     ]
   }
 };

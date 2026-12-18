@@ -271,30 +271,166 @@
     });
   }
 
-  // 6. Instant product category filter (keeping alternating left/right order)
-  const filterBtns = document.querySelectorAll("[data-filter]");
-  const productCards = document.querySelectorAll("[data-category]");
-  if (filterBtns.length && productCards.length) {
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const target = btn.getAttribute("data-filter");
-        filterBtns.forEach(function (b) {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
+  // 6. Product Showcase Gallery (Logos + Decreasing Progress Bar + Detailed Panel)
+  const productGallery = document.querySelector("[data-product-gallery]");
+  if (productGallery) {
+    const tabs = Array.from(productGallery.querySelectorAll("[data-product-tab]"));
+    const panels = Array.from(productGallery.querySelectorAll("[data-product-panel]"));
+    const prevBtn = productGallery.querySelector("[data-product-prev]");
+    const nextBtn = productGallery.querySelector("[data-product-next]");
+    const toggleBtn = productGallery.querySelector("[data-product-pause]");
+    const stageEl = productGallery.querySelector("[data-product-stage]");
+    const durationMs = Number(productGallery.getAttribute("data-interval")) || 8000;
+
+    if (tabs.length && panels.length) {
+      let currentIdx = 0;
+      let elapsedMs = 0;
+      let lastTick = performance.now();
+      let isHoverPaused = false;
+      let isUserPaused = false;
+      let rafId = null;
+
+      function getActiveFill() {
+        return tabs[currentIdx]
+          ? tabs[currentIdx].querySelector(".prod-tab-progress-fill")
+          : null;
+      }
+
+      function updateProgressBars(ratio) {
+        tabs.forEach(function (tab, idx) {
+          const fill = tab.querySelector(".prod-tab-progress-fill");
+          if (!fill) return;
+          if (idx === currentIdx) {
+            fill.style.transform = "scaleX(" + Math.max(0, Math.min(1, ratio)).toFixed(4) + ")";
+          } else {
+            fill.style.transform = "scaleX(0)";
+          }
         });
-        let visibleIdx = 0;
-        productCards.forEach(function (card) {
-          const cat = card.getAttribute("data-category");
-          const isHidden = target !== "all" && cat !== target;
-          card.hidden = isHidden;
-          if (!isHidden) {
-            card.classList.toggle("is-reversed", visibleIdx % 2 === 1);
-            visibleIdx += 1;
+      }
+
+      function selectProduct(idx, resetTimer) {
+        currentIdx = (idx + tabs.length) % tabs.length;
+        const targetId = tabs[currentIdx].getAttribute("data-product-tab");
+
+        tabs.forEach(function (tab, i) {
+          const active = i === currentIdx;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+          tab.setAttribute("tabindex", active ? "0" : "-1");
+        });
+
+        panels.forEach(function (panel) {
+          const match = panel.getAttribute("data-product-panel") === targetId;
+          panel.hidden = !match;
+        });
+
+        if (resetTimer !== false) {
+          elapsedMs = 0;
+          lastTick = performance.now();
+          updateProgressBars(1);
+        }
+      }
+
+      function updatePauseBtnUI() {
+        if (!toggleBtn) return;
+        const icon = toggleBtn.querySelector(".material-symbols-rounded");
+        if (icon) icon.textContent = isUserPaused ? "play_arrow" : "pause";
+        toggleBtn.setAttribute(
+          "aria-label",
+          isUserPaused ? "Retomar troca automática" : "Pausar troca automática"
+        );
+        toggleBtn.setAttribute(
+          "title",
+          isUserPaused ? "Retomar troca automática" : "Pausar troca automática"
+        );
+      }
+
+      function tick(now) {
+        const lightbox = document.getElementById("sixsys-lightbox");
+        const lightboxOpen = lightbox && !lightbox.hidden;
+        const paused = isHoverPaused || isUserPaused || document.hidden || lightboxOpen;
+
+        if (!paused) {
+          const delta = Math.min(120, Math.max(0, now - lastTick));
+          elapsedMs += delta;
+          if (elapsedMs >= durationMs) {
+            selectProduct(currentIdx + 1, true);
+          } else {
+            const remainingRatio = 1 - elapsedMs / durationMs;
+            const fill = getActiveFill();
+            if (fill) {
+              fill.style.transform = "scaleX(" + Math.max(0, remainingRatio).toFixed(4) + ")";
+            }
+          }
+        }
+        lastTick = now;
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () {
+          selectProduct(idx, true);
+        });
+        tab.addEventListener("keydown", function (ev) {
+          if (ev.key === "ArrowRight") {
+            ev.preventDefault();
+            const next = (idx + 1) % tabs.length;
+            selectProduct(next, true);
+            tabs[next].focus();
+          } else if (ev.key === "ArrowLeft") {
+            ev.preventDefault();
+            const prev = (idx - 1 + tabs.length) % tabs.length;
+            selectProduct(prev, true);
+            tabs[prev].focus();
           }
         });
       });
-    });
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          selectProduct(currentIdx - 1, true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          selectProduct(currentIdx + 1, true);
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          isUserPaused = !isUserPaused;
+          lastTick = performance.now();
+          updatePauseBtnUI();
+        });
+      }
+
+      if (stageEl) {
+        stageEl.addEventListener("mouseenter", function () {
+          isHoverPaused = true;
+        });
+        stageEl.addEventListener("mouseleave", function () {
+          isHoverPaused = false;
+          lastTick = performance.now();
+        });
+        stageEl.addEventListener("focusin", function () {
+          isHoverPaused = true;
+        });
+        stageEl.addEventListener("focusout", function () {
+          isHoverPaused = false;
+          lastTick = performance.now();
+        });
+      }
+
+      selectProduct(0, true);
+      updatePauseBtnUI();
+      rafId = window.requestAnimationFrame(tick);
+
+      window.addEventListener("beforeunload", function () {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+      });
+    }
   }
 
   // 7. Copy email button
