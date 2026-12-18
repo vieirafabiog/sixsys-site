@@ -81,6 +81,32 @@
       return b.length > a.length ? b : a;
     }, words[0]);
 
+    function formatIdeMarkup(fullWord, partialText) {
+      if (fullWord === "D1Sheet") {
+        const badgePart = partialText.slice(0, 2);
+        const restPart = partialText.slice(2);
+        let html = badgePart ? '<span class="prod-d1-badge">' + badgePart + "</span>" : "";
+        if (restPart) html += '<span class="prod-d1-sheet">' + restPart + "</span>";
+        return html;
+      }
+      if (fullWord === "SheetVerse") {
+        const sheetPart = partialText.slice(0, 5);
+        const versePart = partialText.slice(5);
+        let html = sheetPart ? '<span class="prod-sv-sheet">' + sheetPart + "</span>" : "";
+        if (versePart) html += '<span class="prod-sv-verse">' + versePart + "</span>";
+        return html;
+      }
+      return partialText;
+    }
+
+    function setIdeText(fullWord, partialText) {
+      if (fullWord === "D1Sheet" || fullWord === "SheetVerse") {
+        ideWordEl.innerHTML = formatIdeMarkup(fullWord, partialText);
+      } else {
+        ideWordEl.textContent = partialText;
+      }
+    }
+
     function fitIdeTitle() {
       if (!ideTitleEl || !containerEl) return;
       const cs = window.getComputedStyle(containerEl);
@@ -103,7 +129,7 @@
       probe.style.fontSize = "100px";
       probe.innerHTML =
         "<span>&lt;</span><span>" +
-        longestWord +
+        formatIdeMarkup(longestWord, longestWord) +
         '<span style="display:inline-block;width:0.09em;margin-left:2px;"></span></span><span>/&gt;</span>';
 
       document.body.appendChild(probe);
@@ -159,7 +185,7 @@
 
       function nextChar() {
         charIdx += 1;
-        ideWordEl.textContent = word.slice(0, charIdx);
+        setIdeText(word, word.slice(0, charIdx));
         if (charIdx < word.length) {
           const delay = 38 + Math.floor(Math.random() * 30);
           setTimeout(nextChar, delay);
@@ -376,6 +402,9 @@
       function tick(now) {
         const lightbox = document.getElementById("sixsys-lightbox");
         const lightboxOpen = lightbox && !lightbox.hidden;
+        if (isHoverPaused && stageEl && !stageEl.matches(":hover")) {
+          isHoverPaused = false;
+        }
         const paused = isHoverPaused || isUserPaused || document.hidden || lightboxOpen;
 
         if (!paused) {
@@ -442,12 +471,15 @@
           isHoverPaused = false;
           lastTick = performance.now();
         });
-        stageEl.addEventListener("focusin", function () {
-          isHoverPaused = true;
-        });
-        stageEl.addEventListener("focusout", function () {
+        window.addEventListener("blur", function () {
           isHoverPaused = false;
           lastTick = performance.now();
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) {
+            isHoverPaused = false;
+            lastTick = performance.now();
+          }
         });
       }
 

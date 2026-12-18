@@ -406,56 +406,6 @@
   color: #f3c16c;
 }
 
-.prod-brand-word--d1sheet {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.prod-d1-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background-color: #f48120;
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.prod-d1-sheet {
-  color: var(--text-primary);
-}
-
-.prod-brand-word--sheetverse {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  display: inline-flex;
-  align-items: center;
-}
-
-.prod-sv-sheet {
-  color: #1f8a57;
-}
-
-:root[data-theme="dark"] .prod-sv-sheet {
-  color: #46b27c;
-}
-
-.prod-sv-verse {
-  color: #4f46e5;
-}
-
-:root[data-theme="dark"] .prod-sv-verse {
-  color: #818cf8;
-}
-
 .prod-brand-word--data2sql {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -1082,6 +1032,84 @@
 }
 
 /* ==========================================================================
+   Sobre a SIXSYS & Visão (antes de Desenvolvimento Sob Medida)
+   ========================================================================== */
+
+.about-vision-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--md-sys-elevation-1);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.about-vision-main {
+  min-width: 0;
+  padding: clamp(20px, 2.8vw, 32px);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.about-vision-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.about-vision-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.about-vision-principles {
+  min-width: 0;
+  padding: clamp(20px, 2.8vw, 32px);
+  background-color: var(--md-sys-color-surface-container-low);
+  display: grid;
+  gap: 12px;
+}
+
+.vision-principle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.vision-principle-item .sx-page-header-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.vision-principle-item strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.vision-principle-item p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    Services Grid (Full-Width 4-Card Grid estilo /Core)
    ========================================================================== */
 
@@ -1215,7 +1243,8 @@
   .hero-card,
   .product-card,
   .product-card.is-reversed,
-  .core-card {
+  .core-card,
+  .about-vision-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1226,7 +1255,8 @@
 
   .hero-main,
   .product-info,
-  .product-card.is-reversed .product-info {
+  .product-card.is-reversed .product-info,
+  .about-vision-main {
     border-left: 0;
     border-right: 0;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);

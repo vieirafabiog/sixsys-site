@@ -179,8 +179,10 @@
 
     container.addEventListener("mouseenter", stopTimer);
     container.addEventListener("mouseleave", startTimer);
-    container.addEventListener("focusin", stopTimer);
-    container.addEventListener("focusout", startTimer);
+    window.addEventListener("blur", startTimer);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) startTimer();
+    });
 
     render();
     startTimer();
