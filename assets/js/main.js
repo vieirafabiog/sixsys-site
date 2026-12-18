@@ -315,6 +315,7 @@
       let lastTick = performance.now();
       let isHoverPaused = false;
       let isUserPaused = false;
+      let isInViewport = !("IntersectionObserver" in window);
       let rafId = null;
 
       function getActiveFill() {
@@ -405,7 +406,8 @@
         if (isHoverPaused && stageEl && !stageEl.matches(":hover")) {
           isHoverPaused = false;
         }
-        const paused = isHoverPaused || isUserPaused || document.hidden || lightboxOpen;
+        const paused =
+          !isInViewport || isHoverPaused || isUserPaused || document.hidden || lightboxOpen;
 
         if (!paused) {
           const delta = Math.min(120, Math.max(0, now - lastTick));
@@ -481,6 +483,22 @@
             lastTick = performance.now();
           }
         });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const galleryObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              const visible = entry.isIntersecting;
+              if (visible && !isInViewport) {
+                lastTick = performance.now();
+              }
+              isInViewport = visible;
+            });
+          },
+          { threshold: 0.12 }
+        );
+        galleryObserver.observe(productGallery);
       }
 
       selectProduct(0, true, false);

@@ -1,0 +1,191 @@
+/* ==========================================================================
+   SIXSYS Portfolio Page — Extensões sobre home.css (/Core Design System)
+   ========================================================================== */
+
+.port-intro-section {
+  padding-top: clamp(20px, 3vw, 34px);
+}
+
+/* Cabeçalho aberto direto sobre o canvas (estilo /Core) */
+
+.port-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.port-header-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.port-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.port-hero-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.port-hero-lead {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.port-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Lista horizontal igual à da Home (.prod-gallery-tabs / .prod-gallery-tab) */
+
+.port-tabs-wrap {
+  margin-top: 20px;
+}
+
+.port-tabs-nav {
+  margin-bottom: 0;
+}
+
+.prod-gallery-tab--link {
+  text-decoration: none;
+}
+
+.prod-gallery-tab--link:hover {
+  text-decoration: none;
+}
+
+.prod-gallery-tab--link .prod-tab-progress {
+  opacity: 0;
+}
+
+.prod-gallery-tab--link:hover .prod-tab-progress,
+.prod-gallery-tab--link:focus-visible .prod-tab-progress {
+  opacity: 1;
+}
+
+.prod-gallery-tab--link .prod-tab-progress-fill {
+  transform: scaleX(0);
+  transition: transform 0.22s ease;
+}
+
+.prod-gallery-tab--link:hover .prod-tab-progress-fill,
+.prod-gallery-tab--link:focus-visible .prod-tab-progress-fill {
+  transform: scaleX(1);
+}
+
+.prod-brand-word--core {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prod-brand-word--core span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Showcase cards dentro da página dedicada */
+
+.port-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.port-card-brand-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.port-card-brand-bar .prod-brand-word {
+  font-size: 1.28rem;
+}
+
+.port-card-brand-bar .prod-brand-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.port-card-brand-bar .prod-d1-badge {
+  font-size: 0.98rem;
+  padding: 2px 8px;
+}
+
+.port-card-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Comparativo / Guia de escolha */
+
+.port-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.port-matrix-cell {
+  padding: 18px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: var(--md-sys-elevation-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.port-matrix-cell h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.port-matrix-cell p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.port-matrix-links {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 960px) {
+  .port-matrix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
