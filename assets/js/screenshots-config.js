@@ -11,6 +11,38 @@
 window.SIXSYS_GALLERY_CONFIG = {
   intervalMs: 4500,
   products: {
+    "orla-pms": [
+      {
+        src: "/assets/screenshots/orla-pms/01-calendario.png",
+        alt: "Calendário multi-unidades do ORLA PMS em linha do tempo com reservas, bloqueios e diárias",
+        caption: "Calendário multi-unidades com proteção em tempo real contra conflitos"
+      },
+      {
+        src: "/assets/screenshots/orla-pms/02-inicio.png",
+        alt: "Central Hoje do ORLA PMS com chegadas, saídas, hospedados, parcelas e checklists do dia",
+        caption: "Central de Operação diária com chegadas, saídas e ocupação"
+      },
+      {
+        src: "/assets/screenshots/orla-pms/03-reserva-financeiro.png",
+        alt: "Detalhe financeiro de reserva no ORLA PMS com composição da estadia, taxas, parcelas e estornos",
+        caption: "Composição financeira transparente, taxas extras e controle de parcelas"
+      },
+      {
+        src: "/assets/screenshots/orla-pms/09-contratos.png",
+        alt: "Editor e emissão de contratos de hospedagem em PDF no ORLA PMS com campos automáticos",
+        caption: "Editor de contratos personalizados com emissão definitiva em PDF"
+      },
+      {
+        src: "/assets/screenshots/orla-pms/14-gerador-divulgacao.png",
+        alt: "Gerador de Divulgação do ORLA PMS para criar artes prontas para Stories, Feed e WhatsApp",
+        caption: "Site próprio e Gerador de Divulgação para Instagram, Stories e WhatsApp"
+      },
+      {
+        src: "/assets/screenshots/orla-pms/05-indicadores.png",
+        alt: "Painel de indicadores gerenciais, ocupação, diária média e metas do ORLA PMS",
+        caption: "Indicadores de ocupação, diária média, metas e relatórios gerenciais"
+      }
+    ],
     papyrus: [
       {
         src: "/assets/screenshots/papyrus/overview-screen.png",

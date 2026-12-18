@@ -384,6 +384,48 @@
 }
 
 /* Estilos próprios de cada marca na lista */
+.prod-brand-word--orla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #133443;
+}
+
+.prod-orla-sep {
+  width: 1px;
+  height: 13px;
+  background-color: #94a3b8;
+  display: inline-block;
+}
+
+.prod-orla-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #2a6576;
+}
+
+.prod-orla-mark {
+  --orla-primary: #133443;
+  --orla-accent: #2a6576;
+}
+
+:root[data-theme="dark"] .prod-brand-word--orla {
+  color: #e6eef8;
+}
+
+:root[data-theme="dark"] .prod-orla-sub {
+  color: #8bbcc8;
+}
+
+:root[data-theme="dark"] .prod-orla-mark {
+  --orla-primary: #e6eef8;
+  --orla-accent: #8bbcc8;
+}
+
 .prod-brand-word--papyrus {
   font-family: var(--font-sans);
   font-weight: 600;
