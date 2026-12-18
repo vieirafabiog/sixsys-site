@@ -610,7 +610,7 @@
               </div>
             </div>
 
-            <!-- Lista superior com logos dos produtos e barra regressiva -->
+            <!-- Caixa única horizontal com logos dos produtos e barra regressiva -->
             <div class="prod-gallery-tabs" role="tablist" aria-label="Selecionar produto SIXSYS">
               <!-- Papyrus -->
               <button
@@ -622,19 +622,18 @@
                 aria-controls="panel-papyrus"
                 data-product-tab="papyrus"
               >
-                <div class="prod-tab-top">
-                  <span class="prod-tab-logo" aria-hidden="true" style="color: #1f8a57;">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="M14 3.5V8h4.5M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
-                  </span>
-                  <span class="sx-mod-code">SIX.DOC</span>
-                </div>
-                <div class="prod-tab-meta">
-                  <strong class="prod-tab-name">Papyrus</strong>
-                  <span class="prod-tab-cat">Gestão de documentos</span>
-                </div>
+                <span class="prod-brand-lockup">
+                  <svg class="prod-brand-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M39 6a4 4 0 0 1 4 4 4 4 0 0 1-4 4h-4v-4a4 4 0 0 1 4-4Z" fill="#B07D3A" />
+                    <path d="M9 42a4 4 0 0 1-4-4 4 4 0 0 1 4-4h4v4a4 4 0 0 1-4 4Z" fill="#B07D3A" />
+                    <path d="M17 6h22a4 4 0 0 0-4 4v28a4 4 0 0 1-4 4H9a4 4 0 0 0 4-4V10a4 4 0 0 1 4-4Z" fill="#1F5C4D" />
+                    <rect x="18" y="16" width="12" height="2.6" rx="1.3" fill="#FFFFFF" />
+                    <rect x="18" y="22.7" width="12" height="2.6" rx="1.3" fill="#FFFFFF" />
+                    <rect x="18" y="29.4" width="8" height="2.6" rx="1.3" fill="#FFFFFF" />
+                  </svg>
+                  <span class="prod-brand-word prod-brand-word--papyrus">papyrus</span>
+                </span>
+                <span class="prod-tab-cat">Gestão de documentos</span>
                 <div class="prod-tab-progress" aria-hidden="true">
                   <div class="prod-tab-progress-fill"></div>
                 </div>
@@ -651,20 +650,18 @@
                 tabindex="-1"
                 data-product-tab="smart-guide"
               >
-                <div class="prod-tab-top">
-                  <span class="prod-tab-logo" aria-hidden="true" style="color: #d98218;">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                      <path d="M6.5 11.5v4.8c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                      <path d="M20 10.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
-                  </span>
-                  <span class="sx-mod-code">SIX.LMS</span>
-                </div>
-                <div class="prod-tab-meta">
-                  <strong class="prod-tab-name">Smart Guide</strong>
-                  <span class="prod-tab-cat">Treinamentos e manuais</span>
-                </div>
+                <span class="prod-brand-lockup">
+                  <img
+                    class="prod-brand-icon prod-brand-icon--img"
+                    src="/assets/brand/smart-guide-icon.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                  />
+                  <span class="prod-brand-word prod-brand-word--smartguide">Smart Guide</span>
+                </span>
+                <span class="prod-tab-cat">Treinamentos e manuais</span>
                 <div class="prod-tab-progress" aria-hidden="true">
                   <div class="prod-tab-progress-fill"></div>
                 </div>
@@ -681,20 +678,13 @@
                 tabindex="-1"
                 data-product-tab="d1sheet"
               >
-                <div class="prod-tab-top">
-                  <span class="prod-tab-logo" aria-hidden="true" style="color: var(--accent-bright);">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <ellipse cx="12" cy="6" rx="7" ry="2.6" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="M5 6v5.5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="M5 11.5V17c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5.5" stroke="currentColor" stroke-width="1.8"/>
-                    </svg>
+                <span class="prod-brand-lockup">
+                  <span class="prod-brand-word prod-brand-word--d1sheet">
+                    <span class="prod-d1-badge">D1</span>
+                    <span class="prod-d1-sheet">Sheet</span>
                   </span>
-                  <span class="sx-mod-code">SIX.D1</span>
-                </div>
-                <div class="prod-tab-meta">
-                  <strong class="prod-tab-name">D1Sheet</strong>
-                  <span class="prod-tab-cat">Cloudflare D1 via OData</span>
-                </div>
+                </span>
+                <span class="prod-tab-cat">Cloudflare D1 via OData</span>
                 <div class="prod-tab-progress" aria-hidden="true">
                   <div class="prod-tab-progress-fill"></div>
                 </div>
@@ -711,20 +701,12 @@
                 tabindex="-1"
                 data-product-tab="sheetverse"
               >
-                <div class="prod-tab-top">
-                  <span class="prod-tab-logo" aria-hidden="true" style="color: #4f46e5;">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <rect x="3" y="5" width="7" height="14" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
-                      <rect x="14" y="5" width="7" height="14" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="M10 10h4M10 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
+                <span class="prod-brand-lockup">
+                  <span class="prod-brand-word prod-brand-word--sheetverse">
+                    <span class="prod-sv-sheet">Sheet</span><span class="prod-sv-verse">Verse</span>
                   </span>
-                  <span class="sx-mod-code">SIX.SV</span>
-                </div>
-                <div class="prod-tab-meta">
-                  <strong class="prod-tab-name">SheetVerse</strong>
-                  <span class="prod-tab-cat">AppSheet + Dataverse</span>
-                </div>
+                </span>
+                <span class="prod-tab-cat">AppSheet + Dataverse</span>
                 <div class="prod-tab-progress" aria-hidden="true">
                   <div class="prod-tab-progress-fill"></div>
                 </div>
@@ -741,20 +723,27 @@
                 tabindex="-1"
                 data-product-tab="data2sql"
               >
-                <div class="prod-tab-top">
-                  <span class="prod-tab-logo" aria-hidden="true" style="color: #0ea5e9;">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="M3.5 9.5h17M9.5 9.5v10" stroke="currentColor" stroke-width="1.8"/>
-                      <path d="m13 13 2 2-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                  <span class="sx-mod-code">SIX.SQL</span>
-                </div>
-                <div class="prod-tab-meta">
-                  <strong class="prod-tab-name">Data2SQL</strong>
-                  <span class="prod-tab-cat">Planilhas para SQL</span>
-                </div>
+                <span class="prod-brand-lockup">
+                  <svg class="prod-brand-icon" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <rect width="200" height="200" rx="40" fill="url(#d2sql_bg)" />
+                    <path d="M100 45C65 45 45 55 45 65V135C45 145 65 155 100 155C135 155 155 145 155 135V65C155 55 135 45 100 45Z" fill="#1F2833" stroke="#45A29E" stroke-width="8"/>
+                    <ellipse cx="100" cy="65" rx="55" ry="20" fill="url(#d2sql_top)" />
+                    <path d="M45 100C45 110 65 120 100 120C135 120 155 110 155 100" stroke="#45A29E" stroke-width="8" stroke-linecap="round" />
+                    <path d="M85 75L115 145M115 75L85 145" stroke="#66FCF1" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+                    <defs>
+                      <linearGradient id="d2sql_bg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0B0C10" />
+                        <stop offset="1" stop-color="#1F2833" />
+                      </linearGradient>
+                      <linearGradient id="d2sql_top" x1="45" y1="65" x2="155" y2="65" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#45A29E" />
+                        <stop offset="1" stop-color="#66FCF1" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span class="prod-brand-word prod-brand-word--data2sql">Data2SQL</span>
+                </span>
+                <span class="prod-tab-cat">Planilhas para SQL</span>
                 <div class="prod-tab-progress" aria-hidden="true">
                   <div class="prod-tab-progress-fill"></div>
                 </div>
@@ -1408,47 +1397,39 @@
         </div>
       </section>
 
-      <!-- SIXSYS CORE (PLATAFORMA MODULAR E ORIENTADA A FLUXOS) -->
+      <!-- SIXSYS CORE (SHOWCASE DARK GRID SEMPRE ESCURO) -->
       <section class="sx-section" id="sixsys-core" aria-labelledby="core-heading">
         <div class="container">
-          <div class="sx-section-head">
-            <div class="sx-section-head-left">
-              <span class="sx-page-header-icon" aria-hidden="true">
-                <span class="material-symbols-rounded">deployed_code</span>
-              </span>
-              <div>
-                <h2 class="sx-section-title" id="core-heading">SIXSYS Core</h2>
-                <p class="sx-section-subtitle">
-                  Sistema empresarial ultra modular, 100% personalizável e orientado a fluxos visuais
-                  para acompanhar a realidade dinâmica de cada operação.
-                </p>
-              </div>
-            </div>
-            <span class="sx-tag sx-tag--accent">Plataforma Base &amp; Motor de Processos</span>
-          </div>
-
           <div class="core-card">
             <div class="core-info">
               <div>
-                <div class="core-modules-strip">
-                  <span class="sx-mod-code">SIX.CORE</span>
-                  <span class="sx-mod-code">SIX.FLOW</span>
-                  <span class="sx-mod-code">SIX.HCM</span>
-                  <span class="sx-mod-code">SIX.BIZ</span>
-                  <span class="sx-mod-code">SIX.WMS</span>
+                <div class="core-brand-row">
+                  <div class="core-brand-lockup">
+                    <svg class="core-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+                      <path
+                        d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+                        stroke="currentColor"
+                        stroke-width="6"
+                        stroke-linecap="butt"
+                        stroke-linejoin="miter"
+                        stroke-miterlimit="10"
+                      />
+                    </svg>
+                    <h2 class="core-brand-title" id="core-heading">SIXSYS <span>Core</span></h2>
+                  </div>
+                  <span class="core-soon-note">Em breve</span>
                 </div>
 
                 <h3 class="core-title">
-                  Um sistema que se molda à sua empresa — sem engessar processos em código rígido.
+                  Um sistema ultra modular e 100% personalizável, orientado a fluxos.
                 </h3>
 
                 <p class="core-lead">
-                  Nenhuma empresa funciona exatamente igual à outra. Quando um software tradicional trava
-                  a operação em regras fixas, a equipe acaba recorrendo a planilhas paralelas e controles
-                  informais. O <strong>SIXSYS Core</strong> nasceu para eliminar essa barreira: sua
-                  arquitetura modular substitui lógicas engessadas por um motor visual de fluxos,
-                  adaptando telas, campos e aprovações ao ritmo real do negócio enquanto integra ERPs,
-                  APIs, bancos de dados e os demais produtos SIXSYS.
+                  Nenhuma empresa opera igual à outra. Quando um sistema tradicional engessa processos
+                  em código rígido, as equipes acabam recorrendo a planilhas paralelas. O
+                  <strong>SIXSYS Core</strong> inverte essa lógica: cada rotina é orquestrada por um
+                  motor visual de fluxos personalizáveis que acompanha a dinamicidade real da empresa,
+                  conectando ERPs, APIs, bancos de dados e os demais produtos SIXSYS.
                 </p>
 
                 <div class="core-pillars-grid">
@@ -1498,18 +1479,12 @@
                 </div>
               </div>
 
-              <div class="product-actions">
-                <a
-                  class="sx-btn sx-btn--primary"
-                  href="mailto:contato@sixsys.com.br?subject=Apresenta%C3%A7%C3%A3o%20do%20SIXSYS%20Core"
-                >
-                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
-                  <span>Conhecer o SIXSYS Core</span>
-                </a>
-                <a class="sx-btn sx-btn--tonal" href="/sob-medida/">
-                  <span>Ver integração sob medida</span>
-                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_forward</span>
-                </a>
+              <div class="core-modules-strip">
+                <span class="sx-mod-code">SIX.CORE</span>
+                <span class="sx-mod-code">SIX.FLOW</span>
+                <span class="sx-mod-code">SIX.HCM</span>
+                <span class="sx-mod-code">SIX.BIZ</span>
+                <span class="sx-mod-code">SIX.WMS</span>
               </div>
             </div>
 
