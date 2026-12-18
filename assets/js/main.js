@@ -274,6 +274,7 @@
   // 6. Product Showcase Gallery (Logos + Decreasing Progress Bar + Detailed Panel)
   const productGallery = document.querySelector("[data-product-gallery]");
   if (productGallery) {
+    const tabsWrap = productGallery.querySelector(".prod-gallery-tabs");
     const tabs = Array.from(productGallery.querySelectorAll("[data-product-tab]"));
     const panels = Array.from(productGallery.querySelectorAll("[data-product-panel]"));
     const prevBtn = productGallery.querySelector("[data-product-prev]");
@@ -308,7 +309,16 @@
         });
       }
 
-      function selectProduct(idx, resetTimer) {
+      function centerActiveTab() {
+        const activeTab = tabs[currentIdx];
+        if (!tabsWrap || !activeTab) return;
+        if (tabsWrap.scrollWidth <= tabsWrap.clientWidth) return;
+        const targetLeft =
+          activeTab.offsetLeft - (tabsWrap.clientWidth - activeTab.offsetWidth) / 2;
+        tabsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+
+      function selectProduct(idx, resetTimer, scrollTab) {
         currentIdx = (idx + tabs.length) % tabs.length;
         const targetId = tabs[currentIdx].getAttribute("data-product-tab");
 
@@ -324,11 +334,29 @@
           panel.hidden = !match;
         });
 
+        if (scrollTab !== false) {
+          centerActiveTab();
+        }
+
         if (resetTimer !== false) {
           elapsedMs = 0;
           lastTick = performance.now();
           updateProgressBars(1);
         }
+      }
+
+      if (tabsWrap) {
+        tabsWrap.addEventListener(
+          "wheel",
+          function (ev) {
+            if (tabsWrap.scrollWidth <= tabsWrap.clientWidth) return;
+            if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+              ev.preventDefault();
+              tabsWrap.scrollLeft += ev.deltaY;
+            }
+          },
+          { passive: false }
+        );
       }
 
       function updatePauseBtnUI() {
@@ -423,7 +451,7 @@
         });
       }
 
-      selectProduct(0, true);
+      selectProduct(0, true, false);
       updatePauseBtnUI();
       rafId = window.requestAnimationFrame(tick);
 
