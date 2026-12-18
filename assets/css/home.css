@@ -470,6 +470,59 @@
   color: var(--text-secondary);
 }
 
+/* FTAS (logo + subtítulo Telemetria veicular + "Em breve" no hover, pulado nos slides) */
+.prod-gallery-tab--soon {
+  cursor: default;
+}
+
+.prod-ftas-logo {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.prod-ftas-ft {
+  fill: #0f172a;
+}
+
+:root[data-theme="dark"] .prod-ftas-ft {
+  fill: #f1f5f9;
+}
+
+.prod-gallery-tab--soon .prod-tab-cat {
+  transition: opacity var(--motion-fast);
+}
+
+.prod-gallery-tab--soon:hover .prod-tab-cat,
+.prod-gallery-tab--soon:focus-visible .prod-tab-cat {
+  opacity: 0;
+}
+
+.prod-soon-label {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translate(-50%, 2px);
+  opacity: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-fast);
+}
+
+.prod-gallery-tab--soon:hover .prod-soon-label,
+.prod-gallery-tab--soon:focus-visible .prod-soon-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* Barrinha regressiva embaixo do produto ativo */
 .prod-tab-progress {
   position: absolute;

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 187" fill="none" role="img" aria-label="FTAS">
+  <!-- F + T (#0F172A) -->
+  <path
+    d="M35 2 H248 L228 30 H157 L148 80 L105 147 L126 30 H61 L52 78 H98 L92 107 H46 L31 185 H0 Z"
+    fill="#0F172A"
+  />
+  <!-- A (#0284C7) -->
+  <path
+    d="M195 46 H225 L240 185 H208 L206 160 H164 L181 135 H204 L201 82 L129 185 H96 Z"
+    fill="#0284C7"
+  />
+  <!-- S (#F97316) -->
+  <path
+    d="M253 2 H344 L339 30 H278 L272 68 L327 107 L313 185 H255 L253 154 H288 L294 120 L239 81 Z"
+    fill="#F97316"
+  />
+</svg>
