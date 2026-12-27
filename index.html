@@ -825,12 +825,16 @@
                 </div>
               </button>
 
-              <!-- FTAS (Telemetria veicular — link direto para página do produto) -->
-              <a
-                class="prod-gallery-tab prod-gallery-tab--link"
-                href="/produtos/ftas/"
-                title="FTAS — Telemetria veicular"
-                aria-label="FTAS — Telemetria veicular"
+              <!-- FTAS -->
+              <button
+                class="prod-gallery-tab"
+                type="button"
+                role="tab"
+                id="tab-ftas"
+                aria-selected="false"
+                aria-controls="panel-ftas"
+                tabindex="-1"
+                data-product-tab="ftas"
               >
                 <svg class="prod-ftas-logo" viewBox="0 0 346 187" fill="none" role="img" aria-label="FTAS">
                   <path
@@ -847,7 +851,10 @@
                   />
                 </svg>
                 <span class="prod-tab-cat">Telemetria veicular</span>
-              </a>
+                <div class="prod-tab-progress" aria-hidden="true">
+                  <div class="prod-tab-progress-fill"></div>
+                </div>
+              </button>
 
               <!-- Papyrus -->
               <button
@@ -1055,6 +1062,113 @@
                   data-gallery="orla-pms"
                   data-product-name="ORLA PMS"
                   aria-label="Galeria de telas do ORLA PMS"
+                >
+                  <div class="gallery-stage" data-gallery-stage></div>
+                  <div class="gallery-controls" data-gallery-controls hidden>
+                    <div class="gallery-nav-group">
+                      <button class="gallery-btn" type="button" data-gallery-prev>Anterior</button>
+                      <button class="gallery-btn" type="button" data-gallery-next>Próximo</button>
+                    </div>
+                    <div class="gallery-indices" data-gallery-indices></div>
+                    <div class="gallery-nav-group">
+                      <span class="gallery-counter" data-gallery-counter></span>
+                      <button class="gallery-btn" type="button" data-gallery-expand>
+                        <span class="material-symbols-rounded" style="font-size: 15px;" aria-hidden="true">open_in_full</span>
+                        <span>Ampliar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FTAS -->
+              <article
+                class="product-card"
+                id="panel-ftas"
+                role="tabpanel"
+                aria-labelledby="tab-ftas"
+                data-product-panel="ftas"
+                hidden
+              >
+                <div class="product-info">
+                  <div>
+                    <div class="product-meta-row">
+                      <span class="sx-mod-code">FTAS</span>
+                      <span class="sx-tag sx-tag--accent">Telemetria veicular e operacional</span>
+                      <span class="sx-tag sx-tag--ok">
+                        <span class="sx-status-dot" aria-hidden="true"></span>
+                        Tempo real · Mapas &amp; Painéis
+                      </span>
+                    </div>
+
+                    <h3 class="product-name">FTAS</h3>
+                    <p class="product-tagline">
+                      Acompanhe sua frota ao vivo, analise rotas e transforme dados de rastreadores em decisões claras.
+                    </p>
+                    <p class="product-desc">
+                      O Fleet Telemetry Analysis Studio reúne veículos, máquinas e sensores em um único ambiente visual.
+                      Acompanhe leituras em tempo real, compare velocidade e condução, reproduza trajetos no mapa,
+                      receba alertas de cercas eletrônicas e gere relatórios gerenciais em Excel e PDF.
+                    </p>
+
+                    <div class="product-feature-grid">
+                      <div class="product-feature-item">
+                        <div class="product-feature-head">
+                          <span class="material-symbols-rounded" aria-hidden="true">sensors</span>
+                          <span>Visão ao vivo da frota</span>
+                        </div>
+                        <p>Monitore veículos online, últimas leituras e status operacional sem recarregar a tela.</p>
+                      </div>
+                      <div class="product-feature-item">
+                        <div class="product-feature-head">
+                          <span class="material-symbols-rounded" aria-hidden="true">map</span>
+                          <span>Mapas e replay de rotas</span>
+                        </div>
+                        <p>Visualize trajetos no mapa com cores por velocidade e reprodução ponto a ponto no tempo.</p>
+                      </div>
+                      <div class="product-feature-item">
+                        <div class="product-feature-head">
+                          <span class="material-symbols-rounded" aria-hidden="true">dashboard</span>
+                          <span>Painéis e relatórios</span>
+                        </div>
+                        <p>Dashboards personalizáveis por filial e exportação direta em PDF, Excel e CSV.</p>
+                      </div>
+                      <div class="product-feature-item">
+                        <div class="product-feature-head">
+                          <span class="material-symbols-rounded" aria-hidden="true">notifications_active</span>
+                          <span>Alertas e cercas eletrônicas</span>
+                        </div>
+                        <p>Detecte excessos de velocidade, entrada/saída de áreas e veículos sem comunicação.</p>
+                      </div>
+                    </div>
+
+                    <div class="product-tags-row">
+                      <span class="sx-tag">Frotas &amp; Ativos</span>
+                      <span class="sx-tag">Comparativo Visual</span>
+                      <span class="sx-tag">Permissões por Filial</span>
+                      <span class="sx-tag">Multi-idioma</span>
+                    </div>
+                  </div>
+
+                  <div class="product-actions">
+                    <a class="sx-btn sx-btn--primary sx-btn--sm" href="/produtos/ftas/">
+                      <span>Ver página do FTAS</span>
+                      <span class="material-symbols-rounded" style="font-size: 16px;" aria-hidden="true">arrow_forward</span>
+                    </a>
+                    <a
+                      class="sx-btn sx-btn--tonal sx-btn--sm"
+                      href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20FTAS"
+                    >
+                      Falar sobre o FTAS
+                    </a>
+                  </div>
+                </div>
+
+                <div
+                  class="product-media"
+                  data-gallery="ftas"
+                  data-product-name="FTAS"
+                  aria-label="Galeria de telas do FTAS"
                 >
                   <div class="gallery-stage" data-gallery-stage></div>
                   <div class="gallery-controls" data-gallery-controls hidden>

@@ -77,6 +77,38 @@ window.SIXSYS_GALLERY_CONFIG = {
         caption: "Criação e gestão de treinamentos publicados, rascunhos e arquivados"
       }
     ],
+    ftas: [
+      {
+        src: "/assets/screenshots/ftas/02-dashboards.png",
+        alt: "Estúdio de Dashboards do FTAS com velocidade média, pico, ranking de veículos, gráfico de evolução e mapa",
+        caption: "Painéis gerenciais personalizados com indicadores, ranking de veículos e mapa"
+      },
+      {
+        src: "/assets/screenshots/ftas/01-live.png",
+        alt: "Monitor Operacional Ao Vivo do FTAS com veículos online, última leitura e indicadores em tempo real",
+        caption: "Monitor operacional em tempo real com status e última leitura de cada ativo"
+      },
+      {
+        src: "/assets/screenshots/ftas/03-explorer.png",
+        alt: "Explorador de Telemetria do FTAS comparando velocidade e rotação do motor em gráfico sincronizado",
+        caption: "Comparativo interativo de múltiplos indicadores (ex.: Velocidade × RPM)"
+      },
+      {
+        src: "/assets/screenshots/ftas/04-maps.png",
+        alt: "Mapa de rotas e replay temporal do FTAS exibindo trajeto do veículo no mapa",
+        caption: "Mapa de trajetos históricos com reprodução passo a passo no tempo"
+      },
+      {
+        src: "/assets/screenshots/ftas/05-reports.png",
+        alt: "Estúdio de Relatórios do FTAS com resumos automáticos e exportação para CSV, Excel e PDF",
+        caption: "Relatórios completos com totais automáticos e exportação em Excel e PDF"
+      },
+      {
+        src: "/assets/screenshots/ftas/06-alerts.png",
+        alt: "Central de Incidentes e Alertas do FTAS com ocorrências de excesso de velocidade e ações rápidas",
+        caption: "Central de alertas e cercas eletrônicas para agir rápido em desvios operacionais"
+      }
+    ],
     d1sheet: [],
     sheetverse: [],
     data2sql: [

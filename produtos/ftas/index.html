@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FTAS — Fleet Telemetry Analysis Studio | Telemetria Analítica Corporativa | SIXSYS</title>
+    <title>FTAS — Inteligência e Análise de Telemetria para Frotas | SIXSYS</title>
     <meta
       name="description"
-      content="FTAS é a plataforma corporativa da SIXSYS para ingestão, modelagem dinâmica e análise de telemetria em alto volume com Go, ClickHouse, Valkey, mapas MapLibre, ECharts, APIs publicadas e RLS."
+      content="FTAS (Fleet Telemetry Analysis Studio) é a plataforma da SIXSYS para acompanhar sua frota em tempo real, analisar rotas no mapa, comparar indicadores, configurar cercas eletrônicas e gerar relatórios gerenciais."
     />
     <meta
       name="robots"
@@ -23,24 +23,21 @@
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="SIXSYS" />
     <meta property="og:url" content="https://sixsys.com.br/produtos/ftas/" />
-    <meta
-      property="og:title"
-      content="FTAS — Fleet Telemetry Analysis Studio | SIXSYS"
-    />
+    <meta property="og:title" content="FTAS — Inteligência e Análise de Telemetria para Frotas | SIXSYS" />
     <meta
       property="og:description"
-      content="Plataforma analítica de telemetria multi-entidade com 1 tabela ClickHouse por stream, conectores plugáveis, visão ao vivo, mapas com replay, dashboards, relatórios e OpenAPI 3.1."
+      content="Centralize os dados dos seus rastreadores e sensores em painéis claros, mapas com replay de rotas, alertas automáticos e relatórios prontos para decisão."
     />
-    <meta property="og:image" content="https://sixsys.com.br/assets/screenshots/ftas/01-dashboards.png" />
+    <meta property="og:image" content="https://sixsys.com.br/assets/screenshots/ftas/02-dashboards.png" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FTAS — Fleet Telemetry Analysis Studio | SIXSYS" />
+    <meta name="twitter:title" content="FTAS — Inteligência e Análise de Telemetria para Frotas | SIXSYS" />
     <meta
       name="twitter:description"
-      content="Telemetria corporativa em alta escala com Go, ClickHouse, Valkey, MapLibre GL e Apache ECharts."
+      content="Acompanhe frotas e ativos em tempo real com painéis gerenciais, mapas, alertas e relatórios em Excel e PDF."
     />
-    <meta name="twitter:image" content="https://sixsys.com.br/assets/screenshots/ftas/01-dashboards.png" />
+    <meta name="twitter:image" content="https://sixsys.com.br/assets/screenshots/ftas/02-dashboards.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,215 +66,159 @@
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
     <link rel="stylesheet" href="/assets/css/product.css" />
 
-    <!-- FTAS Brand Accent Palette (estética SIXSYS + cores oficiais do FTAS) -->
+    <!-- Identidade cromática oficial do FTAS aplicada sobre o Design System SIXSYS -->
     <style>
-      html[data-theme="light"] {
+      :root[data-theme="light"] {
         --accent: #0284c7;
         --accent-hover: #0369a1;
         --accent-bright: #0284c7;
         --accent-surface: #e0f2fe;
         --accent-border: #7dd3fc;
         --md-sys-color-primary: #0284c7;
-        --ftas-signal: #f97316;
-        --ftas-signal-hover: #ea580c;
-        --ftas-signal-surface: #fff7ed;
-        --ftas-signal-border: #fdba74;
-        --ftas-logo-ft: #0f172a;
+        --ftas-orange: #f97316;
+        --ftas-orange-hover: #ea580c;
+        --ftas-orange-soft: #fff7ed;
+        --ftas-orange-border: #fdba74;
+        --ftas-ft-fill: #0f172a;
       }
 
-      html[data-theme="dark"] {
+      :root[data-theme="dark"] {
         --accent: #0284c7;
         --accent-hover: #38bdf8;
         --accent-bright: #38bdf8;
         --accent-surface: #0b2942;
         --accent-border: #0369a1;
         --md-sys-color-primary: #38bdf8;
-        --ftas-signal: #f97316;
-        --ftas-signal-hover: #fb923c;
-        --ftas-signal-surface: #2a170a;
-        --ftas-signal-border: #9a3412;
-        --ftas-logo-ft: #e6eef8;
+        --ftas-orange: #f97316;
+        --ftas-orange-hover: #fb923c;
+        --ftas-orange-soft: #2a170a;
+        --ftas-orange-border: #9a3412;
+        --ftas-ft-fill: #e6eef8;
       }
 
       .ftas-hero-card {
-        border-top: 3px solid transparent;
-        background-image:
-          linear-gradient(var(--bg-surface), var(--bg-surface)),
-          linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #f97316 100%);
-        background-origin: border-box;
-        background-clip: padding-box, border-box;
+        border-top: 3px solid var(--ftas-orange);
       }
 
-      .ftas-brand-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .ftas-hero-logo {
-        height: 44px;
+      .ftas-logo-inline {
+        height: 40px;
         width: auto;
         display: block;
       }
 
-      .ftas-signal-btn {
-        background-color: var(--ftas-signal);
-        border-color: var(--ftas-signal);
+      .ftas-btn-signal {
+        background-color: var(--ftas-orange);
+        border-color: var(--ftas-orange);
         color: #ffffff;
       }
 
-      .ftas-signal-btn:hover {
-        background-color: var(--ftas-signal-hover);
-        border-color: var(--ftas-signal-hover);
+      .ftas-btn-signal:hover {
+        background-color: var(--ftas-orange-hover);
+        border-color: var(--ftas-orange-hover);
         color: #ffffff;
       }
 
-      .ftas-signal-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 3px 10px;
-        border-radius: var(--radius-xs);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 600;
-        background: var(--ftas-signal-surface);
-        color: var(--ftas-signal);
-        border: 1px solid var(--ftas-signal-border);
+      .ftas-tag-signal {
+        background-color: var(--ftas-orange-soft);
+        border-color: var(--ftas-orange-border);
+        color: var(--ftas-orange);
       }
 
-      .ftas-kpi-strip {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 12px;
-        margin-top: 16px;
-      }
-
-      .ftas-kpi-box {
-        padding: 14px 16px;
+      .ftas-hero-shot {
+        width: 100%;
         border: 1px solid var(--md-sys-color-outline-variant);
-        border-left: 3px solid var(--accent);
         border-radius: var(--radius-md);
-        background: var(--bg-surface);
-      }
-
-      .ftas-kpi-box--signal {
-        border-left-color: var(--ftas-signal);
-      }
-
-      .ftas-kpi-val {
-        font-family: var(--font-mono);
-        font-size: 1.35rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        line-height: 1.2;
-      }
-
-      .ftas-kpi-lbl {
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-        margin-top: 4px;
-      }
-
-      /* Interactive Screenshot Showcase */
-      .ftas-shot-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 14px;
-      }
-
-      .ftas-shot-tab {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 14px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--md-sys-color-outline-variant);
-        background: var(--bg-surface);
-        color: var(--text-secondary);
-        font-size: 0.88rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: border-color var(--motion-fast), background-color var(--motion-fast), color var(--motion-fast);
-      }
-
-      .ftas-shot-tab:hover {
-        border-color: var(--accent);
-        color: var(--text-primary);
-      }
-
-      .ftas-shot-tab.is-active {
-        background: var(--accent-surface);
-        border-color: var(--accent);
-        color: var(--accent-bright);
-      }
-
-      .ftas-shot-frame {
-        border: 1px solid var(--md-sys-color-outline-variant);
-        border-radius: var(--radius-lg);
-        background: var(--bg-surface);
         overflow: hidden;
         box-shadow: var(--md-sys-elevation-2);
+        background: var(--bg-surface);
       }
 
-      .ftas-shot-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 10px 16px;
-        border-bottom: 1px solid var(--md-sys-color-outline-variant);
-        background: var(--bg-elevated);
-        font-size: 0.84rem;
-      }
-
-      .ftas-shot-url {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--text-muted);
-      }
-
-      .ftas-shot-img {
+      .ftas-hero-shot img {
         width: 100%;
         height: auto;
         display: block;
       }
 
-      .ftas-shot-caption {
-        padding: 14px 18px;
-        border-top: 1px solid var(--md-sys-color-outline-variant);
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-      }
-
-      /* Pillars Grid */
-      .ftas-pillars-grid {
+      .ftas-showcase-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
       }
 
-      .ftas-pillar-card {
-        padding: 20px;
+      .ftas-screen-card {
         border: 1px solid var(--md-sys-color-outline-variant);
         border-radius: var(--radius-md);
         background: var(--bg-surface);
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        box-shadow: var(--md-sys-elevation-1);
       }
 
-      .ftas-pillar-head {
+      .ftas-screen-card-media {
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        background: var(--bg-canvas);
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .ftas-screen-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top left;
+        display: block;
+      }
+
+      .ftas-screen-card-body {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .ftas-screen-card-head {
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: space-between;
+        gap: 8px;
       }
 
-      .ftas-pillar-icon {
+      .ftas-screen-card-body h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .ftas-screen-card-body p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .ftas-benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .ftas-benefit-card {
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: var(--md-sys-elevation-1);
+      }
+
+      .ftas-benefit-icon {
         width: 36px;
         height: 36px;
         border-radius: var(--radius-sm);
@@ -286,58 +227,31 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
       }
 
-      .ftas-pillar-icon--signal {
-        background: var(--ftas-signal-surface);
-        color: var(--ftas-signal);
+      .ftas-benefit-icon--orange {
+        background: var(--ftas-orange-soft);
+        color: var(--ftas-orange);
       }
 
-      .ftas-pillar-card h3 {
-        margin: 0;
-        font-size: 1.02rem;
+      .ftas-benefit-card h3 {
+        margin: 4px 0 0;
+        font-size: 0.98rem;
         font-weight: 700;
         color: var(--text-primary);
       }
 
-      .ftas-pillar-card p {
+      .ftas-benefit-card p {
         margin: 0;
         font-size: 0.88rem;
         line-height: 1.55;
         color: var(--text-secondary);
       }
 
-      .ftas-pillar-list {
-        margin: 4px 0 0;
-        padding-left: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        font-size: 0.84rem;
-        color: var(--text-secondary);
-      }
-
-      /* Code snippet card */
-      .ftas-code-box {
-        border: 1px solid var(--md-sys-color-outline-variant);
-        border-radius: var(--radius-md);
-        background: var(--bg-input);
-        padding: 16px 18px;
-        font-family: var(--font-mono);
-        font-size: 0.84rem;
-        line-height: 1.6;
-        color: var(--text-primary);
-        overflow-x: auto;
-      }
-
-      @media (max-width: 900px) {
-        .prod-hero-card {
+      @media (max-width: 960px) {
+        .ftas-showcase-grid,
+        .ftas-benefits-grid {
           grid-template-columns: 1fr;
-        }
-        .prod-hero-main {
-          border-right: none;
-          border-bottom: 1px solid var(--md-sys-color-outline-variant);
         }
       }
     </style>
@@ -351,15 +265,14 @@
             "@type": "SoftwareApplication",
             "name": "FTAS — Fleet Telemetry Analysis Studio",
             "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Docker, Linux, Web",
+            "operatingSystem": "Web",
             "url": "https://sixsys.com.br/produtos/ftas/",
-            "codeRepository": "https://github.com/vieirafabiog/FTAS",
             "author": {
               "@type": "Organization",
               "name": "SIXSYS",
               "url": "https://sixsys.com.br/"
             },
-            "description": "Plataforma corporativa single-tenant para ingestão, modelagem dinâmica e análise de telemetria veicular e operacional em alto volume com Go, ClickHouse, PostgreSQL e Valkey."
+            "description": "Plataforma corporativa da SIXSYS para monitoramento em tempo real, análise de telemetria veicular e operacional, mapas com replay de rotas, cercas eletrônicas, painéis gerenciais e relatórios."
           },
           {
             "@type": "BreadcrumbList",
@@ -374,34 +287,34 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Por que o FTAS cria uma tabela separada para cada tipo de telemetria?",
+                "name": "O FTAS funciona com os rastreadores que a minha empresa já utiliza?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Rastreadores e sensores enviam pacotes parciais (por exemplo, velocidade sem RPM). Em uma tabela única gigante isso gera colunas vazias e desperdiça disco. No FTAS, cada stream possui sua própria tabela colunar ReplacingMergeTree no ClickHouse e o motor analítico cruza os streams automaticamente via ASOF JOIN."
+                  "text": "Sim. O FTAS foi desenvolvido com conectores flexíveis para receber dados de diferentes marcas de rastreadores, sensores e sistemas de monitoramento que a empresa já possui."
                 }
               },
               {
                 "@type": "Question",
-                "name": "O FTAS serve apenas para caminhões e carros?",
+                "name": "Posso monitorar outros ativos além de caminhões e carros?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Não. Embora tenha foco forte em frotas veiculares, o Estúdio de Tipos de Entidade permite modelar qualquer ativo — carretas, geradores, máquinas agrícolas, embarcações ou sensores industriais — com atributos e streams próprios."
+                  "text": "Sim. Além de frotas veiculares, o FTAS permite cadastrar e acompanhar carretas, máquinas agrícolas, geradores, equipamentos industriais ou qualquer ativo que envie dados de operação."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como integro meus rastreadores ou sistemas externos ao FTAS?",
+                "name": "Cada filial ou gestor consegue ver apenas a própria frota?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Você pode usar a API aberta de ingestão autenticada por API Key, webhooks HTTP genéricos, conectores declarativos REST/SOAP/XML ou plugins plugáveis como o conector Truckcontrol/Onixsat com descompressão ZIP/GZIP e cursor mId."
+                  "text": "Sim. O controle de acesso permite separar veículos por unidade, filial ou operação, garantindo que cada equipe visualize apenas os ativos e indicadores da sua responsabilidade."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como funciona a implantação do FTAS?",
+                "name": "Como funciona a implantação do FTAS na minha empresa?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "O FTAS é uma instalação dedicada por tenant empacotada em Docker Compose (PostgreSQL 16, ClickHouse 24, Valkey 8, API em Go, Worker em Go e interface Web), permitindo subir toda a plataforma na infraestrutura própria da empresa em minutos."
+                  "text": "A implantação é acompanhada pela equipe da SIXSYS, configurando seus tipos de veículos, conectores de rastreamento, painéis iniciais, alertas e permissões conforme a rotina da sua operação."
                 }
               }
             ]
@@ -467,8 +380,8 @@
             <a class="sx-mod-switcher-item is-active" href="/produtos/ftas/" role="menuitem">
               <span class="material-symbols-rounded" aria-hidden="true">speed</span>
               <div class="sx-mod-switcher-item-text">
-                <div class="sx-inline"><strong>FTAS</strong><span class="sx-mod-code">SIX.TEL</span></div>
-                <span>Telemetria veicular e analítica</span>
+                <div class="sx-inline"><strong>FTAS</strong><span class="sx-mod-code">FTAS</span></div>
+                <span>Telemetria veicular</span>
               </div>
             </a>
             <a class="sx-mod-switcher-item" href="/produtos/papyrus/" role="menuitem">
@@ -526,12 +439,12 @@
       </div>
 
       <div class="sx-topbar-right">
-        <nav class="sx-topbar-nav" aria-label="Navegação">
-          <a class="sx-topbar-action" href="#telas">Telas</a>
-          <a class="sx-topbar-action" href="#arquitetura">Arquitetura</a>
+        <nav class="sx-topbar-nav" aria-label="Navegação do FTAS">
+          <a class="sx-topbar-action" href="#telas">Telas do sistema</a>
           <a class="sx-topbar-action" href="#recursos">Recursos</a>
-          <a class="sx-topbar-action" href="/portfolio/">Portfólio</a>
-          <a class="sx-topbar-action sx-topbar-action--cta ftas-signal-btn" href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20FTAS%20%E2%80%94%20SIXSYS">
+          <a class="sx-topbar-action" href="#comparativo">Antes e depois</a>
+          <a class="sx-topbar-action" href="#duvidas">Dúvidas</a>
+          <a class="sx-topbar-action sx-topbar-action--cta ftas-btn-signal" href="#contato">
             <span class="material-symbols-rounded" aria-hidden="true">mail</span>
             <span>Contato</span>
           </a>
@@ -561,7 +474,7 @@
     </header>
 
     <div class="sx-sidebar-backdrop" id="mobile-backdrop" hidden aria-hidden="true"></div>
-    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu" aria-hidden="true">
+    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu do FTAS" aria-hidden="true">
       <div class="sx-drawer-head">
         <span class="sx-brand-name">SIXSYS</span>
         <button class="sx-mobile-close-btn" type="button" data-mobile-close aria-label="Fechar menu">
@@ -569,12 +482,12 @@
         </button>
       </div>
       <div class="sx-drawer-section">
-        <span class="sx-drawer-label">FTAS</span>
-        <a class="sx-nav-item" href="#telas">Telas reais</a>
-        <a class="sx-nav-item" href="#arquitetura">Arquitetura</a>
+        <span class="sx-drawer-label">Nesta página</span>
+        <a class="sx-nav-item" href="#telas">Telas do sistema</a>
         <a class="sx-nav-item" href="#recursos">Recursos</a>
-        <a class="sx-nav-item" href="#implantacao">Implantação Docker</a>
+        <a class="sx-nav-item" href="#comparativo">Antes e depois</a>
         <a class="sx-nav-item" href="#duvidas">Dúvidas frequentes</a>
+        <a class="sx-nav-item" href="#contato">Contato</a>
       </div>
       <div class="sx-drawer-section">
         <span class="sx-drawer-label">SIXSYS</span>
@@ -586,16 +499,24 @@
 
     <main id="conteudo-principal">
       <!-- HERO -->
-      <section class="prod-hero">
+      <section class="prod-hero" aria-labelledby="ftas-heading">
         <div class="container">
           <div class="prod-hero-card ftas-hero-card">
             <div class="prod-hero-main">
               <div>
-                <div class="ftas-brand-header">
-                  <svg class="ftas-hero-logo" viewBox="0 0 346 187" fill="none" role="img" aria-label="FTAS">
+                <nav class="sx-breadcrumbs" aria-label="Caminho">
+                  <a href="/">Início</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="/portfolio/">Portfólio</a>
+                  <span aria-hidden="true">/</span>
+                  <span class="sx-breadcrumbs-current">FTAS</span>
+                </nav>
+
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
+                  <svg class="ftas-logo-inline" viewBox="0 0 346 187" fill="none" role="img" aria-label="Logo FTAS">
                     <path
                       d="M35 2 H248 L228 30 H157 L148 80 L105 147 L126 30 H61 L52 78 H98 L92 107 H46 L31 185 H0 Z"
-                      fill="var(--ftas-logo-ft)"
+                      fill="var(--ftas-ft-fill)"
                     />
                     <path
                       d="M195 46 H225 L240 185 H208 L206 160 H164 L181 135 H204 L201 82 L129 185 H96 Z"
@@ -606,146 +527,60 @@
                       fill="#F97316"
                     />
                   </svg>
-                  <span class="ftas-signal-pill">
-                    <span class="material-symbols-rounded" style="font-size: 15px;" aria-hidden="true">bolt</span>
-                    Go + ClickHouse + Valkey
-                  </span>
+                  <span class="sx-tag ftas-tag-signal">Telemetria Veicular &amp; Operacional</span>
                 </div>
 
-                <h1 class="prod-title prod-title--ide" style="margin-top: 14px;">
+                <h1 class="prod-title prod-title--ide" id="ftas-heading">
                   <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
                   <span class="prod-ide-editor">
                     <span
                       class="prod-ide-word"
-                      data-ide-words="FTAS|Telemetria|ClickHouse|Frotas"
+                      data-ide-words="FTAS|Frotas|Rotas|Indicadores"
                       data-ide-primary-hold="3000"
                       data-ide-hold="1150"
                     >FTAS</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
                   </span>
                   <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
+                  <span class="sr-only"> — Fleet Telemetry Analysis Studio</span>
                 </h1>
 
                 <p class="prod-subtitle">
-                  Fleet Telemetry Analysis Studio — telemetria corporativa em alto volume, 100% dinâmica e sem registros vazios.
+                  Transforme os dados dos seus rastreadores em decisões rápidas sobre a sua frota.
                 </p>
 
                 <p class="prod-lead">
-                  Receba, valide e analise milhões de leituras de veículos, máquinas ou sensores. No FTAS, cada tipo de dado
-                  ganha sua própria tabela analítica no ClickHouse, conectores plugáveis encaixam sem hardcode e toda consulta
-                  respeita Row-Level Security (RLS) de ponta a ponta.
+                  O <strong>FTAS (Fleet Telemetry Analysis Studio)</strong> centraliza a telemetria dos seus veículos,
+                  máquinas e equipamentos em um ambiente único, rápido e visual. Acompanhe a operação ao vivo,
+                  compare indicadores, reproduza trajetos no mapa, receba alertas automáticos e gere relatórios
+                  prontos para diretoria e supervisores.
                 </p>
               </div>
 
               <div class="prod-hero-actions">
-                <a class="sx-btn ftas-signal-btn" href="#telas">
-                  <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">visibility</span>
-                  <span>Explorar telas reais</span>
+                <a class="sx-btn ftas-btn-signal" href="#contato">
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
+                  <span>Solicitar demonstração</span>
                 </a>
-                <a
-                  class="sx-btn sx-btn--tonal"
-                  href="https://github.com/vieirafabiog/FTAS"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">code</span>
-                  <span>Código no GitHub</span>
-                </a>
-                <a class="sx-btn" href="#implantacao">
-                  <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">deployed_code</span>
-                  <span>Subir com Docker</span>
+                <a class="sx-btn sx-btn--tonal" href="#telas">
+                  <span>Ver telas do sistema</span>
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_downward</span>
                 </a>
               </div>
             </div>
 
-            <!-- Architecture Flow Diagram -->
-            <div class="prod-hero-visual" aria-label="Arquitetura de ingestão Fan-Out e análise do FTAS">
-              <svg class="prod-diagram" viewBox="0 0 540 380" fill="none" role="img" aria-label="Fluxo de telemetria do FTAS">
-                <!-- Left: Sources -->
-                <rect x="16" y="26" width="150" height="72" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="30" y="52" class="flow-mono flow-mono--accent">FONTES &amp; PLUGINS</text>
-                <text x="30" y="72" class="flow-title" style="font-size: 13px;">Rastreadores / API</text>
-                <text x="30" y="88" class="flow-sub" style="font-size: 11px;">REST, SOAP, Webhook</text>
-
-                <rect x="16" y="122" width="150" height="72" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="30" y="148" class="flow-mono" style="fill: #f97316;">CONECTOR PLUGÁVEL</text>
-                <text x="30" y="168" class="flow-title" style="font-size: 13px;">Truckcontrol / XML</text>
-                <text x="30" y="184" class="flow-sub" style="font-size: 11px;">ZIP/GZIP + cursor mId</text>
-
-                <rect x="16" y="218" width="150" height="72" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="30" y="244" class="flow-mono">TESTE INTEGRADO</text>
-                <text x="30" y="264" class="flow-title" style="font-size: 13px;">Simulador de Frota</text>
-                <text x="30" y="280" class="flow-sub" style="font-size: 11px;">Pacotes esparsos reais</text>
-
-                <!-- Center: Go Fan-Out + Valkey -->
-                <rect x="200" y="74" width="144" height="176" rx="10" class="flow-node-accent-bg" stroke-width="1.6" />
-                <rect x="200" y="74" width="144" height="32" rx="10" fill="#0284C7" />
-                <text x="272" y="95" text-anchor="middle" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; fill: #ffffff;">GO ENGINE + VALKEY</text>
-                <text x="214" y="130" class="flow-title" style="font-size: 13px;">Fan-Out Dinâmico</text>
-                <text x="214" y="148" class="flow-sub" style="font-size: 11px;">Validação UTC + Schema</text>
-                <text x="214" y="166" class="flow-sub" style="font-size: 11px;">Zero linhas NULL</text>
-                <rect x="214" y="182" width="116" height="24" rx="4" fill="#F97316" fill-opacity="0.16" stroke="#F97316" stroke-width="1" />
-                <text x="272" y="198" text-anchor="middle" style="font-family: var(--font-mono); font-size: 10px; font-weight: 700; fill: #F97316;">LIVE SSE &lt; 2ms</text>
-                <text x="214" y="232" class="flow-mono">Micro-batch Worker</text>
-
-                <!-- Right: ClickHouse Independent Tables -->
-                <rect x="376" y="22" width="148" height="58" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="390" y="45" class="flow-mono flow-mono--accent">CLICKHOUSE</text>
-                <text x="390" y="65" class="flow-title" style="font-size: 13px;">stream_speed</text>
-
-                <rect x="376" y="94" width="148" height="58" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="390" y="117" class="flow-mono flow-mono--accent">CLICKHOUSE</text>
-                <text x="390" y="137" class="flow-title" style="font-size: 13px;">stream_rpm</text>
-
-                <rect x="376" y="166" width="148" height="58" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="390" y="189" class="flow-mono flow-mono--accent">CLICKHOUSE</text>
-                <text x="390" y="209" class="flow-title" style="font-size: 13px;">stream_gps_position</text>
-
-                <rect x="376" y="238" width="148" height="58" rx="8" class="flow-node-bg" stroke-width="1.2" />
-                <text x="390" y="261" class="flow-mono" style="fill: #f97316;">SCHEMA STUDIO</text>
-                <text x="390" y="281" class="flow-title" style="font-size: 13px;">stream_&lt;custom&gt;</text>
-
-                <!-- Bottom Bar: Analytics & Governance -->
-                <rect x="16" y="316" width="508" height="48" rx="8" class="flow-node-head" stroke-width="1.2" />
-                <text x="270" y="344" text-anchor="middle" class="flow-mono" style="font-size: 11px; fill: var(--text-primary);">
-                  ASOF JOIN + RLS · ECharts · MapLibre GL · Dashboards · CSV/XLSX/PDF · OpenAPI 3.1 · Alertas HMAC
-                </text>
-
-                <!-- Wires -->
-                <path d="M166 62 L200 120" class="flow-wire" stroke-width="1.5" />
-                <path d="M166 158 L200 158" class="flow-wire" stroke-width="1.5" />
-                <path d="M166 254 L200 200" class="flow-wire" stroke-width="1.5" />
-
-                <path d="M344 125 L376 51" stroke="#0284C7" stroke-width="1.6" />
-                <path d="M344 150 L376 123" stroke="#0284C7" stroke-width="1.6" />
-                <path d="M344 175 L376 195" stroke="#0284C7" stroke-width="1.6" />
-                <path d="M344 205 L376 267" stroke="#F97316" stroke-width="1.6" stroke-dasharray="4 3" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Highlights Strip -->
-          <div class="ftas-kpi-strip">
-            <div class="ftas-kpi-box">
-              <div class="ftas-kpi-val">1 Stream = 1 Tabela</div>
-              <div class="ftas-kpi-lbl">ReplacingMergeTree no ClickHouse sem colunas vazias</div>
-            </div>
-            <div class="ftas-kpi-box ftas-kpi-box--signal">
-              <div class="ftas-kpi-val">Go + ClickHouse</div>
-              <div class="ftas-kpi-lbl">Ingestão paralela em micro-lotes com buffer Valkey</div>
-            </div>
-            <div class="ftas-kpi-box">
-              <div class="ftas-kpi-val">RLS Fail-Closed</div>
-              <div class="ftas-kpi-lbl">Isolamento por grupos de ativos e streams em 100% das consultas</div>
-            </div>
-            <div class="ftas-kpi-box ftas-kpi-box--signal">
-              <div class="ftas-kpi-val">PT · EN · ES</div>
-              <div class="ftas-kpi-lbl">Internacionalização nativa, tema claro/escuro e Docker Compose</div>
+            <div class="prod-hero-visual" aria-label="Tela principal de Dashboards do FTAS">
+              <div class="ftas-hero-shot">
+                <img
+                  src="/assets/screenshots/ftas/02-dashboards.png"
+                  alt="Painel gerencial do FTAS exibindo velocidade média, pico, ranking de veículos, gráfico de evolução e mapa"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TELAS REAIS DO SISTEMA -->
+      <!-- CONHEÇA AS TELAS NA PRÁTICA -->
       <section class="sx-section" id="telas" aria-labelledby="telas-heading">
         <div class="container">
           <div class="sx-section-head">
@@ -754,230 +589,287 @@
                 <span class="material-symbols-rounded">monitor</span>
               </span>
               <div>
-                <h2 class="sx-section-title" id="telas-heading">O FTAS em operação real</h2>
-                <p class="sx-section-sub">
-                  Capturas diretas de uma instância rodando com ClickHouse, Valkey, SSE em tempo real e telemetria de frota.
+                <h2 class="sx-section-title" id="telas-heading">Conheça o FTAS na prática</h2>
+                <p class="sx-section-subtitle">
+                  Cada tela foi pensada para dar clareza imediata à operação diária — do acompanhamento em tempo real à análise histórica.
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="ftas-shot-tabs" role="tablist" aria-label="Telas do FTAS">
-            <button type="button" class="ftas-shot-tab is-active" data-ftas-shot="dashboards" role="tab" aria-selected="true">
-              <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">dashboard</span>
-              <span>Estúdio de Dashboards</span>
-            </button>
-            <button type="button" class="ftas-shot-tab" data-ftas-shot="explorer" role="tab" aria-selected="false">
-              <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">query_stats</span>
-              <span>Explorador (ECharts)</span>
-            </button>
-            <button type="button" class="ftas-shot-tab" data-ftas-shot="maps" role="tab" aria-selected="false">
-              <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">map</span>
-              <span>Mapas e Replay</span>
-            </button>
-            <button type="button" class="ftas-shot-tab" data-ftas-shot="live" role="tab" aria-selected="false">
-              <span class="material-symbols-rounded" style="font-size: 18px;" aria-hidden="true">sensors</span>
-              <span>Visão Ao Vivo (SSE)</span>
-            </button>
-          </div>
+          <div class="ftas-showcase-grid">
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/01-live.png"
+                  alt="Monitor Operacional Ao Vivo do FTAS com veículos online e últimas leituras"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Visão Operacional Ao Vivo</h3>
+                  <span class="sx-tag sx-tag--ok">Tempo real</span>
+                </div>
+                <p>
+                  Veja instantaneamente quantos veículos estão em operação, quais estão parados e qual foi a
+                  última leitura de velocidade, rotação do motor, ignição e localização — sem precisar recarregar a página.
+                </p>
+              </div>
+            </article>
 
-          <div class="ftas-shot-frame">
-            <div class="ftas-shot-bar">
-              <strong id="ftas-shot-title">Estúdio de Dashboards Personalizados</strong>
-              <span class="ftas-shot-url" id="ftas-shot-url">/dashboards</span>
-            </div>
-            <img
-              id="ftas-shot-img"
-              class="ftas-shot-img"
-              src="/assets/screenshots/ftas/01-dashboards.png"
-              alt="FTAS — Estúdio de Dashboards Personalizados com KPIs, Ranking, ECharts e Mapa"
-              loading="lazy"
-            />
-            <div class="ftas-shot-caption" id="ftas-shot-caption">
-              Monte painéis configuráveis com KPIs tabulares, rankings Top-N por veículo, séries temporais ECharts e mapas integrados, com filtros globais de período/entidade e compartilhamento por grupo.
-            </div>
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/02-dashboards.png"
+                  alt="Estúdio de Dashboards Personalizados do FTAS com indicadores, ranking de veículos e mapa"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Painéis Gerenciais Personalizados</h3>
+                  <span class="sx-tag sx-tag--accent">Dashboards</span>
+                </div>
+                <p>
+                  Monte painéis sob medida para cada diretoria ou filial combinando cartões de metas, ranking
+                  de veículos, gráficos de evolução e mapas — tudo filtrável por período ou unidade em um clique.
+                </p>
+              </div>
+            </article>
+
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/03-explorer.png"
+                  alt="Explorador de Telemetria do FTAS comparando velocidade e rotação do motor"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Comparativo Interativo de Indicadores</h3>
+                  <span class="sx-tag ftas-tag-signal">Análise visual</span>
+                </div>
+                <p>
+                  Cruze facilmente velocidade, rotação do motor, temperatura, combustível ou qualquer outro
+                  sensor no mesmo gráfico, com zoom detalhado para investigar desvios de condução ou consumo.
+                </p>
+              </div>
+            </article>
+
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/04-maps.png"
+                  alt="Mapa de Rotas e Replay Temporal do FTAS exibindo trajeto do veículo"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Mapas de Rotas e Replay Temporal</h3>
+                  <span class="sx-tag sx-tag--accent">Geolocalização</span>
+                </div>
+                <p>
+                  Visualize o trajeto completo de qualquer viagem diretamente no mapa, identifique pontos de
+                  excesso de velocidade por cor e reproduza o deslocamento ponto a ponto com controle de velocidade.
+                </p>
+              </div>
+            </article>
+
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/05-reports.png"
+                  alt="Estúdio de Relatórios do FTAS com resumos automáticos e exportação CSV, Excel e PDF"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Relatórios Gerenciais e Agendamentos</h3>
+                  <span class="sx-tag ftas-tag-signal">Excel &amp; PDF</span>
+                </div>
+                <p>
+                  Monte modelos de relatórios com médias, mínimos, máximos e totais calculados automaticamente.
+                  Exporte em PDF, Excel ou CSV na hora, ou programe envios periódicos para sua equipe.
+                </p>
+              </div>
+            </article>
+
+            <article class="ftas-screen-card">
+              <div class="ftas-screen-card-media">
+                <img
+                  src="/assets/screenshots/ftas/06-alerts.png"
+                  alt="Central de Incidentes e Alertas do FTAS com alerta de excesso de velocidade"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ftas-screen-card-body">
+                <div class="ftas-screen-card-head">
+                  <h3>Central de Alertas e Cercas Eletrônicas</h3>
+                  <span class="sx-tag sx-tag--ok">Prevenção</span>
+                </div>
+                <p>
+                  Cadastre áreas de pátios, clientes ou zonas de risco e receba ocorrências automáticas quando
+                  houver excesso de velocidade, entrada/saída de cerca ou veículo sem comunicação.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- COMPARATIVO ARQUITETURAL -->
-      <section class="sx-section" id="arquitetura" aria-labelledby="arq-heading">
+      <!-- RECURSOS PARA A OPERAÇÃO -->
+      <section class="sx-section" id="recursos" aria-labelledby="recursos-heading">
         <div class="container">
           <div class="sx-section-head">
             <div class="sx-section-head-left">
               <span class="sx-page-header-icon" aria-hidden="true">
-                <span class="material-symbols-rounded">schema</span>
+                <span class="material-symbols-rounded">apps</span>
               </span>
               <div>
-                <h2 class="sx-section-title" id="arq-heading">Por que segregar cada telemetria em sua própria tabela?</h2>
-                <p class="sx-section-sub">
-                  O coração do FTAS elimina tabelas rígidas cheias de campos nulos e escala para qualquer tipo de ativo.
+                <h2 class="sx-section-title" id="recursos-heading">Feito para acompanhar a realidade de cada operação</h2>
+                <p class="sx-section-subtitle">
+                  Nenhuma frota trabalha igual à outra — o FTAS se adapta aos seus veículos, sensores e regras de negócio.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ftas-benefits-grid">
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon"><span class="material-symbols-rounded">local_shipping</span></span>
+              <h3>Muito além de veículos</h3>
+              <p>
+                Modele caminhões, carros, carretas, máquinas agrícolas, geradores ou sensores industriais —
+                cada categoria com os campos e medições que fazem sentido para a sua empresa.
+              </p>
+            </article>
+
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon ftas-benefit-icon--orange"><span class="material-symbols-rounded">add_chart</span></span>
+              <h3>Novos indicadores sem depender de programação</h3>
+              <p>
+                Precisa acompanhar temperatura de baú refrigerado, nível de combustível ou horímetro?
+                Crie novos indicadores pela própria interface e comece a analisar imediatamente.
+              </p>
+            </article>
+
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon"><span class="material-symbols-rounded">route</span></span>
+              <h3>Detecção automática de viagens</h3>
+              <p>
+                O sistema identifica início e fim de cada deslocamento, calculando distância percorrida,
+                duração, velocidade média e picos de cada viagem de forma automática.
+              </p>
+            </article>
+
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon ftas-benefit-icon--orange"><span class="material-symbols-rounded">hub</span></span>
+              <h3>Integrado aos seus rastreadores e sistemas</h3>
+              <p>
+                Receba dados de múltiplos fornecedores de rastreamento no mesmo lugar e compartilhe
+                informações consolidadas com seu ERP, Power BI ou com o SIXSYS Core.
+              </p>
+            </article>
+
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon"><span class="material-symbols-rounded">verified_user</span></span>
+              <h3>Controle de acesso por filial e equipe</h3>
+              <p>
+                Separe a frota por unidades, filiais ou centros de custo. Cada gestor e operador acessa
+                apenas os veículos e indicadores liberados para o seu grupo.
+              </p>
+            </article>
+
+            <article class="ftas-benefit-card">
+              <span class="ftas-benefit-icon ftas-benefit-icon--orange"><span class="material-symbols-rounded">history</span></span>
+              <h3>Auditoria completa e multi-idioma</h3>
+              <p>
+                Histórico de ações para governança, controle de retenção de dados, tema claro/escuro e
+                interface completa em Português, Inglês e Espanhol.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARATIVO ANTES E DEPOIS -->
+      <section class="sx-section" id="comparativo" aria-labelledby="comparativo-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">compare_arrows</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="comparativo-heading">Antes e depois do FTAS</h2>
+                <p class="sx-section-subtitle">
+                  Como a gestão de frota muda quando a telemetria sai de portais isolados e planilhas manuais.
                 </p>
               </div>
             </div>
           </div>
 
           <div class="compare-card">
-            <div style="overflow-x: auto;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
-                <thead>
-                  <tr style="border-bottom: 1px solid var(--md-sys-color-outline-variant); text-align: left;">
-                    <th style="padding: 14px 16px;">Critério</th>
-                    <th style="padding: 14px 16px; color: var(--text-muted);">Tabela Única Tradicional</th>
-                    <th style="padding: 14px 16px; color: var(--accent-bright);">Arquitetura FTAS (Streams Independentes)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom: 1px solid var(--md-sys-color-outline-variant);">
-                    <td style="padding: 13px 16px; font-weight: 600;">Pacotes parciais (ex.: velocidade sem RPM)</td>
-                    <td style="padding: 13px 16px; color: var(--text-secondary);">Grava dezenas de colunas <code>NULL</code> em toda linha</td>
-                    <td style="padding: 13px 16px;">Fan-Out grava apenas em <code>stream_speed</code> — <strong>zero registros nulos</strong></td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--md-sys-color-outline-variant);">
-                    <td style="padding: 13px 16px; font-weight: 600;">Novo sensor ou métrica personalizada</td>
-                    <td style="padding: 13px 16px; color: var(--text-secondary);">Exige migration manual, parada e código hardcoded</td>
-                    <td style="padding: 13px 16px;">Gestor cria o stream no <strong>Schema Studio</strong> e o ClickHouse provisiona na hora</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--md-sys-color-outline-variant);">
-                    <td style="padding: 13px 16px; font-weight: 600;">Correlação Velocidade × RPM × GPS</td>
-                    <td style="padding: 13px 16px; color: var(--text-secondary);">Joins lentos ou necessidade de interpolação em código</td>
-                    <td style="padding: 13px 16px;">Motor nativo <strong>ASOF LEFT JOIN</strong> no ClickHouse + Materialized Views horárias</td>
-                  </tr>
-                  <tr>
-                    <td style="padding: 13px 16px; font-weight: 600;">Retenção e custo de disco</td>
-                    <td style="padding: 13px 16px; color: var(--text-secondary);">Política única para todos os dados</td>
-                    <td style="padding: 13px 16px;"><strong>TTL independente por stream</strong> com monitoramento de disco em tempo real</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
+            <div class="compare-grid">
+              <div class="compare-row compare-head">
+                <div class="compare-cell compare-cell--topic">Rotina da operação</div>
+                <div class="compare-cell compare-cell--before">Sem o FTAS</div>
+                <div class="compare-cell compare-cell--after">Com o FTAS</div>
+              </div>
 
-      <!-- PILARES FUNCIONAIS -->
-      <section class="sx-section" id="recursos" aria-labelledby="recursos-heading">
-        <div class="container">
-          <div class="sx-section-head">
-            <div class="sx-section-head-left">
-              <span class="sx-page-header-icon" aria-hidden="true">
-                <span class="material-symbols-rounded">hub</span>
-              </span>
-              <div>
-                <h2 class="sx-section-title" id="recursos-heading">Plataforma completa de ponta a ponta</h2>
-                <p class="sx-section-sub">
-                  Todos os módulos integrados em uma única instalação Docker Compose dedicada por empresa.
-                </p>
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Múltiplos rastreadores</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o FTAS</span>
+                  Cada fornecedor em um portal diferente, sem visão unificada da frota.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o FTAS</span>
+                  Todos os veículos, sensores e fornecedores reunidos em uma única tela.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Análise de desvios</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o FTAS</span>
+                  Exportação manual de planilhas demoradas para descobrir excessos ou paradas.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o FTAS</span>
+                  Gráficos interativos, mapas com replay e alertas instantâneos de incidentes.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Relatórios gerenciais</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o FTAS</span>
+                  Horas gastas montando fechamentos semanais e mensais manualmente.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o FTAS</span>
+                  Relatórios prontos em Excel e PDF com totais automáticos e envio agendado.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Gestão por unidade</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o FTAS</span>
+                  Dificuldade para liberar acesso restrito a cada filial ou gestor regional.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o FTAS</span>
+                  Permissões por grupo de veículos e painéis compartilhados com segurança.
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="ftas-pillars-grid">
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon"><span class="material-symbols-rounded">category</span></span>
-                <h3>Modelagem Dinâmica</h3>
-              </div>
-              <p>Cadastre qualquer tipo de entidade além de veículos — carretas, geradores, máquinas ou sensores.</p>
-              <ul class="ftas-pillar-list">
-                <li>Estúdio de Tipos de Entidade com atributos customizados</li>
-                <li>Múltiplos External IDs por ativo (placa, IMEI, ID do rastreador)</li>
-                <li>Schema Studio com evolução segura (<code>ADD COLUMN</code>) no ClickHouse</li>
-              </ul>
-            </article>
-
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon ftas-pillar-icon--signal"><span class="material-symbols-rounded">cable</span></span>
-                <h3>Conectores Plugáveis &amp; Ingestão</h3>
-              </div>
-              <p>Arquitetura de plugins desacoplada — conecte qualquer rastreador ou ERP sem alterar o núcleo.</p>
-              <ul class="ftas-pillar-list">
-                <li>API Aberta JSON/NDJSON + Quarentena (Dead-Letter)</li>
-                <li>Mapeador visual e Simulador de Payload antes de ativar</li>
-                <li>Plugins inclusos: Simulador de Frota, Webhook HTTP, Pull Declarativo REST/SOAP/XML e Truckcontrol/Onixsat</li>
-              </ul>
-            </article>
-
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon"><span class="material-symbols-rounded">query_stats</span></span>
-                <h3>Análises, Mapas &amp; Relatórios</h3>
-              </div>
-              <p>Do acompanhamento ao vivo ao histórico consolidado de meses em milissegundos.</p>
-              <ul class="ftas-pillar-list">
-                <li>Visão Ao Vivo com SSE e cache de estado no Valkey</li>
-                <li>Explorador ECharts, Mapas MapLibre GL com replay e Segmentação de Viagens (Haversine)</li>
-                <li>Exportação nativa CSV, Excel (XLSX), PDF corporativo, Agendamentos e Console SQL Read-Only + RLS</li>
-              </ul>
-            </article>
-
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon ftas-pillar-icon--signal"><span class="material-symbols-rounded">api</span></span>
-                <h3>API Studio &amp; OpenAPI 3.1</h3>
-              </div>
-              <p>Transforme consultas de telemetria em produtos de dados prontos para BI e integrações.</p>
-              <ul class="ftas-pillar-list">
-                <li>APIs Publicadas (<code>/api/v1/published/:slug</code>) com paginação e cache no Valkey</li>
-                <li>API Keys com hash SHA-256, escopos por stream e rate limit</li>
-                <li>Portal OpenAPI 3.1 gerado dinamicamente com console interativo de testes</li>
-              </ul>
-            </article>
-
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon"><span class="material-symbols-rounded">notifications_active</span></span>
-                <h3>Alertas, Cercas &amp; Webhooks</h3>
-              </div>
-              <p>Detecte desvios operacionais em tempo real e acione fluxos externos automaticamente.</p>
-              <ul class="ftas-pillar-list">
-                <li>Cercas Eletrônicas circulares (Haversine) e poligonais (Ray-Casting)</li>
-                <li>Regras por limite numérico, entrada/saída de cerca e perda de sinal</li>
-                <li>Webhooks de saída com assinatura HMAC-SHA256, retry exponencial e log de entregas</li>
-              </ul>
-            </article>
-
-            <article class="ftas-pillar-card">
-              <div class="ftas-pillar-head">
-                <span class="ftas-pillar-icon ftas-pillar-icon--signal"><span class="material-symbols-rounded">shield</span></span>
-                <h3>Governança &amp; Segurança Corporativa</h3>
-              </div>
-              <p>Controle rigoroso sobre quem vê cada grupo de veículos e cada tipo de telemetria.</p>
-              <ul class="ftas-pillar-list">
-                <li>Row-Level Security (RLS) hierárquico fail-closed aplicado no backend</li>
-                <li>Credenciais de conectores e webhooks criptografadas em AES-256-GCM</li>
-                <li>Trilha de auditoria automática, monitor de disco ClickHouse e Central de Ajuda PT/EN/ES</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- IMPLANTAÇÃO DOCKER -->
-      <section class="sx-section" id="implantacao" aria-labelledby="deploy-heading">
-        <div class="container">
-          <div class="sx-section-head">
-            <div class="sx-section-head-left">
-              <span class="sx-page-header-icon" aria-hidden="true">
-                <span class="material-symbols-rounded">deployed_code</span>
-              </span>
-              <div>
-                <h2 class="sx-section-title" id="deploy-heading">Implantação Single-Tenant em Docker Compose</h2>
-                <p class="sx-section-sub">
-                  Suba PostgreSQL 16, ClickHouse 24, Valkey 8, API Go, Worker Go e Portal Web em um único comando.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <pre class="ftas-code-box">git clone https://github.com/vieirafabiog/FTAS.git
-cd FTAS
-cp .env.example .env
-docker compose up -d --build
-
-# Acesse o portal em http://localhost:8090
-# Health check: http://localhost:8090/health</pre>
         </div>
       </section>
 
@@ -998,54 +890,54 @@ docker compose up -d --build
           <div class="faq-list">
             <details class="faq-item" open>
               <summary class="faq-summary">
-                <span>Por que o FTAS cria uma tabela separada para cada tipo de telemetria?</span>
+                <span>O FTAS funciona com os rastreadores que minha empresa já utiliza?</span>
                 <span class="faq-plus" aria-hidden="true"></span>
               </summary>
               <div class="faq-body">
                 <p>
-                  Rastreadores e sensores enviam pacotes parciais o tempo todo (por exemplo, velocidade sem RPM ou GPS sem temperatura).
-                  Separando cada stream em sua própria tabela colunar no ClickHouse, o FTAS evita registros nulos, reduz consumo de disco
-                  e permite cruzar múltiplos streams sob demanda via <code>ASOF JOIN</code>.
+                  Sim. O FTAS possui um modelo flexível de conectores que permite integrar rastreadores e
+                  plataformas já utilizadas pela sua empresa, centralizando toda a frota em um único painel.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>O FTAS serve apenas para frotas veiculares?</span>
+                <span>Posso monitorar outros equipamentos além de veículos?</span>
                 <span class="faq-plus" aria-hidden="true"></span>
               </summary>
               <div class="faq-body">
                 <p>
-                  Não. Embora tenha foco forte em telemetria veicular, toda a modelagem é dinâmica: você pode cadastrar
-                  caminhões, carretas, geradores, máquinas agrícolas, embarcações ou sensores industriais com atributos e streams próprios.
+                  Sim. Além de caminhões, utilitários e carros, você pode cadastrar carretas, máquinas agrícolas,
+                  geradores, empilhadeiras ou sensores industriais, definindo os indicadores próprios de cada tipo.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>Como integro o FTAS com o SIXSYS Core, Power BI ou ERPs?</span>
+                <span>Cada filial ou supervisor consegue ver apenas seus próprios veículos?</span>
                 <span class="faq-plus" aria-hidden="true"></span>
               </summary>
               <div class="faq-body">
                 <p>
-                  No <strong>API Studio</strong>, qualquer consulta de telemetria pode ser publicada como endpoint REST paginado
-                  com cache no Valkey e documentação OpenAPI 3.1 automática. Para eventos em tempo real (como excesso de velocidade ou saída de cerca),
-                  os <strong>Webhooks de Saída</strong> disparam payloads assinados com HMAC-SHA256 diretamente para o SIXSYS Core ou seu ERP.
+                  Sim. O sistema permite organizar os ativos em grupos hierárquicos (como regionais, filiais ou
+                  operações) e vincular equipes específicas a cada grupo, mantendo total isolamento nos gráficos,
+                  mapas e relatórios.
                 </p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-summary">
-                <span>O sistema roda na infraestrutura própria da empresa?</span>
+                <span>Como funciona a implantação do FTAS na minha empresa?</span>
                 <span class="faq-plus" aria-hidden="true"></span>
               </summary>
               <div class="faq-body">
                 <p>
-                  Sim. O FTAS foi arquitetado como instalação dedicada (single-tenant) via Docker Compose, mantendo 100% dos dados
-                  de telemetria sob controle total da operação.
+                  A equipe da SIXSYS acompanha toda a implantação: configuramos o ambiente dedicado da sua empresa,
+                  conectamos suas fontes de telemetria, estruturamos os painéis gerenciais, alertas e treinamos os
+                  usuários para uso imediato.
                 </p>
               </div>
             </details>
@@ -1058,13 +950,13 @@ docker compose up -d --build
         <div class="container">
           <div class="contact-card">
             <div class="contact-copy">
-              <span class="ftas-signal-pill" style="width: fit-content;">SIX.TEL · FTAS</span>
+              <span class="sx-tag ftas-tag-signal" style="width: fit-content;">FTAS · Telemetria Corporativa</span>
               <h2 class="contact-title" id="contato-heading">
-                Quer implantar o FTAS na sua operação de frota ou telemetria?
+                Quer implantar o FTAS na gestão da sua frota?
               </h2>
               <p class="contact-text">
-                Fale com a SIXSYS para implantar o FTAS na sua infraestrutura, conectar seus rastreadores ou criar conectores
-                e painéis personalizados para a sua operação.
+                Entre em contato com a SIXSYS para agendar uma demonstração prática, tirar dúvidas sobre
+                integração com seus rastreadores atuais e planejar a implantação sob medida para sua operação.
               </p>
             </div>
 
@@ -1073,11 +965,11 @@ docker compose up -d --build
               <div class="contact-email-display">contato@sixsys.com.br</div>
               <div class="contact-actions">
                 <a
-                  class="sx-btn ftas-signal-btn"
+                  class="sx-btn ftas-btn-signal"
                   href="mailto:contato@sixsys.com.br?subject=Implanta%C3%A7%C3%A3o%20do%20FTAS%20%E2%80%94%20SIXSYS"
                 >
                   <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
-                  <span>Enviar e-mail</span>
+                  <span>Falar com a SIXSYS</span>
                 </a>
                 <button class="sx-btn" type="button" data-copy-email="contato@sixsys.com.br">
                   <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">content_copy</span>
@@ -1132,16 +1024,12 @@ docker compose up -d --build
           <div class="footer-col">
             <h2 class="footer-heading">FTAS</h2>
             <ul class="footer-links">
-              <li><a href="#telas">Telas reais</a></li>
-              <li><a href="#arquitetura">Arquitetura ClickHouse</a></li>
+              <li><a href="#telas">Telas do sistema</a></li>
               <li><a href="#recursos">Recursos</a></li>
-              <li><a href="#implantacao">Docker Compose</a></li>
-              <li><a href="/portfolio/">Portfólio SIXSYS</a></li>
-              <li>
-                <a href="https://github.com/vieirafabiog/FTAS" target="_blank" rel="noopener noreferrer">
-                  Repositório no GitHub
-                </a>
-              </li>
+              <li><a href="#comparativo">Antes e depois</a></li>
+              <li><a href="#duvidas">Dúvidas frequentes</a></li>
+              <li><a href="/portfolio/">Ver portfólio completo</a></li>
+              <li><a href="#contato">Solicitar implantação</a></li>
             </ul>
           </div>
         </div>
@@ -1155,68 +1043,5 @@ docker compose up -d --build
 
     <script src="/assets/js/i18n.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
-    <script>
-      (function () {
-        var shots = {
-          dashboards: {
-            title: "Estúdio de Dashboards Personalizados",
-            url: "/dashboards",
-            src: "/assets/screenshots/ftas/01-dashboards.png",
-            alt: "FTAS — Estúdio de Dashboards Personalizados com KPIs, Ranking, ECharts e Mapa",
-            caption:
-              "Monte painéis configuráveis com KPIs tabulares, rankings Top-N por veículo, séries temporais ECharts e mapas integrados, com filtros globais de período/entidade e compartilhamento por grupo."
-          },
-          explorer: {
-            title: "Explorador de Telemetria Multi-Stream (Apache ECharts)",
-            url: "/explorer",
-            src: "/assets/screenshots/ftas/02-explorer.png",
-            alt: "FTAS — Explorador de Telemetria com gráfico sincronizado ECharts e tabela paginada",
-            caption:
-              "Cruze múltiplos streams (ex.: Velocidade × RPM) sem escrever SQL, com agregações por janela (1m, 5m, 15m, 1h, 1d), zoom interativo LTTB e tabela paginada."
-          },
-          maps: {
-            title: "Mapas de Rotas, Calor e Replay Temporal (MapLibre GL)",
-            url: "/maps",
-            src: "/assets/screenshots/ftas/03-maps.png",
-            alt: "FTAS — Mapa de rotas históricas com replay temporal no OpenStreetMap",
-            caption:
-              "Acompanhe rotas históricas no OpenStreetMap com controles de play/pause, velocidade de reprodução e barra de progresso temporal ponto a ponto."
-          },
-          live: {
-            title: "Visão Operacional Ao Vivo (Valkey + SSE)",
-            url: "/live",
-            src: "/assets/screenshots/ftas/04-live.png",
-            alt: "FTAS — Visão Operacional Ao Vivo com status SSE Conectado e telemetria dos veículos",
-            caption:
-              "Monitoramento em tempo real alimentado por Valkey e Server-Sent Events (SSE), exibindo status online/offline e a última leitura de cada stream respeitando RLS."
-          }
-        };
-
-        var tabs = document.querySelectorAll("[data-ftas-shot]");
-        var img = document.getElementById("ftas-shot-img");
-        var title = document.getElementById("ftas-shot-title");
-        var url = document.getElementById("ftas-shot-url");
-        var caption = document.getElementById("ftas-shot-caption");
-
-        tabs.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var key = btn.getAttribute("data-ftas-shot");
-            var item = shots[key];
-            if (!item || !img) return;
-            tabs.forEach(function (b) {
-              b.classList.remove("is-active");
-              b.setAttribute("aria-selected", "false");
-            });
-            btn.classList.add("is-active");
-            btn.setAttribute("aria-selected", "true");
-            img.src = item.src;
-            img.alt = item.alt;
-            if (title) title.textContent = item.title;
-            if (url) url.textContent = item.url;
-            if (caption) caption.textContent = item.caption;
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
