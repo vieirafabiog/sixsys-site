@@ -3,13 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Guide — Treinamentos e Manuais Visuais | SIXSYS</title>
+    <title>Smart Guide — Plataforma Corporativa de Treinamentos e Capacitação | SIXSYS</title>
     <meta
       name="description"
-      content="Smart Guide é a plataforma da SIXSYS para criar treinamentos corporativos, guias passo a passo com imagens, acesso por QR Code e exportação em PDF."
+      content="Smart Guide é a plataforma corporativa de treinamentos da SIXSYS para criar manuais passo a passo, trilhas de aprendizagem, avaliações, certificados com validação, gestão de prazos e acesso offline no celular."
     />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="SIXSYS" />
     <meta name="theme-color" content="#eef2f6" />
+    <link rel="canonical" href="https://sixsys.com.br/produtos/smart-guide/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://sixsys.com.br/produtos/smart-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://sixsys.com.br/produtos/smart-guide/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="SIXSYS" />
+    <meta property="og:url" content="https://sixsys.com.br/produtos/smart-guide/" />
+    <meta
+      property="og:title"
+      content="Smart Guide — Plataforma Corporativa de Treinamentos e Capacitação | SIXSYS"
+    />
+    <meta
+      property="og:description"
+      content="Padronize treinamentos internos, trilhas por cargo, provas, certificados e conformidade por departamento — no computador e no celular, mesmo offline."
+    />
+    <meta
+      property="og:image"
+      content="https://sixsys.com.br/assets/screenshots/smart-guide/01-meu-aprendizado.png"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Smart Guide — Plataforma Corporativa de Treinamentos e Capacitação | SIXSYS"
+    />
+    <meta
+      name="twitter:description"
+      content="Crie treinamentos passo a passo, trilhas de integração, avaliações e certificados corporativos com controle total de prazos e reciclagem."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sixsys.com.br/assets/screenshots/smart-guide/01-meu-aprendizado.png"
+    />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +78,257 @@
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
     <link rel="stylesheet" href="/assets/css/product.css" />
+
+    <!-- Identidade cromática oficial do Smart Guide aplicada sobre o Design System SIXSYS -->
+    <style>
+      :root[data-theme="light"] {
+        --accent: #d97706;
+        --accent-hover: #b45309;
+        --accent-bright: #d97706;
+        --accent-surface: #fff4e5;
+        --accent-border: #f5be72;
+        --md-sys-color-primary: #d97706;
+        --sg-amber: #f39c12;
+        --sg-amber-deep: #b45309;
+        --sg-amber-soft: #fef3e2;
+        --sg-amber-border: #f5be72;
+      }
+
+      :root[data-theme="dark"] {
+        --accent: #f59e0b;
+        --accent-hover: #fbbf24;
+        --accent-bright: #fbbf24;
+        --accent-surface: #2b1c0a;
+        --accent-border: #92400e;
+        --md-sys-color-primary: #fbbf24;
+        --sg-amber: #f59e0b;
+        --sg-amber-deep: #fbbf24;
+        --sg-amber-soft: #2b1c0a;
+        --sg-amber-border: #92400e;
+      }
+
+      .sg-hero-card {
+        border-top: 3px solid var(--accent);
+      }
+
+      .sg-logo-inline {
+        height: 40px;
+        width: 40px;
+        border-radius: 10px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .sg-btn-primary {
+        background-color: #d97706;
+        border-color: #d97706;
+        color: #ffffff;
+      }
+
+      .sg-btn-primary:hover {
+        background-color: #b45309;
+        border-color: #b45309;
+        color: #ffffff;
+      }
+
+      .sg-tag-warm {
+        background-color: var(--sg-amber-soft);
+        border-color: var(--sg-amber-border);
+        color: var(--sg-amber-deep);
+      }
+
+      .sg-hero-shot {
+        width: 100%;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--md-sys-elevation-2);
+        background: var(--bg-surface);
+      }
+
+      .sg-hero-shot img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .sg-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .sg-screen-card {
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--md-sys-elevation-1);
+      }
+
+      .sg-screen-card-media {
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        background: var(--bg-canvas);
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .sg-screen-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top left;
+        display: block;
+      }
+
+      .sg-screen-card-body {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .sg-screen-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .sg-screen-card-body h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .sg-screen-card-body p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .sg-benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .sg-benefit-card {
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: var(--md-sys-elevation-1);
+      }
+
+      .sg-benefit-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: var(--accent-surface);
+        color: var(--accent-bright);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sg-benefit-card h3 {
+        margin: 4px 0 0;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .sg-benefit-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      @media (max-width: 960px) {
+        .sg-showcase-grid,
+        .sg-benefits-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Smart Guide",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, Android, iOS",
+            "url": "https://sixsys.com.br/produtos/smart-guide/",
+            "author": {
+              "@type": "Organization",
+              "name": "SIXSYS",
+              "url": "https://sixsys.com.br/"
+            },
+            "description": "Plataforma corporativa da SIXSYS para criação e gestão de treinamentos passo a passo, trilhas de aprendizagem, avaliações, certificados personalizados, acompanhamento de prazos e acesso offline no celular."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://sixsys.com.br/" },
+              { "@type": "ListItem", "position": 2, "name": "Portfólio", "item": "https://sixsys.com.br/portfolio/" },
+              { "@type": "ListItem", "position": 3, "name": "Smart Guide", "item": "https://sixsys.com.br/produtos/smart-guide/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Os colaboradores conseguem acessar os treinamentos pelo celular mesmo sem internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. O Smart Guide conta com aplicativo móvel conectado por QR Code ao ambiente da empresa e permite baixar treinamentos para consulta offline em chão de fábrica, campo ou áreas sem sinal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "É possível controlar prazos obrigatórios e reciclagem periódica por departamento?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Os gestores podem atribuir treinamentos individuais ou por departamento com data limite, obrigatoriedade e validade, acompanhando em tempo real quem concluiu e o que está pendente ou em atraso."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O sistema emite certificados personalizados e verificáveis?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. A empresa pode criar múltiplos modelos de certificado com sua identidade visual, emitir automaticamente ao concluir o treinamento e validar a autenticidade por código ou QR Code."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funciona a implantação do Smart Guide na minha empresa?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A equipe da SIXSYS cuida da implantação completa, configurando departamentos, perfis de acesso, modelos de certificado, identidade da empresa e orientando os instrutores e gestores para uso imediato."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
@@ -71,7 +362,7 @@
             <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>
           </button>
 
-          <div class="sx-mod-switcher-menu" role="menu" aria-label="Outros produtos SIXSYS">
+          <div class="sx-mod-switcher-menu" role="menu" aria-label="Produtos SIXSYS">
             <a
               class="sx-mod-switcher-item"
               href="https://sixsys-orla-pms.onrender.com/"
@@ -86,18 +377,25 @@
               </div>
               <span class="material-symbols-rounded sx-mod-chevron" aria-hidden="true">open_in_new</span>
             </a>
-            <a class="sx-mod-switcher-item" href="/produtos/papyrus/" role="menuitem">
-              <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
-              <div class="sx-mod-switcher-item-text">
-                <div class="sx-inline"><strong>Papyrus</strong><span class="sx-mod-code">SIX.DOC</span></div>
-                <span>Documentos e aprovações</span>
-              </div>
-            </a>
             <a class="sx-mod-switcher-item is-active" href="/produtos/smart-guide/" role="menuitem">
               <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
               <div class="sx-mod-switcher-item-text">
                 <div class="sx-inline"><strong>Smart Guide</strong><span class="sx-mod-code">SIX.LMS</span></div>
                 <span>Treinamentos e manuais</span>
+              </div>
+            </a>
+            <a class="sx-mod-switcher-item" href="/produtos/ftas/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">speed</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>FTAS</strong><span class="sx-mod-code">FTAS</span></div>
+                <span>Telemetria veicular</span>
+              </div>
+            </a>
+            <a class="sx-mod-switcher-item" href="/produtos/papyrus/" role="menuitem">
+              <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
+              <div class="sx-mod-switcher-item-text">
+                <div class="sx-inline"><strong>Papyrus</strong><span class="sx-mod-code">SIX.DOC</span></div>
+                <span>Documentos e aprovações</span>
               </div>
             </a>
             <a class="sx-mod-switcher-item" href="/produtos/d1sheet/" role="menuitem">
@@ -148,10 +446,12 @@
       </div>
 
       <div class="sx-topbar-right">
-        <nav class="sx-topbar-nav" aria-label="Navegação">
-          <a class="sx-topbar-action" href="/portfolio/">Portfólio</a>
-          <a class="sx-topbar-action" href="/sob-medida/">Sob medida</a>
-          <a class="sx-topbar-action sx-topbar-action--cta" href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Smart%20Guide">
+        <nav class="sx-topbar-nav" aria-label="Navegação do Smart Guide">
+          <a class="sx-topbar-action" href="#telas">Telas do sistema</a>
+          <a class="sx-topbar-action" href="#recursos">Recursos</a>
+          <a class="sx-topbar-action" href="#comparativo">Antes e depois</a>
+          <a class="sx-topbar-action" href="#duvidas">Dúvidas</a>
+          <a class="sx-topbar-action sx-topbar-action--cta sg-btn-primary" href="#contato">
             <span class="material-symbols-rounded" aria-hidden="true">mail</span>
             <span>Contato</span>
           </a>
@@ -181,7 +481,7 @@
     </header>
 
     <div class="sx-sidebar-backdrop" id="mobile-backdrop" hidden aria-hidden="true"></div>
-    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu" aria-hidden="true">
+    <aside class="sx-mobile-drawer" id="mobile-drawer" aria-label="Menu do Smart Guide" aria-hidden="true">
       <div class="sx-drawer-head">
         <span class="sx-brand-name">SIXSYS</span>
         <button class="sx-mobile-close-btn" type="button" data-mobile-close aria-label="Fechar menu">
@@ -189,48 +489,555 @@
         </button>
       </div>
       <div class="sx-drawer-section">
-        <span class="sx-drawer-label">Navegação</span>
+        <span class="sx-drawer-label">Nesta página</span>
+        <a class="sx-nav-item" href="#telas">Telas do sistema</a>
+        <a class="sx-nav-item" href="#recursos">Recursos</a>
+        <a class="sx-nav-item" href="#comparativo">Antes e depois</a>
+        <a class="sx-nav-item" href="#duvidas">Dúvidas frequentes</a>
+        <a class="sx-nav-item" href="#contato">Contato</a>
+      </div>
+      <div class="sx-drawer-section">
+        <span class="sx-drawer-label">SIXSYS</span>
         <a class="sx-nav-item" href="/">Visão Geral</a>
         <a class="sx-nav-item" href="/portfolio/">Portfólio</a>
         <a class="sx-nav-item" href="/sob-medida/">Sob medida</a>
       </div>
     </aside>
 
-    <main class="stub-main" id="conteudo-principal">
-      <div class="container">
-        <div class="stub-card">
-          <div class="sx-inline">
-            <span class="sx-mod-code">SIX.LMS</span>
-            <span class="sx-tag sx-tag--warn">Em construção</span>
-          </div>
-          <h1 class="stub-title prod-title--ide">
-            <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
-            <span class="prod-ide-editor">
-              <span
-                class="prod-ide-word"
-                data-ide-words="Smart Guide|Treinamentos|Manuais|Equipes"
-                data-ide-primary-hold="3000"
-                data-ide-hold="1150"
-              >Smart Guide</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
-            </span>
-            <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
-          </h1>
-          <p class="stub-text">Página do produto em breve.</p>
-          <div class="stub-actions">
-            <a class="sx-btn sx-btn--primary" href="/portfolio/">
-              <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_back</span>
-              <span>Voltar ao portfólio</span>
-            </a>
-            <a
-              class="sx-btn sx-btn--tonal"
-              href="mailto:contato@sixsys.com.br?subject=Interesse%20no%20Smart%20Guide"
-            >
-              Falar sobre o Smart Guide
-            </a>
+    <main id="conteudo-principal">
+      <!-- HERO -->
+      <section class="prod-hero" aria-labelledby="sg-heading">
+        <div class="container">
+          <div class="prod-hero-card sg-hero-card">
+            <div class="prod-hero-main">
+              <div>
+                <nav class="sx-breadcrumbs" aria-label="Caminho">
+                  <a href="/">Início</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="/portfolio/">Portfólio</a>
+                  <span aria-hidden="true">/</span>
+                  <span class="sx-breadcrumbs-current">Smart Guide</span>
+                </nav>
+
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
+                  <img
+                    class="sg-logo-inline"
+                    src="/assets/brand/smart-guide-icon.png"
+                    alt="Ícone do Smart Guide"
+                  />
+                  <span class="sx-tag sg-tag-warm">Treinamentos Corporativos &amp; Capacitação</span>
+                </div>
+
+                <h1 class="prod-title prod-title--ide" id="sg-heading">
+                  <span class="prod-ide-bracket" aria-hidden="true">&lt;</span>
+                  <span class="prod-ide-editor">
+                    <span
+                      class="prod-ide-word"
+                      data-ide-words="Smart Guide|Treinamentos|Trilhas|Certificados"
+                      data-ide-primary-hold="3000"
+                      data-ide-hold="1150"
+                    >Smart Guide</span><span class="prod-ide-caret" data-ide-caret aria-hidden="true"></span>
+                  </span>
+                  <span class="prod-ide-bracket" aria-hidden="true">/&gt;</span>
+                  <span class="sr-only"> — Plataforma Corporativa de Treinamentos</span>
+                </h1>
+
+                <p class="prod-subtitle">
+                  Padronize o conhecimento da sua empresa com treinamentos claros, trilhas guiadas e controle real de conclusão.
+                </p>
+
+                <p class="prod-lead">
+                  O <strong>Smart Guide</strong> centraliza os treinamentos, procedimentos operacionais e manuais
+                  da sua empresa em um ambiente corporativo completo. Crie conteúdos passo a passo com imagens e vídeos,
+                  organize trilhas obrigatórias por departamento, aplique avaliações, emita certificados validáveis e
+                  acompanhe a conformidade da equipe — no computador ou no celular, inclusive offline.
+                </p>
+              </div>
+
+              <div class="prod-hero-actions">
+                <a class="sx-btn sg-btn-primary" href="#contato">
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
+                  <span>Solicitar demonstração</span>
+                </a>
+                <a class="sx-btn sx-btn--tonal" href="#telas">
+                  <span>Ver telas do sistema</span>
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="prod-hero-visual" aria-label="Tela Meu Aprendizado do Smart Guide">
+              <div class="sg-hero-shot">
+                <img
+                  src="/assets/screenshots/smart-guide/01-meu-aprendizado.png"
+                  alt="Painel Meu Aprendizado do Smart Guide com treinamentos obrigatórios, prazos, certificados recentes e dúvidas"
+                />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- CONHEÇA AS TELAS NA PRÁTICA -->
+      <section class="sx-section" id="telas" aria-labelledby="telas-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">monitor</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="telas-heading">Conheça o Smart Guide na prática</h2>
+                <p class="sx-section-subtitle">
+                  Uma experiência pensada para o dia a dia do colaborador, do instrutor e dos gestores de RH, Qualidade e Operações.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sg-showcase-grid">
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/01-meu-aprendizado.png"
+                  alt="Painel Meu Aprendizado do Smart Guide com prazos, pendências, dúvidas e certificados recentes"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Meu Aprendizado e Prazos</h3>
+                  <span class="sx-tag sg-tag-warm">Colaborador</span>
+                </div>
+                <p>
+                  Cada colaborador vê de imediato seus treinamentos obrigatórios, prazos próximos do vencimento,
+                  dúvidas enviadas, progresso atual e certificados já conquistados — retomando exatamente de onde parou.
+                </p>
+              </div>
+            </article>
+
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/02-catalogo.png"
+                  alt="Catálogo de treinamentos do Smart Guide com busca e filtros por nível e categoria"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Catálogo Corporativo Organizado</h3>
+                  <span class="sx-tag sx-tag--accent">Catálogo</span>
+                </div>
+                <p>
+                  Todos os treinamentos e manuais disponíveis organizados por categoria e nível de conhecimento,
+                  com busca rápida, indicação de etapas e acesso direto ao estudo ou exportação em PDF.
+                </p>
+              </div>
+            </article>
+
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/03-trilhas.png"
+                  alt="Trilhas de aprendizagem sequenciais do Smart Guide com desbloqueio progressivo"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Trilhas de Aprendizagem</h3>
+                  <span class="sx-tag sx-tag--ok">Onboarding</span>
+                </div>
+                <p>
+                  Estruture jornadas completas de integração ou qualificação técnica com ordem obrigatória de
+                  conclusão — liberando o próximo treinamento automaticamente à medida que o colaborador avança.
+                </p>
+              </div>
+            </article>
+
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/04-editor.png"
+                  alt="Estúdio de criação de treinamentos do Smart Guide com editor de etapas, avaliações e versões"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Estúdio de Criação e Versões</h3>
+                  <span class="sx-tag sg-tag-warm">Editor completo</span>
+                </div>
+                <p>
+                  Crie treinamentos passo a passo com editor visual completo (tabelas, destaques, imagens, vídeos e anexos),
+                  avalie a pré-visualização, monte provas e publique novas versões preservando todo o histórico.
+                </p>
+              </div>
+            </article>
+
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/05-gestao.png"
+                  alt="Painel de Gestão do Smart Guide com indicadores de conformidade por departamento e atividade diária"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Painel de Gestão e Conformidade</h3>
+                  <span class="sx-tag sx-tag--accent">Indicadores</span>
+                </div>
+                <p>
+                  Acompanhe a taxa de conformidade por departamento, aprovações em avaliações, pendências em atraso,
+                  dúvidas em aberto e o dossiê completo de cada colaborador para auditorias internas e externas.
+                </p>
+              </div>
+            </article>
+
+            <article class="sg-screen-card">
+              <div class="sg-screen-card-media">
+                <img
+                  src="/assets/screenshots/smart-guide/06-certificados.png"
+                  alt="Gestão de modelos de certificado corporativos no Smart Guide"
+                  loading="lazy"
+                />
+              </div>
+              <div class="sg-screen-card-body">
+                <div class="sg-screen-card-head">
+                  <h3>Modelos de Certificado</h3>
+                  <span class="sx-tag sx-tag--ok">Validação</span>
+                </div>
+                <p>
+                  Personalize múltiplos layouts de certificado com o visual da empresa, vincule cada modelo aos
+                  treinamentos desejados e ofereça verificação pública instantânea por código ou QR Code.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECURSOS PARA A EMPRESA -->
+      <section class="sx-section" id="recursos" aria-labelledby="recursos-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">apps</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="recursos-heading">Tudo o que uma operação precisa para treinar bem</h2>
+                <p class="sx-section-subtitle">
+                  Do primeiro dia do novo colaborador às reciclagens obrigatórias de segurança e qualidade.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sg-benefits-grid">
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">edit_document</span></span>
+              <h3>Manuais vivos com controle de versões</h3>
+              <p>
+                Atualize procedimentos em rascunho sem interromper quem está estudando e publique novas versões
+                com registro de alterações — e ainda exporte ou importe treinamentos completos entre unidades.
+              </p>
+            </article>
+
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">quiz</span></span>
+              <h3>Avaliações, correções e termo de ciência</h3>
+              <p>
+                Combine verificações rápidas por etapa com avaliação final (objetiva ou dissertativa), controle
+                nota mínima, tentativas e registre o aceite formal de ciência em cada versão do treinamento.
+              </p>
+            </article>
+
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">workspace_premium</span></span>
+              <h3>Certificados prontos para auditoria</h3>
+              <p>
+                Emita certificados automaticamente assim que o colaborador cumprir as etapas, a nota mínima e
+                o termo de ciência, com histórico organizado e página pública de conferência de autenticidade.
+              </p>
+            </article>
+
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">forum</span></span>
+              <h3>Dúvidas formais e Assistente de IA</h3>
+              <p>
+                Separe comentários livres de dúvidas formais por etapa respondidas pelos instrutores. Quando
+                habilitado, o Assistente de IA ajuda colaboradores a encontrar procedimentos citando a etapa exata.
+              </p>
+            </article>
+
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">smartphone</span></span>
+              <h3>App mobile com leitura offline e QR Code</h3>
+              <p>
+                Conecte o aplicativo móvel ao ambiente da empresa lendo um QR Code e permita que a equipe baixe
+                treinamentos para consulta sem internet em fábricas, obras ou operações externas.
+              </p>
+            </article>
+
+            <article class="sg-benefit-card">
+              <span class="sg-benefit-icon"><span class="material-symbols-rounded">groups</span></span>
+              <h3>Departamentos, permissões e multi-idioma</h3>
+              <p>
+                Atribua treinamentos obrigatórios por equipe com alertas de prazo, defina quem vê cada conteúdo
+                e ofereça a interface completa em Português, Inglês e Espanhol, nos temas claro e escuro.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARATIVO ANTES E DEPOIS -->
+      <section class="sx-section" id="comparativo" aria-labelledby="comparativo-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">compare_arrows</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="comparativo-heading">Antes e depois do Smart Guide</h2>
+                <p class="sx-section-subtitle">
+                  Como a capacitação muda quando sai de pastas soltas, PDFs desatualizados e listas de presença em papel.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-grid">
+              <div class="compare-row compare-head">
+                <div class="compare-cell compare-cell--topic">Rotina de treinamento</div>
+                <div class="compare-cell compare-cell--before">Sem o Smart Guide</div>
+                <div class="compare-cell compare-cell--after">Com o Smart Guide</div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Atualização de manuais</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o Smart Guide</span>
+                  Arquivos PDF espalhados por e-mail e grupos, sem saber qual versão é a oficial.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o Smart Guide</span>
+                  Fonte única oficial com histórico de versões, rascunho seguro e publicação imediata.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Controle de conclusão</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o Smart Guide</span>
+                  Planilhas manuais e listas de assinatura difíceis de conferir em auditorias.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o Smart Guide</span>
+                  Painel de conformidade por departamento, notas, termo de ciência e certificados verificáveis.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Integração de novos colaboradores</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o Smart Guide</span>
+                  Dependência total do tempo de um colega veterano para repetir o mesmo treinamento.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o Smart Guide</span>
+                  Trilhas de onboarding sequenciais atribuídas automaticamente com prazos claros.
+                </div>
+              </div>
+
+              <div class="compare-row">
+                <div class="compare-cell compare-cell--topic">Consulta no dia a dia</div>
+                <div class="compare-cell compare-cell--before">
+                  <span class="compare-mobile-label">Sem o Smart Guide</span>
+                  Dúvidas recorrentes sem registro e dificuldade de consultar procedimentos em campo.
+                </div>
+                <div class="compare-cell compare-cell--after">
+                  <span class="compare-mobile-label">Com o Smart Guide</span>
+                  Busca rápida, dúvidas registradas por etapa, app offline e Assistente de IA opcional.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DÚVIDAS FREQUENTES -->
+      <section class="sx-section" id="duvidas" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="sx-section-head">
+            <div class="sx-section-head-left">
+              <span class="sx-page-header-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">help</span>
+              </span>
+              <div>
+                <h2 class="sx-section-title" id="faq-heading">Dúvidas frequentes</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span>Os colaboradores conseguem estudar pelo celular mesmo sem internet?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Sim. O Smart Guide possui aplicativo móvel que se conecta ao ambiente da sua empresa por meio de um
+                  QR Code e permite baixar treinamentos para consulta offline em chão de fábrica, campo ou locais sem sinal.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Posso restringir treinamentos para departamentos ou grupos específicos?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Sim. Cada treinamento pode ser liberado para toda a empresa ou restrito a departamentos e pessoas
+                  específicas, garantindo que procedimentos internos cheguem apenas ao público autorizado.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Como funciona o Assistente de IA dentro do Smart Guide?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  O Assistente de IA é um recurso opcional controlado pela gestão da empresa. Quando ativado, responde
+                  perguntas com base exclusivamente nos treinamentos que aquele usuário tem permissão para ver, apontando
+                  diretamente a etapa de origem e apoiando análises de prazos e conclusão.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Como funciona a implantação do Smart Guide na minha empresa?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  A equipe da SIXSYS acompanha toda a implantação: configuramos o ambiente dedicado da sua empresa,
+                  estruturamos departamentos, perfis de acesso e modelos de certificado e orientamos seus gestores e
+                  instrutores para começar a publicar treinamentos rapidamente.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="sx-section" id="contato" aria-labelledby="contato-heading">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-copy">
+              <span class="sx-tag sg-tag-warm" style="width: fit-content;">Smart Guide · Treinamentos Corporativos</span>
+              <h2 class="contact-title" id="contato-heading">
+                Quer implantar o Smart Guide na capacitação da sua equipe?
+              </h2>
+              <p class="contact-text">
+                Entre em contato com a SIXSYS para agendar uma demonstração prática, conhecer os recursos de trilhas,
+                certificados e aplicativo móvel e planejar a implantação para a sua empresa.
+              </p>
+            </div>
+
+            <div class="contact-box">
+              <span class="contact-label">E-mail</span>
+              <div class="contact-email-display">contato@sixsys.com.br</div>
+              <div class="contact-actions">
+                <a
+                  class="sx-btn sg-btn-primary"
+                  href="mailto:contato@sixsys.com.br?subject=Implanta%C3%A7%C3%A3o%20do%20Smart%20Guide%20%E2%80%94%20SIXSYS"
+                >
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">mail</span>
+                  <span>Falar com a SIXSYS</span>
+                </a>
+                <button class="sx-btn" type="button" data-copy-email="contato@sixsys.com.br">
+                  <span class="material-symbols-rounded" style="font-size: 17px;" aria-hidden="true">content_copy</span>
+                  <span data-copy-label>Copiar e-mail</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="footer-brand" href="/">
+              <svg class="sx-brand-mark" viewBox="0 0 72 64" fill="none" aria-hidden="true">
+                <path
+                  d="M 18 20 L 6 32 L 28 54 C 33 59 44 54 43 44 C 42.5 37 39.5 34 36 32 C 32.5 30 29.5 27 29 20 C 28 10 39 5 44 10 L 66 32 L 54 44"
+                  stroke="currentColor"
+                  stroke-width="6"
+                  stroke-linecap="butt"
+                  stroke-linejoin="miter"
+                  stroke-miterlimit="10"
+                />
+              </svg>
+              <span class="sx-brand-name">SIXSYS</span>
+            </a>
+            <p class="footer-desc">
+              Softwares próprios, integrações e desenvolvimento sob medida.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Portfólio</h2>
+            <ul class="footer-links">
+              <li>
+                <a href="https://sixsys-orla-pms.onrender.com/" target="_blank" rel="noopener noreferrer">ORLA PMS</a>
+              </li>
+              <li><a href="/produtos/smart-guide/">Smart Guide</a></li>
+              <li><a href="/produtos/ftas/">FTAS</a></li>
+              <li><a href="/produtos/papyrus/">Papyrus</a></li>
+              <li><a href="/produtos/d1sheet/">D1Sheet</a></li>
+              <li><a href="/produtos/sheetverse/">SheetVerse</a></li>
+              <li>
+                <a href="https://data-2-sql.web.app/" target="_blank" rel="noopener noreferrer">Data2SQL</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Smart Guide</h2>
+            <ul class="footer-links">
+              <li><a href="#telas">Telas do sistema</a></li>
+              <li><a href="#recursos">Recursos</a></li>
+              <li><a href="#comparativo">Antes e depois</a></li>
+              <li><a href="#duvidas">Dúvidas frequentes</a></li>
+              <li><a href="/portfolio/">Ver portfólio completo</a></li>
+              <li><a href="#contato">Solicitar implantação</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span>&copy; 2026 SIXSYS. Todos os direitos reservados.</span>
+          <span>SIXSYS Platform Design</span>
+        </div>
+      </div>
+    </footer>
 
     <script src="/assets/js/i18n.js" defer></script>
     <script src="/assets/js/main.js" defer></script>

@@ -62,19 +62,34 @@ window.SIXSYS_GALLERY_CONFIG = {
     ],
     "smart-guide": [
       {
-        src: "/assets/screenshots/smart-guide/treinamentos-screen.png",
-        alt: "Catálogo de treinamentos do Smart Guide com busca, filtros por categoria e barra de progresso",
-        caption: "Catálogo de treinamentos com busca, categorias e progresso"
+        src: "/assets/screenshots/smart-guide/01-meu-aprendizado.png",
+        alt: "Painel Meu Aprendizado do Smart Guide com treinamentos obrigatórios, prazos, certificados recentes e dúvidas",
+        caption: "Painel do colaborador com treinamentos obrigatórios, prazos, dúvidas e certificados"
       },
       {
-        src: "/assets/screenshots/smart-guide/treinamento-detail.png",
-        alt: "Detalhes de um treinamento no Smart Guide com botão de iniciar estudo, download offline e exportação em PDF",
-        caption: "Detalhes do guia com início de estudo, acesso offline e exportação em PDF"
+        src: "/assets/screenshots/smart-guide/02-catalogo.png",
+        alt: "Catálogo de treinamentos corporativos do Smart Guide com busca, categorias e filtros por nível",
+        caption: "Catálogo completo de treinamentos com busca, categorias e filtros por nível"
       },
       {
-        src: "/assets/screenshots/smart-guide/meus-treinamentos-screen.png",
-        alt: "Tela Meus Treinamentos do Smart Guide para criar e gerenciar conteúdos publicados, rascunhos e arquivados",
-        caption: "Criação e gestão de treinamentos publicados, rascunhos e arquivados"
+        src: "/assets/screenshots/smart-guide/03-trilhas.png",
+        alt: "Trilhas de aprendizagem sequenciais do Smart Guide com desbloqueio progressivo por etapa",
+        caption: "Trilhas de aprendizagem estruturadas com pré-requisitos e progressão guiada"
+      },
+      {
+        src: "/assets/screenshots/smart-guide/04-editor.png",
+        alt: "Estúdio de criação de treinamentos do Smart Guide com etapas, editor visual rico, avaliações e versões",
+        caption: "Estúdio de criação de treinamentos com editor visual, avaliações e controle de versões"
+      },
+      {
+        src: "/assets/screenshots/smart-guide/05-gestao.png",
+        alt: "Painel de gestão do Smart Guide com indicadores de conformidade, atividade diária e desempenho por departamento",
+        caption: "Painel gerencial com conformidade por departamento, prazos e indicadores da equipe"
+      },
+      {
+        src: "/assets/screenshots/smart-guide/06-certificados.png",
+        alt: "Gestão de modelos de certificado corporativos do Smart Guide com layouts personalizáveis",
+        caption: "Modelos de certificado personalizáveis com emissão automática e validação pública"
       }
     ],
     ftas: [
